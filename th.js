@@ -52,6 +52,7 @@ const TH = {
   'M.6 Capstone': 'ม.6 โครงงานจบ',
   'M.4': 'ม.4', 'M.5': 'ม.5', 'M.6': 'ม.6',
   'Coming soon': 'เร็ว ๆ นี้',
+  'Mr. Raphee Rattanamanoonporn': 'นาย รพี รัตนมนูญพร',
   'Theme and language': 'theme และภาษา',
   "Core Python": "พื้นฐานหลักของ Python",
   "Functions": "ฟังก์ชัน",
