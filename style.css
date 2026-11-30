@@ -151,9 +151,9 @@ a.tab:hover{color:var(--text);text-decoration:underline;text-underline-offset:2p
 .links a:hover{color:color-mix(in srgb,var(--blue) 72%,var(--text));text-decoration:underline;text-underline-offset:2px}
 .links .dim{color:var(--o0);margin-left:8px}
 .walk a{display:flex;gap:8px;padding:8px 10px;background:var(--mantle);border-radius:8px;margin-bottom:6px;color:var(--sub0)}
-.faq{interpolate-size:allow-keywords}
-.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease,content-visibility .3s allow-discrete}
-.faq details[open]::details-content{block-size:auto}
+.faq,.ver{interpolate-size:allow-keywords}
+.faq details::details-content,details.ver::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease,content-visibility .3s allow-discrete}
+.faq details[open]::details-content,details.ver[open]::details-content{block-size:auto}
 .faq details{margin:0;border-top:1px solid var(--s0);color:var(--sub0);font-size:13px;line-height:1.7}
 .faq details:last-child{border-bottom:1px solid var(--s0)}
 .faq summary{cursor:pointer;padding:10px 2px;font-weight:700;font-size:13px;color:var(--text);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;user-select:none;transition:color .15s}
@@ -213,6 +213,16 @@ a.tab:hover{color:var(--text);text-decoration:underline;text-underline-offset:2p
 .ver h2{font-size:20px;font-weight:700;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--s0)}
 .ver h2 span{font-size:12px;font-weight:400;color:var(--o1);margin-left:8px}
 .ver p{font-size:13px;line-height:1.7;color:var(--sub0)}
+.ver summary{cursor:pointer;list-style:none}
+.ver summary::-webkit-details-marker{display:none}
+.ver summary h2::after{content:"+";float:right;font-weight:400;color:var(--o1);transition:transform .25s ease,color .15s}
+.ver[open] summary h2::after{transform:rotate(45deg)}
+.ver summary:hover h2::after{color:var(--mauve)}
+.ver summary:focus-visible{outline:none;text-decoration:underline}
+details.ver{margin-top:-16px}
+details.ver h2{font-size:13px;padding-bottom:10px;margin-bottom:12px}
+details.ver h2 span{font-size:10px}
+details.ver p{font-size:11px}
 .deco{display:grid;grid-template-columns:repeat(3,1fr);background:var(--mantle);border:1px solid var(--s0);border-radius:10px;overflow:hidden;margin-top:24px}
 .deco>div{display:flex;flex-direction:column;padding:18px 18px 0;min-height:250px}
 .deco>div+div{border-left:1px solid var(--s0)}
