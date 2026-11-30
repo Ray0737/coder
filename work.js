@@ -1049,6 +1049,12 @@ const ABOUT = {
 };
 const wItems = Object.entries(WORK).flatMap(([chapter, files]) => files.map(f => ({ chapter, ...f, cs: chapter.split('/')[0], about: ABOUT[chapter.split('/')[0] + '/' + f.file] })));
 const wId = f => f.cs + '/' + f.file;
+// Thai (th-work.js) laid over the English; anything missing stays English
+if (LANG === 'th') wItems.forEach(f => {
+  const t = TH_WORK[wId(f)];
+  if (!t) return;
+  Object.assign(f, { note: t.note || f.note, about: t.about || f.about, does: f.does.map((d, i) => t.does?.[i] || d) });
+});
 
 // ---- the sidebar: same hierarchy as Main, but the chapters that have work are replaced by their real files
 $('#p-main h2').textContent = 'Work';

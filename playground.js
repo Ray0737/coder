@@ -270,12 +270,13 @@ function paintMain() {
   ctx.save(); ctx.translate(12, T + s / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'top'; ctx.fillText('X2', 0, -2); ctx.restore();
   // title
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = cssv('text'); ctx.font = `17px ${FONT}`;
-  const title = id === outId ? 'Network output' : F[id] ? 'Feature ' + F[id].label : 'Neuron ' + id;
+  const title = id === outId ? tr('Network output') : F[id] ? 'Feature ' + F[id].label : 'Neuron ' + id;
   ctx.fillText(title, L, 20);
   // legend (right, top)
   ctx.font = `15px ${FONT}`; ctx.textAlign = 'right';
   let x = W - Rr;
-  const chip = (col, text, ring) => {
+  const chip = (col, label, ring) => {
+    const text = tr(label);
     ctx.fillStyle = cssv('sub0'); ctx.fillText(text, x, 20); x -= ctx.measureText(text).width + 12;
     ctx.beginPath(); ctx.arc(x, 20, 6, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = ring ? 2 : 1; ctx.strokeStyle = ring ? cssv('text') : cssv('crust'); ctx.stroke(); x -= 20;
   };

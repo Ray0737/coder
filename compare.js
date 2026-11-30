@@ -37,6 +37,9 @@
     'GAN': { how: "Two networks play a game. The generator (G) turns random noise into a fake image, and the discriminator (D) tries to tell fake from real. D's verdict is the feedback that trains G to fool it, while D also gets better at spotting fakes. When the two stay in balance, G's fakes become sharp and realistic.", p: '400K (G+D)', l: '2 networks (Generator + Discriminator)', t: '~10min', a: null, blocks: [['G', .8], ['fake', .4], ['D', .8], ['Real / fake', .5]],
       s: ['Sharp, realistic outputs', 'Learns complex distributions', 'State-of-art image gen'], w: ['Mode collapse', 'Training instability', 'Hard to evaluate'], b: 'Image synthesis, super-resolution, style transfer' },
   };
+  // Thai long text (th-play.js) laid over the English
+  const T = LANG === 'th' ? window.TH_COMPARE : null;
+  if (T) { Object.entries(T.models).forEach(([n, o]) => Object.assign(M[n], o)); }
   const group = n => Object.keys(GROUPS).find(g => GROUPS[g].includes(n)).replace(/s$/, '').replace('Sequence Model', 'Sequence').replace('Generative Model', 'Generative');
   const PRESETS = [['MLP', 'CNN'], ['Simple RNN', 'LSTM'], ['LSTM', 'Transformer'], ['VAE', 'GAN'], ['Logistic Regression', 'MLP']];
   const TAKE = {
@@ -84,7 +87,9 @@
 
   const takeaway = (a, b) => {
     const k = a + '|' + b, r = b + '|' + a;
+    if (T && (T.take[k] || T.take[r])) return T.take[k] || T.take[r];
     if (TAKE[k] || TAKE[r]) return TAKE[k] || TAKE[r];
+    if (T) return a === b ? T.same(a) : T.summary(a, b, M[a], M[b]);
     if (a === b) return `Both sides are ${a}. Pick a different model on one side to compare.`;
     const A = M[a], B = M[b];
     let s;

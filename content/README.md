@@ -25,6 +25,10 @@ A chapter with no file shows a "not written yet" page, so you can add them one a
 
 To rename a chapter, change the name in `shell.js` and rename the file to match.
 
+## Thai
+
+Each chapter can have a Thai twin, `<chapter-slug>.th.md`, beside it. **When you edit a chapter, edit both files.** Keep code blocks and widgets exactly the same, keep technical words in English, then run `node check-th.js`. A chapter with no Thai file shows in English. Menus and page text are translated in `th.js`.
+
 ## Make it interesting
 
 Every chapter should feel like a story, not a manual. For each new idea:

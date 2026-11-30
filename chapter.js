@@ -2501,10 +2501,13 @@ async function loadChapter() {
   writeJSON('coder:recent', [id, ...recent].slice(0, 5));
 
   let text = null;
-  try {
-    const r = await fetch(`content/${id}.md`);
-    if (r.ok) text = await r.text();
-  } catch {}
+  // Thai first when chosen; a chapter with no Thai file yet shows the English one
+  for (const f of LANG === 'th' ? [`content/${id}.th.md`, `content/${id}.md`] : [`content/${id}.md`]) {
+    try {
+      const r = await fetch(f);
+      if (r.ok) { text = await r.text(); break; }
+    } catch {}
+  }
   if (text === null) {
     const local = location.protocol === 'file:';
     lessonEl.innerHTML = `<h1>${esc(entry.n)}</h1><p class="sum">${local ? 'This page reads its text from a file, so it needs to be opened through a local server such as VS Code Live Server.' : 'This chapter is not written yet.'}</p>`;

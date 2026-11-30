@@ -113,7 +113,7 @@ const FOOTER = `
     <span id="count" title="Chapters"><svg class="i"><use href="#i-notebook"/></svg></span>
     <span id="done" title="Chapters done"><svg class="i"><use href="#i-check-circle"/></svg></span>
     <span class="gap"></span>
-    <span class="hide" title="Language"><svg class="i"><use href="#i-translate"/></svg>EN</span>
+    <button class="dev" id="lang" type="button" title="Language"><svg class="i"><use href="#i-translate"/></svg></button>
     <span class="sep hide"></span>
     <span class="sep hide"></span>
     <a class="hide" href="about.html" title="About Coder"><svg class="i"><use href="#i-info"/></svg>About</a>
@@ -135,8 +135,7 @@ const FOOTER = `
 const SETTINGS = `
 <div class="welcome wide narrow">
 <h1>Settings</h1>
-<p class="lead">Theme, language, sizing and a few other options</p>
-<p class="note wide">The theme can be changed. The other options are view-only for now.</p>
+<p class="lead">Theme and language</p>
 
 <h2 class="ph">Theme</h2>
 <div class="setlist"><div class="set"><span class="si"><svg class="i"><use href="#i-eye"/></svg></span><div class="st"><b>Colour theme</b><p>Pick a look. The page reloads to apply it, and the choice stays in this browser.</p></div></div></div>
@@ -147,23 +146,9 @@ const SETTINGS = `
 </div>
 
 <h2 class="ph sec">Language</h2>
-<div class="setlist"><div class="set"><span class="si"><svg class="i"><use href="#i-globe"/></svg></span><div class="st"><b>Language</b><p>English is the only language so far. Thai comes with the chapter pages.</p></div>
-<div class="seg" aria-disabled="true"><button class="on" disabled>EN</button><button disabled>TH</button></div></div></div>
+<div class="setlist"><div class="set"><span class="si"><svg class="i"><use href="#i-globe"/></svg></span><div class="st"><b>Language</b><p>The page reloads to apply it, and the choice stays in this browser.</p></div>
+<div class="seg"><button type="button" data-lang="en">EN</button><button type="button" data-lang="th">TH</button></div></div></div>
 
-<h2 class="ph sec">Sizing</h2>
-<div class="setlist">
-<div class="set"><span class="si"><svg class="i"><use href="#i-text-aa"/></svg></span><div class="st"><b>Text size</b><p>Small is 12px, the size used everywhere today.</p></div><div class="seg" aria-disabled="true"><button class="on" disabled>Small</button><button disabled>Medium</button><button disabled>Large</button></div></div>
-<div class="set"><span class="si"><svg class="i"><use href="#i-ruler"/></svg></span><div class="st"><b>Spacing</b><p>How much room sits between rows and cards.</p></div><div class="seg" aria-disabled="true"><button class="on" disabled>Compact</button><button disabled>Comfortable</button></div></div>
-<div class="set"><span class="si"><svg class="i"><use href="#i-desktop"/></svg></span><div class="st"><b>Sidebar width</b><p>The width of the panel next to the left bar.</p></div><div class="seg" aria-disabled="true"><button class="on" disabled>Default</button><button disabled>Wide</button></div></div>
-</div>
-
-<h2 class="ph sec">Other</h2>
-<div class="setlist">
-<div class="set"><span class="si"><svg class="i"><use href="#i-lightning"/></svg></span><div class="st"><b>Animations</b><p>The small movements in the drawings. Turns off by itself if your system asks for less motion.</p></div><span class="tog on" role="switch" aria-checked="true" aria-disabled="true"></span></div>
-<div class="set"><span class="si"><svg class="i"><use href="#i-chat-text"/></svg></span><div class="st"><b>Tooltips</b><p>The small label that shows when you hold the pointer on an icon.</p></div><span class="tog on" role="switch" aria-checked="true" aria-disabled="true"></span></div>
-<div class="set"><span class="si"><svg class="i"><use href="#i-folder-open"/></svg></span><div class="st"><b>Open the sidebar on start</b><p>Show the panel next to the left bar when a page opens.</p></div><span class="tog on" role="switch" aria-checked="true" aria-disabled="true"></span></div>
-<div class="set"><span class="si"><svg class="i"><use href="#i-house"/></svg></span><div class="st"><b>Keep the Welcome tab</b><p>Leave the Welcome tab open beside the page you are on.</p></div><span class="tog on" role="switch" aria-checked="true" aria-disabled="true"></span></div>
-</div>
 </div>
 `;
 // ponytail: chapter list lives here until a data.js exists; chapter hrefs are placeholders.
@@ -306,7 +291,9 @@ $$('[data-group]').forEach(a => a.onclick = e => {
   e.preventDefault(); open();
   $$('.grp').forEach(b => setGroup(b, b.dataset.g === a.dataset.group));
 });
-const find = q => all.filter(x => q && (x.n + ' ' + x.g).toLowerCase().includes(q));
+// search matches the English name and, in Thai, the Thai one
+const both = s => (s + ' ' + (LANG === 'th' ? trText(s) : '')).toLowerCase();
+const find = q => all.filter(x => q && (both(x.n) + ' ' + both(x.g)).includes(q));
 
 // title bar command search: chapters + pages
 const cmd = $('#cmd'), list = $('#cmd-list');
@@ -314,7 +301,7 @@ let sel = 0;
 function renderCmd(){
   const q = cmd.value.trim().toLowerCase();
   const rows = [
-    ...pages.filter(([n]) => n.toLowerCase().includes(q)).map(([n,h,ic]) => [n,h,ic,'page']),
+    ...pages.filter(([n]) => both(n).includes(q)).map(([n,h,ic]) => [n,h,ic,'page']),
     ...(q ? find(q) : all.slice(0,8)).map(x => [x.n, href(x.g,x.n), 'file-text', x.g]),
   ].slice(0,12);
   sel = Math.min(sel, Math.max(rows.length - 1, 0));
@@ -358,6 +345,14 @@ addEventListener('pointerdown', e => { if (pinned && !e.target.closest('#dev, #d
 addEventListener('keydown', e => { if (e.key === 'Escape') devClose(); });
 $$('[data-dev]').forEach(a => a.onclick = e => { e.preventDefault(); if (!pinned) dev.click(); });
 
+// language: the footer button flips it, Settings picks it. The button text is set here so it is never translated
+const langBtn = $('#lang');
+langBtn.append(LANG.toUpperCase());
+langBtn.onclick = () => setLang(LANG === 'th' ? 'en' : 'th');
+$$('[data-lang]').forEach(b => {
+  b.classList.toggle('on', b.dataset.lang === LANG);
+  b.onclick = () => { try { sessionStorage.setItem('coder:insettings', '1'); } catch {} setLang(b.dataset.lang); };
+});
 // custom tooltip: replaces the native title bubble on every [title] element
 const tip = document.createElement('div');
 tip.className = 'tip'; tip.hidden = true; document.body.append(tip);
