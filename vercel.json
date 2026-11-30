@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/:yr(m[4-6])/:group/:chapter", "destination": "/chapter" }
+    { "source": "/:yr(m[4-6]|extra)/:group/:chapter", "destination": "/chapter" }
   ]
 }

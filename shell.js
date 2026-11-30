@@ -170,6 +170,7 @@ const notes = [
   ['AI Research','lightbulb','lavender',['Coming soon'],'M.5 Applied AI'],
   ['Research','lightbulb','sapphire',['Coming soon'],'M.6 Capstone'],
   ['Final Project','sparkle','flamingo',['Coming soon'],'M.6 Capstone'],
+  ['AI Now','globe','blue',['History of AI','State of AI','AI Providers'],'Extra'],
 ];
 const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Playground','playground.html','flask'],['Work','work.html','toolbox'],['Src Code','work.html#src','code'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);

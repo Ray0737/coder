@@ -17,9 +17,9 @@ assert.strictEqual(t('constructor'), 'constructor');
 const { TH } = new Function(fs.readFileSync('th.js', 'utf8') + '\nreturn { TH };')();
 assert.deepStrictEqual(Object.entries(TH).filter(([k, v]) => v !== k && Object.hasOwn(TH, v) && TH[v] !== v), [], 'translated twice');
 
-// blocks that are the same in every language. Prose blocks (cta, terms, cards, tgrid) are translated, so only their line count must match
+// blocks that are the same in every language. Prose blocks (cta, terms, cards, flow, tgrid) are translated, so only their line count must match
 const fences = src => [...src.replace(/\r/g, '').matchAll(/^(?:> )*(```|~~~)[ \t]*(\w*)\n([\s\S]*?)^(?:> )*\1/gm)]
-  .map(([, , lang, body]) => /^(cta|terms|cards|tgrid\d?)$/.test(lang) ? `${lang}:${body.trim().split('\n').length}` : `${lang}:${body}`);
+  .map(([, , lang, body]) => /^(cta|terms|cards|flow|tgrid\d?)$/.test(lang) ? `${lang}:${body.trim().split('\n').length}` : `${lang}:${body}`);
 
 let total = 0, missing = [], bad = [];
 for (const dir of fs.readdirSync('content', { withFileTypes: true })) {
