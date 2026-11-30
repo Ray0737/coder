@@ -404,6 +404,8 @@ details.ver p{font-size:11px}
 .sopen>.view:not(#sview){display:none}
 #sview[hidden]{display:none}
 .sopen .tab.on:not(#stab){background:none;color:var(--o1)}
+.sopen .tab:not(#stab){cursor:pointer}
+.sopen .tab:not(#stab):hover{color:var(--text);text-decoration:underline;text-underline-offset:2px}
 #stab{padding-right:4px}
 .sec{margin-top:32px}
 .setlist{border:1px solid var(--s0);border-radius:10px;overflow:hidden;margin-top:8px}
