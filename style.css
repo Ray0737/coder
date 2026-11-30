@@ -28,6 +28,41 @@
 }
 :root[data-theme="ivory"] .tree a.on{color:var(--mauve)}
 :root[data-theme="ivory"] .sequote{background:#EBDBBC}
+/* Bright: pure white and black, with exam-app blue, yellow and red */
+:root[data-theme="bright"]{
+  --crust:#ffffff;--mantle:#f4f6fa;--base:#ffffff;
+  --s0:#e3e6ee;--s1:#c9cedb;--o0:#6a6f7c;--o1:#555a66;
+  --sub0:#363a43;--sub1:#23262d;--text:#000000;
+  --mauve:#324dc7;--blue:#0b5cd5;--green:#1b7a3a;--peach:#b84d00;--yellow:#8a6100;
+  --red:#c4242b;--teal:#00736b;--sky:#006a94;--pink:#b0246b;--lavender:#4b46b8;--sapphire:#145f8c;--maroon:#99222f;--flamingo:#a8433c;
+  color-scheme:light;
+}
+/* white panels on a white page need an edge; the open chapter and quotes get blue and highlighter yellow */
+:root[data-theme="bright"] .ed{border:1px solid var(--s0)}
+:root[data-theme="bright"] .tree a.on{color:var(--mauve)}
+:root[data-theme="bright"] .sequote{background:#fff0a8}
+/* Claude: near-black greys with one orange, after the Claude desktop dark look */
+:root[data-theme="claude"]{
+  --crust:#0f0f0e;--mantle:#141413;--base:#1a1a19;
+  --s0:#2c2c2a;--s1:#3d3d3a;--o0:#7d7c75;--o1:#97958c;
+  --sub0:#b3b1a7;--sub1:#cac8be;--text:#f5f4ee;
+  --mauve:#d97757;--blue:#8fb0d8;--green:#a3bd8c;--peach:#e8956f;--yellow:#e0bd7a;
+  --red:#e0766c;--teal:#8cbfb3;--sky:#9bc3d6;--pink:#d9a0b4;--lavender:#b3acd9;--sapphire:#7fa6c4;--maroon:#c98a86;--flamingo:#e3b4a2;
+  color-scheme:dark;
+}
+:root[data-theme="claude"] .tree a.on{color:var(--mauve)}
+/* Strawberry: cream white with a gentle rose, kept soft on purpose */
+:root[data-theme="strawberry"]{
+  --crust:#fff7f7;--mantle:#fcedef;--base:#fffbfb;
+  --s0:#f2d6da;--s1:#e3bcc3;--o0:#85656c;--o1:#74545b;
+  --sub0:#61434a;--sub1:#4a2e35;--text:#33191f;
+  --mauve:#b83b5e;--blue:#3a5f99;--green:#3f7a52;--peach:#b0533a;--yellow:#85600f;
+  --red:#b23a3a;--teal:#27706a;--sky:#2f6785;--pink:#a8457a;--lavender:#665499;--sapphire:#335f82;--maroon:#93384a;--flamingo:#a24e55;
+  color-scheme:light;
+}
+:root[data-theme="strawberry"] .ed{border:1px solid var(--s0)}
+:root[data-theme="strawberry"] .tree a.on{color:var(--mauve)}
+:root[data-theme="strawberry"] .sequote{background:#ffe3e8}
 *{box-sizing:border-box;margin:0;padding:0}
 /* scrollbars like VS Code: no arrows, no track, faint thumb that brightens on hover */
 ::-webkit-scrollbar{width:8px;height:8px}
@@ -370,7 +405,7 @@ a.tab:hover{color:var(--text);text-decoration:underline;text-underline-offset:2p
 .hi{display:flex;align-items:center;gap:8px}
 .hi .i{width:18px;height:18px;color:var(--mauve)}
 .set b{display:block}
-.set p{color:var(--o1);margin-top:2px;max-width:420px}
+.set p{color:var(--o1);margin-top:2px}
 .seg{display:flex;flex:none;background:var(--mantle);border-radius:8px;padding:2px}
 .seg button{padding:3px 12px;border-radius:6px;color:var(--o1);cursor:not-allowed}
 .seg button.on{background:var(--s0);color:var(--text)}
@@ -498,6 +533,8 @@ a.tab:hover{color:var(--text);text-decoration:underline;text-underline-offset:2p
 .callout .ct .i{width:14px;height:14px}
 .callout.aha{background:color-mix(in srgb,var(--yellow) 9%,var(--mantle))}
 .callout.aha .ct{color:var(--yellow)}
+:root[data-theme="bright"] .callout.aha{background:#fff6c2}
+:root[data-theme="strawberry"] .callout.aha{background:#ffe3e8}
 .callout.compare{background:color-mix(in srgb,var(--blue) 9%,var(--mantle))}
 .callout.compare .ct{color:var(--blue)}
 .callout.tip{background:color-mix(in srgb,var(--green) 8%,var(--mantle))}
