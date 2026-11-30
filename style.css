@@ -1666,8 +1666,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .wg .dropviz figcaption{font-size:11px;color:var(--o1)}
 .wg .hwd{font-size:12px;line-height:1.6}
 .wg .hwd>b{font-size:13px;font-weight:400}
-.wg .tpb{padding:4px 8px;border-radius:6px;background:var(--s0);font-weight:400}
-.wg .tpb.on{font-weight:400}
+.wg .tpb{padding:4px 8px;border-radius:6px;background:var(--s0);font-weight:400;transition:background .15s,color .15s}
+.wg .tpb:not(.on):hover{background:var(--s1);color:var(--text)}
+.wg .tpb.on{background:var(--mauve);color:var(--crust);font-weight:400}
 .wg .hwd,.wg .hwd p,.wg .hwd span,.wg .hwd .hwt div{font-size:11px;line-height:1.6}
 .wg .hwd>b{font-size:12px}
 .wg .gpd,.wg .gpd p{font-size:11px;line-height:1.6}
