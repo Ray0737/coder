@@ -419,7 +419,8 @@ details.ver p{font-size:11px}
 .seg{display:flex;flex:none;background:var(--mantle);border-radius:8px;padding:2px}
 .seg button{padding:3px 12px;border-radius:6px;color:var(--o1);cursor:not-allowed}
 .seg button.on{background:var(--s0);color:var(--text)}
-.seg button[data-lang]{cursor:pointer}
+.seg button[data-lang]{cursor:pointer;transition:background .15s,color .15s}
+.seg button[data-lang]:not(.on):hover,.seg button[data-lang]:not(.on):focus-visible{background:var(--s0);color:var(--text)}
 #scrumb{display:none}
 .sopen #scrumb{display:block}
 .sopen .crumb:not(#scrumb){display:none}
