@@ -710,14 +710,14 @@ const WORK = {
       "file": "week4.py",
       "title": "Learning rate and batch size",
       "cutLines": [
-        20,
-        29,
-        45,
-        59,
-        65,
-        85,
-        104,
-        127
+        19,
+        28,
+        44,
+        58,
+        64,
+        84,
+        112,
+        144
       ],
       "labels": [
         "Imports and settings",
@@ -738,9 +738,9 @@ const WORK = {
         "back_prop starts from output minus one-hot, then walks the layers backwards. It uses each W before updating it, and keeps one bias gradient per node; the comment notes that layer_week3.py summed over all nodes instead.",
         "evaluate returns two numbers for a dataset: the cross-entropy loss (the average of -log of the probability given to the correct digit) and the accuracy.",
         "fit shuffles the data every epoch and updates once per batch. Only the training itself is timed. It records the training loss after each epoch and the first epoch that reaches 85% validation accuracy, printing a line every 10 epochs.",
-        "loss_trend gives the loss curve a rough label: increasing, oscillating, slow or smooth. print_table prints one grid with batch sizes as rows and learning rates as columns.",
-        "Loads MNIST from train.csv, scales pixels to 0..1 and holds out 10% for validation. It then trains all twelve pairs, fastest first, resetting the random seed each time so every run starts from the same weights, and prints tables for accuracy, curve shape, final loss, epochs to target and training time.",
-        "Draws one panel per batch size with a loss curve for each learning rate, on a log scale, and saves it as loss_curves.png."
+        "loss_trend gives the loss curve a rough label: increasing, oscillating, slow or smooth. print_table prints one grid with batch sizes as rows and learning rates as columns. print_comparison puts all twelve runs in one table, best accuracy first.",
+        "Loads MNIST from train.csv, scales pixels to 0..1 and holds out 10% for validation. It then trains all twelve pairs, fastest first, resetting the random seed each time so every run starts from the same weights. Each finished run is saved to week4_results.json, so stopping and starting again skips the ones already done. It then prints tables for accuracy, curve shape, final loss, epochs to target, training time and the all-runs comparison.",
+        "Draws one panel per batch size with a loss curve for each learning rate, on a log scale, saves it as loss_curves.png and shows it on screen."
       ],
       "outs": []
     },
