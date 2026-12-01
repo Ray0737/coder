@@ -7,7 +7,7 @@ summary: Score the answer with a cost, roll downhill with gradient descent, and 
 
 This chapter picks up where the MLP chapter stopped: a network of smooth sigmoid neurons with about 24,000 weights and biases, all starting as random numbers. It follows Chapters 1 to 3 of Michael Nielsen's [Neural Networks and Deep Learning](http://neuralnetworksanddeeplearning.com/). The plain story is in the text, and every proof sits in a dropdown.
 
-## Step 1: how wrong is it? The cost function
+## Step 1: how wrong is it? The cost function (loss)
 
 Training needs a single number for "how wrong is the network right now". That number is the **cost** (also called the loss). Nielsen starts with the **quadratic cost**: for each training example, take the gap between the network's output and the right answer, square it, and average over all the examples. A perfect network scores 0, and the bigger the misses, the bigger the cost. Why not simply count how many digits it got right? Because that count jumps in whole steps as weights change, which is the same trap as the hard step neuron: a small nudge usually changes nothing, and sometimes changes everything. The cost is smooth, so it can guide the nudges.
 
