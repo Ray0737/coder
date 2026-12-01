@@ -302,14 +302,39 @@ const find = q => all.filter(x => q && (both(x.n) + ' ' + both(x.g)).includes(q)
 // title bar command search: chapters + pages
 const cmd = $('#cmd'), list = $('#cmd-list');
 let sel = 0;
+// keyword search inside chapters: their text is fetched once, the first time someone types, so there is no index file to rebuild
+let texts = null, loading = false;
+function loadTexts() {
+  if (loading) return;
+  loading = true;
+  const read = async url => { try { const r = await fetch(url); return r.ok ? await r.text() : null; } catch { return null; } };
+  Promise.all(all.map(async x => {
+    const id = slug(x.g) + '/' + slug(x.n);
+    const t = (LANG === 'th' && await read(`/content/${id}.th.md`)) || await read(`/content/${id}.md`);
+    return t && { x, t };
+  })).then(rows => { texts = rows.filter(Boolean); if (!list.hidden) renderCmd(); });
+}
+// chapters whose text mentions the word, most mentions first
+function inText(q) {
+  if (!texts) return [];
+  const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp((/^\w/.test(q) ? '\\b' : '') + safe, 'gi');   // "loss" must not match "glossary"
+  return texts.map(({ x, t }) => ({ x, hits: (t.match(re) || []).length })).filter(m => m.hits).sort((a, b) => b.hits - a.hits);
+}
 function renderCmd(){
   const q = cmd.value.trim().toLowerCase();
   const rows = [
     ...pages.filter(([n]) => both(n).includes(q)).map(([n,h,ic]) => [n,h,ic,'page']),
     ...(q ? find(q) : all.slice(0,8)).map(x => [x.n, href(x.g,x.n), 'file-text', x.g]),
-  ].slice(0,12);
+  ];
+  if (q.length >= 2) {
+    loadTexts();
+    const titled = new Set(find(q));
+    rows.push(...inText(q).filter(m => !titled.has(m.x)).map(({ x, hits }) => [x.n, href(x.g,x.n), 'magnifying-glass', `${x.g} · ${hits}×`]));
+  }
+  rows.splice(12);
   sel = Math.min(sel, Math.max(rows.length - 1, 0));
-  list.innerHTML = rows.map(([n,h,ic,d],k) => `<li><a href="${h}"${k===sel?' class="sel"':''}>${icon(ic)}${esc(n)}<span class="dim">${esc(d)}</span></a></li>`).join('') || '<li class="none">No results</li>';
+  list.innerHTML = rows.map(([n,h,ic,d],k) => `<li><a href="${h}"${k===sel?' class="sel"':''}>${icon(ic)}${esc(n)}<span class="dim">${esc(d)}</span></a></li>`).join('') || `<li class="none">${q.length >= 2 && !texts ? 'Searching chapters…' : 'No results'}</li>`;
   list.hidden = false;
 }
 cmd.onfocus = () => { sel = 0; renderCmd(); };
