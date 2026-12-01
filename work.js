@@ -732,7 +732,7 @@ const WORK = {
       ],
       "note": "Learning rate and batch size compared.",
       "does": [
-        "The settings for the experiment: a 2x100 network, four learning rates (0.001, 0.01, 0.1, 1), three batch sizes (1, 16 and the full training set), 200 epochs and an 85% target accuracy. matplotlib is set to Agg so the graph is saved to a file without opening a window. Batch size 1 is by far the slowest and can take hours.",
+        "The settings for the experiment: a 2x100 network, four learning rates (0.001, 0.01, 0.1, 1), three batch sizes (1, 16 and the full training set), 100 epochs and an 85% target accuracy. matplotlib is set to Agg so the graph is saved to a file without opening a window. Batch size 1 is by far the slowest and can take hours.",
         "sigmoid is used by the hidden layers, with the input clipped to -50..50 so exp cannot overflow. softmax turns the ten output scores into probabilities, after subtracting each column's maximum for the same reason.",
         "NeuralNet builds any list of hidden layers: one weight matrix and one bias vector per layer, started at random between -0.5 and 0.5 in float32. forward_prop returns the activations of every layer, input first, with softmax on the last one.",
         "back_prop starts from output minus one-hot, then walks the layers backwards. It uses each W before updating it, and keeps one bias gradient per node; the comment notes that layer_week3.py summed over all nodes instead.",
