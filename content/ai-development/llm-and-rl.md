@@ -91,7 +91,7 @@ An RL agent takes actions in an environment, gets a reward signal, and gradually
 qlearning
 ```
 
-Press Train and watch the average reward (purple line) climb. At first the agent wanders and sometimes falls into the trap; after enough episodes it settles on a short, direct route. Press Walk to watch it follow the arrows, and switch "Show" to Q-values to shade every cell by its best learned Q-value: the cells closer to the goal glow brighter, because the reward flows backwards through the grid one step at a time.
+Press Train and watch the average reward (bold line) climb. At first the agent wanders and sometimes falls into the trap; after enough episodes it settles on a short, direct route. Press Walk to watch it follow the arrows, and switch "Show" to Q-values to shade every cell by its best learned Q-value: the cells closer to the goal glow brighter, because the reward flows backwards through the grid one step at a time.
 
 ## Q-learning and policy gradient, in one line each
 

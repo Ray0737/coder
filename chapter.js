@@ -2249,7 +2249,7 @@ const widgets = {
   // one neuron, one input of 1: nudge the weight and compare how a step output and a sigmoid output react
   stepsigmoid(el) {
     const step = z => z > 0 ? 1 : 0, sig = z => 1 / (1 + Math.exp(-z)), NUDGE = 0.1, cl = z => Math.max(-6, Math.min(6, z));
-    el.innerHTML = `<p class="wgt">Try it: nudge the weight by +0.1 (peach = step, purple = sigmoid)</p>
+    el.innerHTML = `<p class="wgt">Try it: nudge the weight by +0.1 (dashed = step, solid = sigmoid)</p>
       <div class="wgrow wgctl"><label>weight w <input id="w-ss-w" type="range" min="-4" max="4" step="0.01" value="-0.05"><b class="wgv" id="w-ss-wv"></b></label><label>bias b <input id="w-ss-b" type="range" min="-4" max="4" step="0.01" value="0"><b class="wgv" id="w-ss-bv"></b></label></div>
       <div class="nndiag" id="w-ss-plot"></div>
       <div class="wgtable" id="w-ss-rows"></div>
@@ -2258,7 +2258,7 @@ const widgets = {
     const run = () => {
       const w = +$('#w-ss-w').value, b = +$('#w-ss-b').value, z = w + b, z2 = z + NUDGE;
       $('#w-ss-wv').textContent = w.toFixed(2); $('#w-ss-bv').textContent = b.toFixed(2);
-      $('#w-ss-plot').innerHTML = curveSVG([{ pts: grid.map(x => [x, step(x)]), color: 'var(--peach)' }, { pts: grid.map(x => [x, sig(x)]), color: 'var(--mauve)' }],
+      $('#w-ss-plot').innerHTML = curveSVG([{ pts: grid.map(x => [x, step(x)]), color: 'var(--peach)', dash: '5 4' }, { pts: grid.map(x => [x, sig(x)]), color: 'var(--mauve)' }],
         { xMin: -6, xMax: 6, yMin: 0, yMax: 1, xLabel: 'z = w + b', yLabel: 'output', dots: [{ x: cl(z), y: step(z), color: 'var(--peach)' }, { x: cl(z), y: sig(z), color: 'var(--mauve)' }] });
       const d1 = step(z2) - step(z), d2 = sig(z2) - sig(z);
       $('#w-ss-rows').innerHTML = `<div class="afrow"><div><span>Step</span><small>${step(z)} → ${step(z2)}</small><b>change ${d1.toFixed(3)}</b></div><div><span>Sigmoid</span><small>${sig(z).toFixed(3)} → ${sig(z2).toFixed(3)}</small><b>change ${d2.toFixed(3)}</b></div></div>`;
@@ -2373,7 +2373,7 @@ const widgets = {
   costcompare(el) {
     const sig = z => 1 / (1 + Math.exp(-z)), EP = 300, starts = { 'Mildly wrong': [0.6, 0.9], 'Badly wrong': [2, 2] };
     let which = 'Badly wrong';
-    el.innerHTML = `<p class="wgt">Try it: same neuron, same target 0, two cost functions (peach = quadratic, purple = cross-entropy)</p>
+    el.innerHTML = `<p class="wgt">Try it: same neuron, same target 0, two cost functions (dashed = quadratic, solid = cross-entropy)</p>
       <div class="wgrow wgctl"><span id="w-cc-tabs" style="display:inline-flex;gap:6px"></span>
         <label>η <input id="w-cc-eta" type="range" min="0.05" max="0.5" step="0.01" value="0.15" style="width:110px"><b class="wgv" id="w-cc-etav"></b></label></div>
       <div class="nndiag" id="w-cc-plot"></div><div class="wgtable" id="w-cc-rows"></div>`;
@@ -2384,7 +2384,7 @@ const widgets = {
       const eta = +$('#w-cc-eta').value; $('#w-cc-etav').textContent = eta.toFixed(2);
       $$('#w-cc-tabs button').forEach(t => t.classList.toggle('on', t.dataset.k === which));
       const q = sim(eta, false), c = sim(eta, true), half = s => { const i = s.findIndex(p => p[1] < 0.5); return i < 0 ? `not within ${EP} epochs` : `epoch ${i}`; };
-      $('#w-cc-plot').innerHTML = curveSVG([{ pts: q, color: 'var(--peach)' }, { pts: c, color: 'var(--mauve)' }], { xMin: 0, xMax: EP, yMin: 0, yMax: 1, xLabel: 'epoch', yLabel: 'output a (target 0)' });
+      $('#w-cc-plot').innerHTML = curveSVG([{ pts: q, color: 'var(--peach)', dash: '5 4' }, { pts: c, color: 'var(--mauve)' }], { xMin: 0, xMax: EP, yMin: 0, yMax: 1, xLabel: 'epoch', yLabel: 'output a (target 0)' });
       $('#w-cc-rows').innerHTML = `<div class="afrow"><div><span>Quadratic</span><small>output below 0.5 at</small><b>${half(q)}</b></div><div><span>Cross-entropy</span><small>output below 0.5 at</small><b>${half(c)}</b></div></div>`;
     };
     $('#w-cc-tabs').onclick = e => { const b = e.target.closest('button'); if (b) { which = b.dataset.k; run(); } };
