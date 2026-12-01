@@ -85,6 +85,7 @@ const SRC = [
    "Code - Deeplearn/draft_train_MLP_1.py",
    "Code - Deeplearn/draft_train_MLP_2.py",
    "Code - Deeplearn/layer_week3.py",
+   "Code - Deeplearn/week4.py",
    "Code - Raspi/calibrate_colors.py",
    "Code - Raspi/optimize_model.py",
    "Code - Raspi/setup.sh",

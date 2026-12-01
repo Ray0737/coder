@@ -705,6 +705,46 @@ const WORK = {
       outs: [],
     },
   ],
+  'ai-development/training-a-network': [
+    {
+      "file": "week4.py",
+      "title": "Learning rate and batch size",
+      "cutLines": [
+        20,
+        29,
+        45,
+        59,
+        65,
+        85,
+        104,
+        127
+      ],
+      "labels": [
+        "Imports and settings",
+        "sigmoid and softmax",
+        "Build and forward pass",
+        "Backpropagation",
+        "Loss and accuracy",
+        "Training loop",
+        "Loss trend and tables",
+        "main: run every pair",
+        "Loss curves graph"
+      ],
+      "note": "Learning rate and batch size compared.",
+      "does": [
+        "The settings for the experiment: a 2x100 network, four learning rates (0.001, 0.01, 0.1, 1), three batch sizes (1, 16 and the full training set), 200 epochs and an 85% target accuracy. matplotlib is set to Agg so the graph is saved to a file without opening a window. Batch size 1 is by far the slowest and can take hours.",
+        "sigmoid is used by the hidden layers, with the input clipped to -50..50 so exp cannot overflow. softmax turns the ten output scores into probabilities, after subtracting each column's maximum for the same reason.",
+        "NeuralNet builds any list of hidden layers: one weight matrix and one bias vector per layer, started at random between -0.5 and 0.5 in float32. forward_prop returns the activations of every layer, input first, with softmax on the last one.",
+        "back_prop starts from output minus one-hot, then walks the layers backwards. It uses each W before updating it, and keeps one bias gradient per node; the comment notes that layer_week3.py summed over all nodes instead.",
+        "evaluate returns two numbers for a dataset: the cross-entropy loss (the average of -log of the probability given to the correct digit) and the accuracy.",
+        "fit shuffles the data every epoch and updates once per batch. Only the training itself is timed. It records the training loss after each epoch and the first epoch that reaches 85% validation accuracy, printing a line every 10 epochs.",
+        "loss_trend gives the loss curve a rough label: increasing, oscillating, slow or smooth. print_table prints one grid with batch sizes as rows and learning rates as columns.",
+        "Loads MNIST from train.csv, scales pixels to 0..1 and holds out 10% for validation. It then trains all twelve pairs, fastest first, resetting the random seed each time so every run starts from the same weights, and prints tables for accuracy, curve shape, final loss, epochs to target and training time.",
+        "Draws one panel per batch size with a loss curve for each learning rate, on a log scale, and saves it as loss_curves.png."
+      ],
+      "outs": []
+    },
+  ],
   'circuits-arduino-gpio/led-blink-and-active-levels': [
     {
       file: 'digital.ino', title: 'Active high and active low', lang: 'cpp',
@@ -1029,6 +1069,7 @@ const ABOUT = {
   "basic-python/pandas_demo.py": "Three Pandas examples: build and clean a table, ask questions of it, and prepare it for a model.",
   "ai-development/MLP_train_week2.py": "A neural network built with only NumPy and trained on the MNIST digits. Every part of the training loop is written by hand.",
   "ai-development/layer_week3.py": "An experiment that compares six networks, with 1, 2 or 3 hidden layers of 10 or 100 nodes each, on the same MNIST data.",
+  "ai-development/week4.py": "An experiment that tries four learning rates against three batch sizes on the same two-layer MNIST network.",
   "ai-development/activation_week3.py": "An experiment that compares ReLU, sigmoid and tanh as the activation function of the same network.",
   "circuits-arduino-gpio/digital.ino": "Two LEDs wired differently, one active high and one active low, driven by digitalWrite. It shows why the wiring changes the code.",
   "circuits-arduino-gpio/fade.ino": "Fades three LEDs with analogWrite. It shows PWM on an Arduino, where a number from 0 to 255 sets the brightness.",
