@@ -323,12 +323,14 @@ function paintGroup(btn, on){
   btn.setAttribute('aria-expanded', on);
   btn.querySelector('use').setAttribute('href', on ? '#i-caret-down' : '#i-caret-right');
 }
+// the Work page has a second folder with the same name as a Code one, so folders are painted by name
+const paintSame = (g, on) => [...$$('.grp')].filter(b => b.dataset.g === g).forEach(b => paintGroup(b, on));
 // open or close a folder in the sidebar, and remember which ones are open (coder:open) for every page and visit
 function setGroup(btn, on){
-  paintGroup(btn, on);
-  try { localStorage.setItem('coder:open', JSON.stringify([...$$('.grp')].filter(b => b.getAttribute('aria-expanded') === 'true').map(b => b.dataset.g))); } catch {}
+  paintSame(btn.dataset.g, on);
+  try { localStorage.setItem('coder:open', JSON.stringify([...new Set([...$$('.grp')].filter(b => b.getAttribute('aria-expanded') === 'true').map(b => b.dataset.g))])); } catch {}
 }
-(load('coder:open') || []).forEach(g => { const b = [...$$('.grp')].find(x => x.dataset.g === g); if (b) paintGroup(b, true); });
+(load('coder:open') || []).forEach(g => paintSame(g, true));
 $('#toggle').onclick = toggle;
 $('#tree').onclick = e => { const b = e.target.closest('.grp'); if (b) setGroup(b, b.getAttribute('aria-expanded') !== 'true'); };
 $$('[data-open]').forEach(a => a.onclick = e => { e.preventDefault(); open(); });

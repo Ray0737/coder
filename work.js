@@ -1098,18 +1098,20 @@ if (LANG === 'th') wItems.forEach(f => {
 });
 
 // ---- the sidebar: same hierarchy as Main, but the chapters that have work are replaced by their real files
-$('#p-main h2').textContent = 'Work';
+// the files are added as a third side of the tree, so the Code and Academic buttons can still switch away from them
 // Work has no sub-sections and no empty chapters: a class lists its files one after another, and a class with no files is left out
 let wYr = '';
-$('#tree').innerHTML = notes.map(([g, ic, c, ns, yr]) => {
+$('#tree').insertAdjacentHTML('beforeend', '<div data-side="work">' + notes.map(([g, ic, c, ns, yr]) => {
   const cs = slug(g);
   const items = ns.map(n => (WORK[cs + '/' + slug(n)] || []).map(f => `<li style="--c:var(--${c})"><a href="work.html#${cs}/${f.file}">${icon('code')}${esc(f.file)}</a></li>`).join('')).join('');
   if (!items) return '';
   const head = yr !== wYr ? `<p class="yr">${yr}</p>` : '';
   wYr = yr;
   return head + `<button class="grp" style="--c:var(--${c})" aria-expanded="false" data-g="${esc(g)}">${icon('caret-right')}<svg class="i f"><use href="#i-${ic}"/></svg><span>${esc(g)}</span></button><ul class="tree">${items}</ul>`;
-}).join('');
-(load('coder:open') || []).forEach(g => { const b = [...$$('.grp')].find(x => x.dataset.g === g); if (b) paintGroup(b, true); });
+}).join('') + '</div>');
+setMode('work', false);
+$('#side-h').textContent = 'Work';
+(load('coder:open') || []).forEach(g => paintSame(g, true));
 
 // ---- the main panel
 function setHead(title, crumb) {
