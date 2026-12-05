@@ -53,8 +53,8 @@
     show(Object.keys(items)[0]);
   };
   // sliders above a drawing
-  const slid = (el, title, sliders, render) => {
-    el.innerHTML = `<p class="wgt">${title}</p><div class="wgrow">${sliders.map(([id, label, min, max, val]) => `<label>${label} <b data-v="${id}">${val}</b><input type="range" data-s="${id}" min="${min}" max="${max}" value="${val}"></label>`).join('')}</div><div class="nndiag acad"></div><p class="wgo"></p>`;
+  const slid = (el, title, sliders, render, extra = '') => {
+    el.innerHTML = `<p class="wgt">${title}</p><div class="wgrow">${sliders.map(([id, label, min, max, val]) => `<label>${label} <b data-v="${id}">${val}</b><input type="range" data-s="${id}" min="${min}" max="${max}" value="${val}"></label>`).join('')}</div>${extra}<div class="nndiag acad"></div><p class="wgo"></p>`;
     const run = () => {
       const v = {};
       el.querySelectorAll('[data-s]').forEach(i => { v[i.dataset.s] = +i.value; el.querySelector(`[data-v="${i.dataset.s}"]`).textContent = i.value; });
@@ -64,6 +64,60 @@
     };
     el.addEventListener('input', run);
     run();
+  };
+
+  // ray diagram. kind: 'lens' or 'mirror'; f in cm, + gathers, − spreads, Infinity = flat. Thin element, rays near the axis
+  const optics = (el, title, kind, f) => {
+    const mirror = kind === 'mirror', flat = !isFinite(f), gathers = f > 0 && !flat;
+    const W = 400, k = 5, oy = 110, h = 38, ox = mirror && !flat ? 270 : 200, out = mirror ? -1 : 1, F = flat ? 0 : f * k;
+    const stages = gathers
+      ? [[mirror ? 'Beyond C' : 'Beyond 2F', 30], [mirror ? 'At C' : 'At 2F', 20], [mirror ? 'Between C and F' : 'Between F and 2F', 15], ['At F', 10], ['Inside F', 5]]
+      : [['Object far', 30], ['Object middle', 15], ['Object near', 5]];
+    const name = s => gathers ? stages[s > 20 ? 0 : s === 20 ? 1 : s > 10 ? 2 : s === 10 ? 3 : 4][0] : stages[s > 20 ? 0 : s > 9 ? 1 : 2][0];
+    // a line with an arrowhead half way, so the direction of the light shows
+    const ray = (x1, y1, x2, y2) => L(x1, y1, x2, y2, 'sub0', 1.5) + A(x1, y1, x1 + (x2 - x1) * .55, y1 + (y2 - y1) * .55, 'sub0', 1.5);
+    const dash = (x1, y1, x2, y2) => L(x1, y1, x2, y2, 'o1', 1, '4 3');
+    const mark = (x, label) => C(x, oy, 3, 'text', 'text') + T(x, oy + 17, label, 'sub0', 13);
+    const shape = () => {
+      const line = d => `<path d="${d}" fill="none" stroke="${c('text')}" stroke-width="2"/>`;
+      if (!mirror) return f > 0 ? `<ellipse cx="${ox}" cy="${oy}" rx="8" ry="85" fill="none" stroke="${c('text')}" stroke-width="1.5"/>`
+        : line(`M${ox - 10} 25 L${ox + 10} 25 Q${ox} ${oy} ${ox + 10} 195 L${ox - 10} 195 Q${ox} ${oy} ${ox - 10} 25 Z`);
+      const bend = flat ? 0 : gathers ? -13 : 13;        // x of the tips: concave curls toward the object
+      const back = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(i => { const x = ox + bend * (i * i / 16); return L(x + 1, oy + i * 20, x + 8, oy + i * 20 - 7, 'o1', 1); }).join('');
+      return line(`M${ox + bend} 30 Q${ox - bend} ${oy} ${ox + bend} 190`) + back;
+    };
+    const points = () => flat ? '' : mirror
+      ? mark(ox, '') + T(ox - 11, oy + 17, 'P', 'sub0', 13) + mark(ox - F, 'F') + mark(ox - 2 * F, 'C')
+      : mark(ox, 'O') + [-2, -1, 1, 2].map(n => mark(ox + n * Math.abs(F), Math.abs(n) === 2 ? '2F' : 'F')).join('');
+    const start = gathers ? 30 : 15;
+    const buttons = `<div class="wgrow stages">${stages.map(([n, s]) => `<button type="button" class="seg2${s === start ? ' on' : ''}" data-at="${s}">${n}</button>`).join('')}</div>`;
+    slid(el, title, [['s', 'object distance (cm)', 3, flat ? 30 : 35, start]], ({ s }) => {
+      const x0 = ox - s * k, tip = oy - h, atF = gathers && s === f;
+      const q = flat ? -s : atF ? null : f * s / (s - f), M = atF ? 0 : -q / s;
+      const ix = atF ? 0 : ox + out * q * k, iy = oy - h * M;
+      // two rays only: one through the middle (O or P), one parallel to the axis. A flat mirror gets a second slanted ray instead
+      let rays = '';
+      [0, flat ? -45 : h].forEach(up => {
+        const hy = oy - up, end = out > 0 ? W - 6 : 6;
+        rays += ray(x0, tip, ox, hy);
+        const slope = atF ? out * h / (s * k) : (iy - hy) / (ix - ox);
+        rays += ray(ox, hy, end, hy + slope * (end - ox));
+        // dashed: traced back to where the light only seems to come from (a spreading parallel ray traces to F)
+        if (up === h && f < 0) rays += dash(ox, hy, mirror ? ox - F : ox + F, oy);
+        else if (!atF && q < 0) rays += dash(ox, hy, ix, iy);
+      });
+      const arrow = (x, y, col) => A(x, oy, x, y, col, 3);
+      const pic = L(6, oy, W - 6, oy, 's1', 1) + shape() + rays + points() + arrow(x0, tip, 'text') + T(x0, tip - 7, 'object', 'text', 12)
+        + (atF ? '' : arrow(ix, iy, 'hi') + T(ix, iy + (M > 0 ? -7 : 15), 'image', 'hi', 12));
+      el.querySelectorAll('[data-at]').forEach(b => b.classList.toggle('on', +b.dataset.at === s));
+      const say = atF ? 'At F: the rays leave parallel, no image.'
+        : `${name(s)}: image distance ${+q.toFixed(1)} cm, magnification ${+M.toFixed(2)}. ${q > 0 ? 'Real and upside down' : 'Virtual and upright'}.`;
+      return [svg(W, 220, clip(`op${kind}${flat ? 'p' : f > 0 ? 'a' : 'b'}`, 0, 0, W, 220, pic)), say];
+    }, buttons);
+    el.querySelector('.stages').onclick = e => {
+      const b = e.target.closest('[data-at]'), range = el.querySelector('[data-s]');
+      if (b) { range.value = b.dataset.at; range.dispatchEvent(new Event('input', { bubbles: true })); }
+    };
   };
 
   // ---- sets
@@ -491,24 +545,12 @@
         return [svg(360, 200, pic), s <= 1 ? `Angle in air = ${(Math.asin(s) * 180 / Math.PI).toFixed(1)}°.` : 'Past the critical angle (about 41.8°): total internal reflection.'];
       });
     },
-    lensray(el) {
-      slid(el, 'Move the object in front of a convex lens (f = 10 cm)', [['s', 'object distance (cm)', 4, 30, 25]], ({ s }) => {
-        const k = 5, ox = 180, oy = 100, h = 30, f = 10 * k, x0 = ox - s * k;
-        const arrow = (x, len, col) => A(x, oy, x, oy - len, col, 2.5);
-        let rays = L(x0, oy - h, ox, oy - h, 'sub0'), say = 'At the focus the rays leave parallel: no image.';
-        let pic = L(10, oy, 350, oy, 's1', 1) + `<ellipse cx="${ox}" cy="${oy}" rx="7" ry="70" fill="none" stroke="${c('text')}"/>` + C(ox - f, oy, 3, 'text', 'text') + C(ox + f, oy, 3, 'text', 'text') + T(ox - f, oy + 16, 'F', 'o1', 12) + T(ox + f, oy + 16, 'F', 'o1', 12) + arrow(x0, h, 'text');
-        // slopes of the two rays after the lens: one passes through the far focus, one goes straight through the centre
-        const m1 = h / f, m2 = h / (s * k);
-        rays += L(ox, oy - h, 350, oy - h + m1 * 170, 'sub0') + L(x0, oy - h, 350, oy - h + m2 * (350 - x0), 'sub0');
-        if (s !== 10) {
-          const q = 10 * s / (s - 10), M = -q / s, ix = ox + q * k;
-          if (q < 0) rays += L(ox, oy - h, ix, oy - h * M, 'o1', 1, '4 3') + L(x0, oy - h, ix, oy - h * M, 'o1', 1, '4 3');
-          pic += arrow(ix, h * M, 'hi');
-          say = `Image distance ${+q.toFixed(1)} cm, magnification ${+M.toFixed(2)}. ` + (q > 0 ? 'Real and upside down.' : 'Virtual and upright.');
-        }
-        return [svg(360, 200, clip('lnc', 0, 0, 360, 200, pic + rays)), say];
-      });
-    },
+    // one ray diagram for every lens and mirror
+    lensconvex: el => optics(el, 'Convex lens, f = 10 cm', 'lens', 10),
+    lensconcave: el => optics(el, 'Concave lens, f = −10 cm', 'lens', -10),
+    mirrorconcave: el => optics(el, 'Concave mirror, f = 10 cm, C = 20 cm', 'mirror', 10),
+    mirrorconvex: el => optics(el, 'Convex mirror, f = −10 cm, C = −20 cm', 'mirror', -10),
+    mirrorplane: el => optics(el, 'Plane mirror', 'mirror', Infinity),
     // ---- M.5: sound
     soundfall(el) {
       slid(el, 'Walk away from a 100 dB speaker at 1 m', [['r', 'distance (m)', 1, 20, 4]], ({ r }) => {

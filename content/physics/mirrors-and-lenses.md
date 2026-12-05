@@ -21,6 +21,10 @@ summary: Treat light as straight rays to explain mirrors, bending at surfaces, t
 | way up | upright, left and right swapped |
 | type | virtual |
 
+```widget
+mirrorplane
+```
+
 ## Refraction and Snell's law
 
 ```math
@@ -83,6 +87,53 @@ Used in optical fibre, binocular prisms and the sparkle of diamond.
 
 Mirror: `f = R / 2`.
 
+## Points on a mirror or lens
+
+| Point | Name | Meaning |
+|---|---|---|
+| P | pole (mirror) | middle of the mirror surface |
+| O | optical centre (lens) | middle of the lens |
+| F | focus | where parallel rays meet, or seem to come from |
+| C | centre of curvature (mirror) | centre of the sphere the mirror is cut from, PC = 2f |
+| 2F | twice the focal length (lens) | plays the role of C |
+
+## Easy rays for a curved mirror
+
+| Ray goes in | Comes back |
+|---|---|
+| parallel to the axis | through F (convex: as if from F) |
+| through F (convex: toward F) | parallel to the axis |
+| through C (convex: toward C) | straight back on itself |
+| to the pole P | at the same angle on the other side of the axis |
+
+> [!tip] Drag the slider, or press a stage button. Solid lines are real light. Dashed lines are where the light only seems to come from. The diagrams below draw only two rays: the parallel ray and the ray to the pole P.
+
+### Concave mirror: gathers light
+
+```widget
+mirrorconcave
+```
+
+| Object at | s | s′ | M | Image |
+|---|---|---|---|---|
+| beyond C | 30 cm | 15 cm | −0.5 | real, inverted, smaller |
+| C | 20 cm | 20 cm | −1 | real, inverted, same size |
+| between C and F | 15 cm | 30 cm | −2 | real, inverted, bigger |
+| F | 10 cm | none | | rays leave parallel |
+| inside F | 5 cm | −10 cm | +2 | virtual, upright, bigger |
+
+### Convex mirror: spreads light
+
+```widget
+mirrorconvex
+```
+
+| s | s′ | M | Image |
+|---|---|---|---|
+| 30 cm | −7.5 cm | +0.25 | virtual, upright, smaller |
+| 15 cm | −6 cm | +0.4 | virtual, upright, smaller |
+| 5 cm | −3.33 cm | +0.67 | virtual, upright, smaller |
+
 ## Three easy rays for a convex lens
 
 | Ray goes in | Comes out |
@@ -91,8 +142,22 @@ Mirror: `f = R / 2`.
 | through the centre | straight on |
 | through the near focus | parallel to the axis |
 
+The diagram draws two of them: the parallel ray and the ray through the centre.
+
 ```widget
-lensray
+lensconvex
+```
+
+## Concave lens: spreads light
+
+| Ray goes in | Comes out |
+|---|---|
+| parallel to the axis | as if from the near focus |
+| through the centre | straight on |
+| toward the far focus | parallel to the axis |
+
+```widget
+lensconcave
 ```
 
 ## The equations

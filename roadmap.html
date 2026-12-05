@@ -81,7 +81,10 @@
 // the class list and the chapter slugs come from shell.js, so the roadmap and the Main tree always agree
 const doneSet = new Set(load('coder:done') || []);
 let nDone = 0, nTotal = 0, cDone = 0, cProg = 0, cAvail = 0;
-$('#path').innerHTML = notes.map(([g, ic, c, ns, yr]) => {
+// the path runs by school year (M.4, M.5, M.6, then the rest); sort is stable, so Code comes before Academic inside a year
+const rank = yr => ({ 'M.4': 4, 'M.5': 5, 'M.6': 6, Extra: 7 })[yr.split(' ')[0]] || 8;
+const byYear = [...notes].sort((a, b) => rank(a[4]) - rank(b[4]));
+$('#path').innerHTML = byYear.map(([g, ic, c, ns, yr]) => {
   const real = ns.filter(n => !n.startsWith('# ') && n !== 'Coming soon');
   const soon = !real.length;
   const got = real.filter(n => doneSet.has(slug(g) + '/' + slug(n))).length;
@@ -95,7 +98,7 @@ $('#path').innerHTML = notes.map(([g, ic, c, ns, yr]) => {
 }).join('');
 
 // filter tabs: one per year found in the path, "All" first; clicking shows only that year's modules
-const yrs = [...new Set(notes.map(([,,,,yr]) => yr.split(' ')[0]))];
+const yrs = [...new Set(byYear.map(([,,,,yr]) => yr.split(' ')[0]))];
 $('#yrfilter').insertAdjacentHTML('beforeend', yrs.map(y => `<button data-yr="${esc(y)}">${esc(y)}</button>`).join(''));
 $('#yrfilter').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;

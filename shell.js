@@ -173,13 +173,15 @@ const notes = [
   ['Research','lightbulb','sapphire',['Coming soon'],'M.6 Capstone'],
   ['Final Project','sparkle','flamingo',['Coming soon'],'M.6 Capstone'],
   ['AI Now','globe','blue',['History of AI','State of AI','AI Providers'],'Extra'],
-  // academic side (M.4 and M.5 maths and physics)
-  ['Math','calculator','blue',['# Sets','Subsets','Set operations','# Logic','Truth tables','Inference','# Real numbers','Polynomials','Inequalities',
-    '# Analytic geometry','Points and lines','# Conic sections','Circle and parabola','Ellipse and hyperbola','# Functions','Domain and range','Composite, inverse','Types of functions',
-    '# M.5 Exp and log','Exponentials','Logarithms','Log equations','# M.5 Matrices','Matrix operations','Determinants','Adjoint and inverse','Row operations','Linear systems','# M.5 Vectors','Vector basics','Dot and cross product'],'School'],
-  ['Physics','atom','green',['# Motion','Kinematics','Graphs and free fall','# Forces','Newton laws','Inclined planes','# Curved motion','Projectile motion','Circular motion','# Balance','Moments','# Energy and momentum','Work and energy','Momentum',
-    '# M.5 Oscillation','Harmonic motion','Springs and pendulums','# M.5 Waves','Wave speed','Standing waves','# M.5 Light','Interference','Mirrors and lenses','# M.5 Sound','Sound level','Beats and Doppler','# M.5 Solids and fluids','Elasticity','Density and pressure'],'School'],
-  ['Chemistry','flask','teal',['Coming soon'],'School'],
+  // academic side, by school year; the same subject name in each year shares one content folder
+  ['Math','calculator','blue',['# Sets','Subsets','Set operations','# Logic','Truth tables','Inference','# Real numbers','Polynomials','Inequalities','# Analytic geometry','Points and lines','# Conic sections','Circle and parabola','Ellipse and hyperbola','# Functions','Domain and range','Composite, inverse','Types of functions'],'M.4'],
+  ['Physics','atom','green',['# Motion','Kinematics','Graphs and free fall','# Forces','Newton laws','Inclined planes','# Curved motion','Projectile motion','Circular motion','# Balance','Moments','# Energy and momentum','Work and energy','Momentum'],'M.4'],
+  ['Math','calculator','blue',['# Exp and log','Exponentials','Logarithms','Log equations','# Matrices','Matrix operations','Determinants','Adjoint and inverse','Row operations','Linear systems','# Vectors','Vector basics','Dot and cross product'],'M.5'],
+  ['Physics','atom','green',['# Oscillation','Harmonic motion','Springs and pendulums','# Waves','Wave speed','Standing waves','# Light','Interference','Mirrors and lenses','# Sound','Sound level','Beats and Doppler','# Solids and fluids','Elasticity','Density and pressure'],'M.5'],
+  ['Chemistry','flask','teal',['Coming soon'],'M.5'],
+  ['Math','calculator','blue',['Coming soon'],'M.6'],
+  ['Physics','atom','green',['Coming soon'],'M.6'],
+  ['Chemistry','flask','teal',['Coming soon'],'M.6'],
   ['SAT','exam','peach',['Coming soon'],'Exam prep'],
   ['IELTS','book-open','red',['Coming soon'],'Exam prep'],
 ];
@@ -189,9 +191,9 @@ const esc = s => s.replace(/&/g,'&amp;');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const icon = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 // chapter addresses: /m5/ai-development/mlp on the live site (vercel.json rewrites them to chapter.html), chapter.html#ai-development/mlp when opened locally, where nothing rewrites
-const yrOf = Object.fromEntries(notes.map(([g,,,,yr]) => [slug(g), yr.split(' ')[0].toLowerCase().replace('.', '')]));
+const yrOf = Object.fromEntries(notes.flatMap(([g,,,ns,yr]) => ns.map(n => [slug(g) + '/' + slug(n), yr.split(' ')[0].toLowerCase().replace('.', '')])));
 const pretty = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-const pathById = id => pretty ? `/${yrOf[id.split('/')[0]]}/${id}` : `chapter.html#${id}`;
+const pathById = id => pretty ? `/${yrOf[id]}/${id}` : `chapter.html#${id}`;
 const href = (g,n) => pathById(slug(g) + '/' + slug(n));
 const all = notes.flatMap(([g,ic,c,ns]) => ns.filter(n => n !== 'Coming soon' && !n.startsWith('# ')).map(n => ({g,c,n})));
 const item = ({g,c,n}) => `<li style="--c:var(--${c})"><a href="${href(g,n)}" data-ch="${slug(g)}/${slug(n)}">${icon('file-text')}${esc(n)}</a></li>`;
@@ -267,14 +269,15 @@ if (panes.length) {
   openTab(location.hash.slice(1));
 }
 
-// two sides: Tech, and Academic (the school years named below)
-const modeOf = yr => yr === 'School' || yr === 'Exam prep' ? 'acad' : 'tech';
+// two sides: Tech years carry a theme ("M.4 Foundations"), Academic years are bare ("M.4"), plus exam prep
+const modeOf = yr => /^M\.\d$/.test(yr) || yr === 'Exam prep' ? 'acad' : 'tech';
+const folderId = (g, yr) => /^M\.\d$/.test(yr) ? `${g} ${yr}` : g;
 $('#tree').innerHTML = ['tech', 'acad'].map(m => {
   let lastYr = '';
   return `<div data-side="${m}">` + notes.filter(x => modeOf(x[4]) === m).map(([g,ic,c,ns,yr]) => {
     const head = yr !== lastYr ? `<p class="yr">${yr}</p>` : '';
     lastYr = yr;
-    return head + `<button class="grp" style="--c:var(--${c})" aria-expanded="false" data-g="${esc(g)}">${icon('caret-right')}<svg class="i f"><use href="#i-${ic}"/></svg><span>${esc(g)}</span></button><ul class="tree">${ns.map(n=>n.startsWith('# ')?`<li class="sub">${esc(n.slice(2))}</li>`:item({g,c,n})).join('')}</ul>`;
+    return head + `<button class="grp" style="--c:var(--${c})" aria-expanded="false" data-g="${esc(folderId(g, yr))}">${icon('caret-right')}<svg class="i f"><use href="#i-${ic}"/></svg><span>${esc(g)}</span></button><ul class="tree">${ns.map(n=>n.startsWith('# ')?`<li class="sub">${esc(n.slice(2))}</li>`:item({g,c,n})).join('')}</ul>`;
   }).join('') + '</div>';
 }).join('');
 const recent = $('#recent');
@@ -288,16 +291,17 @@ $('#done').insertAdjacentText('beforeend', (load('coder:done') || []).length + '
 const side = $('#side');
 function showPanel(id){ $$('.panel').forEach(el => el.hidden = el.id !== 'p-' + id); }
 const open = () => { side.hidden = false; showPanel('main'); };
-// like VS Code with no folder open: the Welcome page starts with two buttons, other pages reopen the last side used
+// the side last clicked stays locked on every page; the two-button picker shows on a first visit (or the Home icon on Home).
+// A chapter from the other side shows its own tree without moving the lock
 let mode = null;
-function setMode(m){
+function setMode(m, keep = true){
   mode = m;
   $('#pick').hidden = !!m;
   $('#side-h').textContent = m === 'tech' ? 'Code' : m === 'acad' ? 'Academic' : 'Explorer';
   $$('#tree > div').forEach(d => d.hidden = d.dataset.side !== m);
   $$('.act [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m && (page === 'home' || page === 'chapter')));
   if (page === 'home') $('#homebtn').classList.toggle('on', !m);
-  if (m) try { localStorage.setItem('coder:mode', JSON.stringify(m)); } catch {}
+  if (m && keep) try { localStorage.setItem('coder:mode', JSON.stringify(m)); } catch {}
 }
 // a chapter opens its own side
 const chapterMode = () => {
@@ -305,8 +309,8 @@ const chapterMode = () => {
   const x = notes.find(n => slug(n[0]) === g);
   return x && modeOf(x[4]);
 };
-setMode(page === 'home' ? null : (page === 'chapter' && chapterMode()) || load('coder:mode') || 'tech');
-if (page === 'chapter') addEventListener('hashchange', () => setMode(chapterMode() || mode));
+setMode((page === 'chapter' && chapterMode()) || load('coder:mode') || (page === 'home' ? null : 'tech'), false);
+if (page === 'chapter') addEventListener('hashchange', () => setMode(chapterMode() || mode, false));
 $$('[data-mode]').forEach(b => b.onclick = () => {
   // clicking the lit icon again hides the sidebar, as in VS Code
   if (b.closest('.act') && mode === b.dataset.mode && !side.hidden && !$('#p-main').hidden) { side.hidden = true; return; }
