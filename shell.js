@@ -299,7 +299,9 @@ function setMode(m, keep = true){
   $('#pick').hidden = !!m;
   $('#side-h').textContent = m === 'tech' ? 'Code' : m === 'acad' ? 'Academic' : 'Explorer';
   $$('#tree > div').forEach(d => d.hidden = d.dataset.side !== m);
-  $$('.act [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m && (page === 'home' || page === 'chapter')));
+  $$('.act [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m && ['home', 'chapter', 'work'].includes(page)));
+  // on Work the light moves between its own icon and Code or Academic, following the tree on show
+  if (page === 'work') $('.act a[href="work.html"]').classList.toggle('on', m === 'work');
   if (page === 'home') $('#homebtn').classList.toggle('on', !m);
   if (m && keep) try { localStorage.setItem('coder:mode', JSON.stringify(m)); } catch {}
 }
