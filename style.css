@@ -1862,7 +1862,8 @@ td .mx,li .mx,p .mx{font-size:.92em;line-height:1.5;margin:3px 1px;color:var(--t
 .clone button:hover{text-decoration:underline;text-underline-offset:2px}
 /* theme picker: each choice is a small window of the site */
 button.flv{display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;color:var(--sub0)}
-button.flv svg{display:block;width:100%;height:auto;border-radius:10px;border:2px solid var(--s0)}
+/* the pictures have corners of 10 in a 300 x 180 box, so the outline scales with them and adds its own 2px */
+button.flv svg{display:block;width:100%;height:auto;border-radius:calc(3.333% + 2px) / calc(5.556% + 2px);border:2px solid var(--s0)}
 button.flv:hover svg{border-color:var(--s1)}
 button.flv.on svg{border-color:var(--mauve)}
 .flv .nm{display:flex;justify-content:space-between;font-size:12px;padding:0 4px}
