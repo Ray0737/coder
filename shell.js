@@ -1,9 +1,9 @@
 // Shared shell for every page: icons, title bar, activity bar, sidebar, footer, search, tooltips, developer card.
-// theme: Mocha unless the visitor picked another in Settings. Set before anything draws.
+// theme: Bright unless the visitor picked another in Settings. Set before anything draws.
 const THEMES = { mocha: '#11111b', ivory: '#FAFAF7', mono: '#0a0a0a', bright: '#2c56a0', claude: '#0f0f0e', strawberry: '#fff7f7' };
-let theme = 'mocha';
-try { theme = localStorage.getItem('coder:theme') || 'mocha'; } catch {}
-if (!THEMES[theme]) theme = 'mocha';
+let theme = 'bright';
+try { theme = localStorage.getItem('coder:theme') || 'bright'; } catch {}
+if (!THEMES[theme]) theme = 'bright';
 document.documentElement.dataset.theme = theme;
 document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES[theme]);
 // the current value of a theme colour, for canvas drawing where var() does not work

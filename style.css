@@ -51,9 +51,9 @@
 :root[data-theme="bright"] .ed,:root[data-theme="bright"] .side{border:0}
 :root[data-theme="bright"] .top .logo,:root[data-theme="bright"] .top .menu a,:root[data-theme="bright"] .top .menu button,:root[data-theme="bright"] .top .ib{color:#ffffffcc}
 :root[data-theme="bright"] .top .menu a:hover,:root[data-theme="bright"] .top .menu button:hover,:root[data-theme="bright"] .top .menu .on,:root[data-theme="bright"] .top .ib:hover{color:#fff}
-:root[data-theme="bright"] .cmd input{background:#ffffff26;color:#fff}
+:root[data-theme="bright"] .cmd input{background:transparent;color:#fff;border-bottom-color:#ffffff66}
 :root[data-theme="bright"] .cmd input::placeholder,:root[data-theme="bright"] .cmd>.i{color:#ffffffb3}
-:root[data-theme="bright"] .cmd input:focus{background:#fff;color:var(--text);outline:0}
+:root[data-theme="bright"] .cmd input:focus{border-bottom-color:#fff}
 :root[data-theme="bright"] .cmd ul{color:var(--text);box-shadow:0 8px 24px #0002}
 /* dotted paper behind the page, the active tab is a white sheet */
 :root[data-theme="bright"] .view{background:radial-gradient(circle,#d3d8df 1px,transparent 1.3px) 0 0/22px 22px}
