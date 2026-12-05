@@ -31,7 +31,7 @@
 /* Bright: GoodNotes-like. Blue outer frame, light gray sidebar, white dotted paper, blue accents */
 :root[data-theme="bright"]{
   --crust:#eef0f3;--mantle:#f6f7f9;--base:#ffffff;
-  --s0:#e2e5ea;--s1:#c8cdd5;--o0:#6b717b;--o1:#565c66;
+  --s0:#eceef2;--s1:#c8cdd5;--o0:#6b717b;--o1:#565c66;
   --sub0:#3a3f47;--sub1:#272b31;--text:#1b1e23;
   --mauve:#1f66d1;--blue:#1a5cc4;--green:#1b7a3a;--peach:#b84d00;--yellow:#8a6100;
   --red:#c4242b;--teal:#00736b;--sky:#006a94;--pink:#b0246b;--lavender:#4b46b8;--sapphire:#145f8c;--maroon:#99222f;--flamingo:#a8433c;
@@ -583,6 +583,8 @@ details.ver p{font-size:11px}
 .callout.warn .ct{color:var(--red)}
 /* Bright: code bubbles inside the coloured boxes are white, not gray */
 :root[data-theme="bright"] .callout code{background:var(--base)}
+/* Bright: gray buttons hover only one step darker, not the dark divider gray */
+:root[data-theme="bright"] .btn.ghost:not(.danger):hover,:root[data-theme="bright"] .ntg:not(.off):hover,:root[data-theme="bright"] .tb button.bt:not(.on):hover,:root[data-theme="bright"] .fb:not(.on):hover,:root[data-theme="bright"] .pgb:not(.big):hover,:root[data-theme="bright"] .pgs:hover:not(:disabled),:root[data-theme="bright"] .lctl button:hover:not(:disabled),:root[data-theme="bright"] .pgn:hover,:root[data-theme="bright"] .pgn:focus,:root[data-theme="bright"] .apre .seg2:not(.on):hover,:root[data-theme="bright"] .wg .seg2:not(.on):hover,:root[data-theme="bright"] .wg .tpb:not(.on):hover{background:#e2e5ea}
 /* "> [!more] Title" dropdown, FAQ style: a thin line, the title, a "+" on the right. The body slides open (see the click handler at the end of md.js) */
 details.more{margin:12px 0;border-top:1px solid var(--s0);border-bottom:1px solid var(--s0);color:var(--sub0);font-size:13px;line-height:1.7}
 details.more+details.more{margin-top:0;border-top:0}
