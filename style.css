@@ -48,7 +48,9 @@
 :root[data-theme="bright"] nav.act .on{background:#ffffff2e}
 :root[data-theme="bright"] nav.act .div{background:#ffffff4d}
 :root[data-theme="bright"] .status{background:var(--crust)}
-:root[data-theme="bright"] .ed,:root[data-theme="bright"] .side{border:0}
+:root[data-theme="bright"] ::-webkit-scrollbar-thumb{background:#c8cdd599}
+:root[data-theme="bright"] ::-webkit-scrollbar-thumb:hover{background:#aeb4bd}
+@supports not selector(::-webkit-scrollbar){:root[data-theme="bright"] *{scrollbar-color:#c8cdd599 transparent}}
 :root[data-theme="bright"] .top .logo,:root[data-theme="bright"] .top .menu a,:root[data-theme="bright"] .top .menu button,:root[data-theme="bright"] .top .ib{color:#ffffffcc}
 :root[data-theme="bright"] .top .menu a:hover,:root[data-theme="bright"] .top .menu button:hover,:root[data-theme="bright"] .top .menu .on,:root[data-theme="bright"] .top .ib:hover{color:#fff}
 :root[data-theme="bright"] .cmd input{background:transparent;color:#fff;border-bottom-color:#ffffff66}
@@ -96,7 +98,7 @@ b,strong{font-weight:700}
 .i{width:14px;height:14px;fill:currentColor;flex:none}
 
 /* frame: title bar on top, activity bar | sidebar | editor, status bar below */
-.app{display:grid;grid-template:32px minmax(0,1fr) 28px / 40px auto minmax(0,1fr);gap:0 4px;padding-right:4px;height:100vh;height:100dvh}
+.app{display:grid;grid-template:32px minmax(0,1fr) 28px / 40px auto minmax(0,1fr);gap:0 8px;padding-right:4px;height:100vh;height:100dvh}
 
 /* title bar */
 .top{grid-column:1/-1;display:flex;align-items:center;gap:2px;margin-right:-4px;padding-right:6px}
@@ -130,7 +132,7 @@ b,strong{font-weight:700}
 .act .gap{flex:1}
 .act .div{width:18px;height:1px;background:var(--s1);margin:2px 0 6px}
 
-.side{grid-row:2;width:264px;background:var(--mantle);overflow:auto;border-radius:10px}
+.side{grid-row:2;margin-bottom:6px;width:264px;background:var(--mantle);overflow:auto;border-radius:10px}
 .side[hidden]{display:none}
 .side h2{font-size:11px;font-weight:400;color:var(--sub0);padding:8px 12px}
 .panel[hidden]{display:none}
@@ -147,7 +149,7 @@ b,strong{font-weight:700}
 .none{padding:2px 12px;color:var(--o0)}
 
 /* editor */
-.ed{grid-row:2;grid-column:3;display:flex;flex-direction:column;min-width:0;background:var(--base);border-radius:10px;overflow:hidden}
+.ed{grid-row:2;grid-column:3;margin-bottom:6px;display:flex;flex-direction:column;min-width:0;background:var(--base);border-radius:10px;overflow:hidden}
 .tabs{display:flex;gap:2px;background:var(--mantle);padding:4px;flex:none}
 .tab{display:flex;align-items:center;gap:6px;padding:3px 10px;border-radius:6px;color:var(--o1)}
 .tab.on{background:var(--s0);color:var(--text)}
@@ -402,7 +404,9 @@ details.ver p{font-size:11px}
 
 /* phone: sidebar overlays editor */
 @media (max-width:640px){
-  .side{position:fixed;left:40px;top:32px;bottom:28px;z-index:2;box-shadow:0 8px 24px #0008;width:min(280px,calc(100vw - 56px))}
+  .app{grid-template-rows:32px minmax(0,1fr) 0}
+  .status{display:none} /* no footer on phones: language is in Settings, Developer opens from its links */
+  .side{position:fixed;left:48px;top:32px;bottom:0;z-index:2;box-shadow:0 8px 24px #0008;width:min(280px,calc(100vw - 56px))}
   .view{padding:24px 16px}
   .cols{grid-template-columns:1fr;gap:24px}
   .walk.grid{grid-template-columns:1fr}
@@ -411,7 +415,7 @@ details.ver p{font-size:11px}
   .row,.row .groups{grid-template-columns:1fr}
   .row .meta{border-right:0;border-bottom:1px solid var(--s0)}
   .row .groups>div+div{border-left:0;border-top:1px solid var(--s0)}
-  .status .hide,.menu,.nav,.dev .t{display:none}
+  .menu,.nav{display:none}
   .cmd{flex:1;margin-left:0}
   .ed{zoom:.75} /* shrinks all main-panel text and drawings; tune this one number */
   #ntoggle,#notepane{display:none!important} /* notes are not available on phones */
