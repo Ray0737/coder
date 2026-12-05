@@ -551,6 +551,39 @@
     mirrorconcave: el => optics(el, 'Concave mirror, f = 10 cm, C = 20 cm', 'mirror', 10),
     mirrorconvex: el => optics(el, 'Convex mirror, f = −10 cm, C = −20 cm', 'mirror', -10),
     mirrorplane: el => optics(el, 'Plane mirror', 'mirror', Infinity),
+    // ---- M.5 chemistry
+    // the mole in the middle: change the amount of CO2 and watch grams, molecules and litres move together
+    molemap(el) {
+      slid(el, 'The mole map, using CO2 (molar mass 44 g/mol)', [['a', 'tenths of a mole', 1, 40, 10]], ({ a }) => {
+        const n = a / 10;
+        const box = (x, y, top, val, col) => R(x, y, 110, 46, col, 'base') + T(x + 55, y + 18, top, 'sub0', 12) + T(x + 55, y + 36, val, col === 'hi' ? 'hi' : 'text', 14);
+        const pic = box(125, 80, 'mole', `${n} mol`, 'hi') + box(6, 80, 'grams', `${+(n * 44).toFixed(1)} g`, 'text')
+          + box(244, 80, 'litres at STP', `${+(n * 22.4).toFixed(2)} L`, 'text') + box(125, 6, 'molecules', `${+(n * 6.02).toFixed(2)} × 10²³`, 'text')
+          + L(116, 103, 125, 103, 'o1', 1.5) + L(235, 103, 244, 103, 'o1', 1.5) + L(180, 52, 180, 80, 'o1', 1.5)
+          + T(61, 146, '× 44 g/mol', 'o1', 12) + T(299, 146, '× 22.4 L/mol', 'o1', 12) + T(238, 66, '× 6.02 × 10²³', 'o1', 12);
+        return [svg(360, 160, pic), `${n} mol of CO2 is ${+(n * 44).toFixed(1)} g and fills ${+(n * 22.4).toFixed(2)} L at STP.`];
+      });
+    },
+    // add water: the dots (solute) stay, only the volume grows
+    dilution(el) {
+      slid(el, 'Add water to 50 mL of 2 M solution', [['w', 'water added (mL)', 0, 200, 50]], ({ w }) => {
+        const v = 50 + w, m = 100 / v, level = v / 250 * 150;
+        const dots = Array.from({ length: 20 }, (_, i) => C(132 + (i * 37 % 97), 170 - 6 - ((i * 53 % 100) / 100) * (level - 12), 3.5, 'text', 'text')).join('');
+        const pic = R(122, 170 - level, 116, level, 'hi', 'base') + P([[122, 12], [122, 170], [238, 170], [238, 12]], 'text', 2) + dots
+          + T(250, 174 - level, `${v} mL`, 'hi', 14, 'start') + T(110, 100, '20 dots', 'sub0', 12, 'end');
+        return [svg(360, 182, pic), `Volume ${v} mL, concentration ${+m.toFixed(2)} M. Solute stays at 0.1 mol.`];
+      });
+    },
+    // one periodic table box: slide the atomic number and read the particles off it
+    ptile(el) {
+      const E = 'H 1.008,He 4.003,Li 6.94,Be 9.012,B 10.81,C 12.01,N 14.01,O 16.00,F 19.00,Ne 20.18,Na 22.99,Mg 24.31,Al 26.98,Si 28.09,P 30.97,S 32.06,Cl 35.45,Ar 39.95,K 39.10,Ca 40.08'.split(',').map(s => s.split(' '));
+      slid(el, 'Read one box of the periodic table', [['z', 'atomic number', 1, 20, 17]], ({ z }) => {
+        const [sym, m] = E[z - 1], n = Math.round(m) - z;
+        const pic = R(125, 6, 110, 128, 'text', 'base') + T(180, 32, z, 'o1', 18) + T(180, 84, sym, 'text', 46) + T(180, 120, m, 'hi', 18)
+          + L(60, 28, 118, 28, 'o1', 1) + T(55, 32, 'Z', 'o1', 14, 'end') + L(242, 115, 300, 115, 'hi', 1) + T(305, 119, 'mass', 'hi', 14, 'start');
+        return [svg(360, 142, pic), `${sym}: ${z} protons, ${z} electrons, ${n} neutrons, 1 mol = ${m} g.`];
+      });
+    },
     // ---- M.5: sound
     soundfall(el) {
       slid(el, 'Walk away from a 100 dB speaker at 1 m', [['r', 'distance (m)', 1, 20, 4]], ({ r }) => {

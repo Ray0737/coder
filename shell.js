@@ -178,7 +178,7 @@ const notes = [
   ['Physics','atom','green',['# Motion','Kinematics','Graphs and free fall','# Forces','Newton laws','Inclined planes','# Curved motion','Projectile motion','Circular motion','# Balance','Moments','# Energy and momentum','Work and energy','Momentum'],'M.4'],
   ['Math','calculator','blue',['# Exp and log','Exponentials','Logarithms','Log equations','# Matrices','Matrix operations','Determinants','Adjoint and inverse','Row operations','Linear systems','# Vectors','Vector basics','Dot and cross product'],'M.5'],
   ['Physics','atom','green',['# Oscillation','Harmonic motion','Springs and pendulums','# Waves','Wave speed','Standing waves','# Light','Interference','Mirrors and lenses','# Sound','Sound level','Beats and Doppler','# Solids and fluids','Elasticity','Density and pressure'],'M.5'],
-  ['Chemistry','flask','teal',['Coming soon'],'M.5'],
+  ['Chemistry','flask','teal',['# Moles','Reading symbols','Atomic mass','The mole','Chemical formulas','# Solutions','Concentration','Making solutions','Solubility','Colligative effects'],'M.5'],
   ['Math','calculator','blue',['Coming soon'],'M.6'],
   ['Physics','atom','green',['Coming soon'],'M.6'],
   ['Chemistry','flask','teal',['Coming soon'],'M.6'],
@@ -210,7 +210,7 @@ app.innerHTML = HEADER
   + `<nav class="act" aria-label="Activity bar">\n    <a href="index.html" id="homebtn" title="Home" aria-label="Home">${icon('house')}</a>` + ACT_REST + '</nav>'
   + '<aside class="side" id="side">'
   + (tpl ? `<div class="panel" id="p-page"><h2>Outline</h2><ul class="tree outline">${tpl.innerHTML}</ul></div>` : '')
-  + `<div class="panel" id="p-main"${tpl ? ' hidden' : ''}><h2 id="side-h">Explorer</h2><div id="pick" class="pick"><p>No subject open yet.</p><button type="button" class="btn" data-mode="tech">${icon('code')}Open Code</button><p>You will learn about programming, embedded systems, robotics, computer vision and AI, from your first line of Python to training your own models.</p><button type="button" class="btn" data-mode="acad">${icon('graduation-cap')}Open Academic</button><p>You will learn M.4 and M.5 Math and Physics with tables, diagrams and worked examples. Chemistry, SAT and IELTS are coming soon.</p><div class="pstart">${icon('books')}<b>Start learning</b><span>One chapter at a time</span></div></div><div id="tree"></div></div></aside>`;
+  + `<div class="panel" id="p-main"${tpl ? ' hidden' : ''}><h2 id="side-h">Explorer</h2><div id="pick" class="pick"><p>No subject open yet.</p><button type="button" class="btn" data-mode="tech">${icon('code')}Open Code</button><p>You will learn about programming, embedded systems, robotics, computer vision and AI, from your first line of Python to training your own models.</p><button type="button" class="btn" data-mode="acad">${icon('graduation-cap')}Open Academic</button><p>You will learn M.4 and M.5 Math and Physics, and M.5 Chemistry, with tables, diagrams and worked examples. SAT and IELTS are coming soon.</p><div class="pstart">${icon('books')}<b>Start learning</b><span>One chapter at a time</span></div></div><div id="tree"></div></div></aside>`;
 app.append(main);
 app.insertAdjacentHTML('beforeend', FOOTER);
 document.body.prepend(app);
