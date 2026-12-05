@@ -291,7 +291,7 @@ $('#done').insertAdjacentText('beforeend', (load('coder:done') || []).length + '
 const side = $('#side');
 function showPanel(id){ $$('.panel').forEach(el => el.hidden = el.id !== 'p-' + id); }
 const open = () => { side.hidden = false; showPanel('main'); };
-// the side last clicked stays locked on every page; the two-button picker shows on a first visit (or the Home icon on Home).
+// the side last clicked stays locked on every page except Home, which shows the two-button picker.
 // A chapter from the other side shows its own tree without moving the lock
 let mode = null;
 function setMode(m, keep = true){
@@ -311,7 +311,8 @@ const chapterMode = () => {
   const x = notes.find(n => slug(n[0]) === g);
   return x && modeOf(x[4]);
 };
-setMode((page === 'chapter' && chapterMode()) || load('coder:mode') || (page === 'home' ? null : 'tech'), false);
+// Home always opens on the two-button picker; the lock still decides the tree on every other page
+setMode(page === 'home' ? null : (page === 'chapter' && chapterMode()) || load('coder:mode') || 'tech', false);
 if (page === 'chapter') addEventListener('hashchange', () => setMode(chapterMode() || mode, false));
 $$('[data-mode]').forEach(b => b.onclick = () => {
   // clicking the lit icon again hides the sidebar, as in VS Code
