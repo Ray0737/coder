@@ -95,6 +95,8 @@ const HEADER = `
   </header>
 `;
 const ACT_REST = `
+    <button id="act-tech" data-mode="tech" title="Code" aria-label="Code"><svg class="i"><use href="#i-code"/></svg></button>
+    <button id="act-acad" data-mode="acad" title="Academic" aria-label="Academic"><svg class="i"><use href="#i-graduation-cap"/></svg></button>
     <a href="work.html" title="Work" aria-label="Work"><svg class="i"><use href="#i-toolbox"/></svg></a>
     <a href="roadmap.html" title="Roadmap" aria-label="Roadmap"><svg class="i"><use href="#i-map-trifold"/></svg></a>
     <a href="tools.html" title="Tools" aria-label="Tools"><svg class="i"><use href="#i-wrench"/></svg></a>
@@ -171,6 +173,15 @@ const notes = [
   ['Research','lightbulb','sapphire',['Coming soon'],'M.6 Capstone'],
   ['Final Project','sparkle','flamingo',['Coming soon'],'M.6 Capstone'],
   ['AI Now','globe','blue',['History of AI','State of AI','AI Providers'],'Extra'],
+  // academic side (M.4 and M.5 maths and physics)
+  ['Math','calculator','blue',['# Sets','Subsets','Set operations','# Logic','Truth tables','Inference','# Real numbers','Polynomials','Inequalities',
+    '# Analytic geometry','Points and lines','# Conic sections','Circle and parabola','Ellipse and hyperbola','# Functions','Domain and range','Composite, inverse','Types of functions',
+    '# M.5 Exp and log','Exponentials','Logarithms','Log equations','# M.5 Matrices','Matrix operations','Determinants','Adjoint and inverse','Row operations','Linear systems','# M.5 Vectors','Vector basics','Dot and cross product'],'School'],
+  ['Physics','atom','green',['# Motion','Kinematics','Graphs and free fall','# Forces','Newton laws','Inclined planes','# Curved motion','Projectile motion','Circular motion','# Balance','Moments','# Energy and momentum','Work and energy','Momentum',
+    '# M.5 Oscillation','Harmonic motion','Springs and pendulums','# M.5 Waves','Wave speed','Standing waves','# M.5 Light','Interference','Mirrors and lenses','# M.5 Sound','Sound level','Beats and Doppler','# M.5 Solids and fluids','Elasticity','Density and pressure'],'School'],
+  ['Chemistry','flask','teal',['Coming soon'],'School'],
+  ['SAT','exam','peach',['Coming soon'],'Exam prep'],
+  ['IELTS','book-open','red',['Coming soon'],'Exam prep'],
 ];
 const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Playground','playground.html','flask'],['Work','work.html','toolbox'],['Src Code','work.html#src','code'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
@@ -197,13 +208,11 @@ app.innerHTML = HEADER
   + `<nav class="act" aria-label="Activity bar">\n    <a href="index.html" id="homebtn" title="Home" aria-label="Home">${icon('house')}</a>` + ACT_REST + '</nav>'
   + '<aside class="side" id="side">'
   + (tpl ? `<div class="panel" id="p-page"><h2>Outline</h2><ul class="tree outline">${tpl.innerHTML}</ul></div>` : '')
-  + `<div class="panel" id="p-main"${tpl ? ' hidden' : ''}><h2>Main</h2><div id="tree"></div></div></aside>`;
+  + `<div class="panel" id="p-main"${tpl ? ' hidden' : ''}><h2 id="side-h">Explorer</h2><div id="pick" class="pick"><p>No subject open yet.</p><button type="button" class="btn" data-mode="tech">${icon('code')}Open Code</button><p>You will learn about programming, embedded systems, robotics, computer vision and AI, from your first line of Python to training your own models.</p><button type="button" class="btn" data-mode="acad">${icon('graduation-cap')}Open Academic</button><p>You will learn M.4 and M.5 Math and Physics with tables, diagrams and worked examples. Chemistry, SAT and IELTS are coming soon.</p><div class="pstart">${icon('books')}<b>Start learning</b><span>One chapter at a time</span></div></div><div id="tree"></div></div></aside>`;
 app.append(main);
 app.insertAdjacentHTML('beforeend', FOOTER);
 document.body.prepend(app);
 $$('.menu a, .act a').forEach(a => a.getAttribute('href') === file && a.classList.add('on'));
-// a chapter belongs to Main, whose icon on the left bar is Home, so keep it lit while you read
-if (page === 'chapter') $('#homebtn').classList.add('on');
 // like VS Code, the Welcome tab stays open next to the page you are on
 if (page !== 'home') $('.tabs').insertAdjacentHTML('afterbegin', `<a class="tab" href="index.html">${icon('sparkle')}Welcome</a>`);
 
@@ -258,11 +267,15 @@ if (panes.length) {
   openTab(location.hash.slice(1));
 }
 
-let lastYr = '';
-$('#tree').innerHTML = notes.map(([g,ic,c,ns,yr]) => {
-  const head = yr !== lastYr ? `<p class="yr">${yr}</p>` : '';
-  lastYr = yr;
-  return head + `<button class="grp" style="--c:var(--${c})" aria-expanded="false" data-g="${esc(g)}">${icon('caret-right')}<svg class="i f"><use href="#i-${ic}"/></svg><span>${esc(g)}</span></button><ul class="tree">${ns.map(n=>n.startsWith('# ')?`<li class="sub">${esc(n.slice(2))}</li>`:item({g,c,n})).join('')}</ul>`;
+// two sides: Tech, and Academic (the school years named below)
+const modeOf = yr => yr === 'School' || yr === 'Exam prep' ? 'acad' : 'tech';
+$('#tree').innerHTML = ['tech', 'acad'].map(m => {
+  let lastYr = '';
+  return `<div data-side="${m}">` + notes.filter(x => modeOf(x[4]) === m).map(([g,ic,c,ns,yr]) => {
+    const head = yr !== lastYr ? `<p class="yr">${yr}</p>` : '';
+    lastYr = yr;
+    return head + `<button class="grp" style="--c:var(--${c})" aria-expanded="false" data-g="${esc(g)}">${icon('caret-right')}<svg class="i f"><use href="#i-${ic}"/></svg><span>${esc(g)}</span></button><ul class="tree">${ns.map(n=>n.startsWith('# ')?`<li class="sub">${esc(n.slice(2))}</li>`:item({g,c,n})).join('')}</ul>`;
+  }).join('') + '</div>';
 }).join('');
 const recent = $('#recent');
 if (recent) recent.innerHTML = (load('coder:recent') || ['basic-python/printing-and-getting-input','circuits-arduino-gpio/servo-motor-with-pwm','ai-development/training-a-network'])
@@ -271,13 +284,37 @@ if (recent) recent.innerHTML = (load('coder:recent') || ['basic-python/printing-
 $('#count').insertAdjacentText('beforeend', all.length + ' notes');
 $('#done').insertAdjacentText('beforeend', (load('coder:done') || []).length + '/' + all.length + ' done');
 
-// the sidebar is the Main tree: one Home icon on the left bar, the title-bar button and Ctrl+B hide or show it
+// the sidebar is the subject tree of one side; the title-bar button and Ctrl+B hide or show it
 const side = $('#side');
 function showPanel(id){ $$('.panel').forEach(el => el.hidden = el.id !== 'p-' + id); }
 const open = () => { side.hidden = false; showPanel('main'); };
+// like VS Code with no folder open: the Welcome page starts with two buttons, other pages reopen the last side used
+let mode = null;
+function setMode(m){
+  mode = m;
+  $('#pick').hidden = !!m;
+  $('#side-h').textContent = m === 'tech' ? 'Code' : m === 'acad' ? 'Academic' : 'Explorer';
+  $$('#tree > div').forEach(d => d.hidden = d.dataset.side !== m);
+  $$('.act [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m && (page === 'home' || page === 'chapter')));
+  if (page === 'home') $('#homebtn').classList.toggle('on', !m);
+  if (m) try { localStorage.setItem('coder:mode', JSON.stringify(m)); } catch {}
+}
+// a chapter opens its own side
+const chapterMode = () => {
+  const [g] = (location.hash.slice(1) || location.pathname.split('/').slice(-2).join('/')).split('/');
+  const x = notes.find(n => slug(n[0]) === g);
+  return x && modeOf(x[4]);
+};
+setMode(page === 'home' ? null : (page === 'chapter' && chapterMode()) || load('coder:mode') || 'tech');
+if (page === 'chapter') addEventListener('hashchange', () => setMode(chapterMode() || mode));
+$$('[data-mode]').forEach(b => b.onclick = () => {
+  // clicking the lit icon again hides the sidebar, as in VS Code
+  if (b.closest('.act') && mode === b.dataset.mode && !side.hidden && !$('#p-main').hidden) { side.hidden = true; return; }
+  open(); setMode(b.dataset.mode);
+});
 const toggle = () => { side.hidden = !side.hidden; };
-// on the Welcome page the Home icon also hides and shows the tree; on other pages it goes home
-$('#homebtn').addEventListener('click', e => { if (page === 'home') { e.preventDefault(); toggle(); } });
+// on the Welcome page the Home icon goes back to the two buttons, then hides and shows them; on other pages it goes home
+$('#homebtn').addEventListener('click', e => { if (page !== 'home') return; e.preventDefault(); if (mode) { open(); setMode(null); } else toggle(); });
 function paintGroup(btn, on){
   btn.setAttribute('aria-expanded', on);
   btn.querySelector('use').setAttribute('href', on ? '#i-caret-down' : '#i-caret-right');
@@ -293,6 +330,7 @@ $('#tree').onclick = e => { const b = e.target.closest('.grp'); if (b) setGroup(
 $$('[data-open]').forEach(a => a.onclick = e => { e.preventDefault(); open(); });
 $$('[data-group]').forEach(a => a.onclick = e => {
   e.preventDefault(); open();
+  setMode(modeOf(notes.find(n => n[0] === a.dataset.group)[4]));
   $$('.grp').forEach(b => setGroup(b, b.dataset.g === a.dataset.group));
 });
 // search matches the English name and, in Thai, the Thai one

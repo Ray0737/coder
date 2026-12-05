@@ -454,6 +454,21 @@ details.ver p{font-size:11px}
 
 .yr{font-size:11px;color:var(--o0);padding:12px 14px 4px;margin:0}
 #tree .yr:first-child{padding-top:2px}
+#tree>div[hidden],.pick[hidden]{display:none}
+.pick{display:flex;flex-direction:column;gap:2px;padding:2px 12px;color:var(--sub0)}
+.pick .btn{justify-content:center;width:100%;margin:8px 0 6px;background:var(--s0);color:var(--text);padding:5px 10px;gap:6px;border-radius:6px;font-size:11.5px}
+.pick .btn .i{width:14px;height:14px}
+.pick .btn:hover{background:color-mix(in srgb,var(--s1) 45%,var(--s0))}
+.pick>p:first-child{white-space:nowrap;margin:6px 0 12px}
+.pick>.btn+p{margin-bottom:16px;line-height:1.6;font-size:10.5px;color:var(--o0)}
+/* while the picker shows, the panel fills the sidebar so the art sits at its middle */
+#p-main:not([hidden]):has(>.pick:not([hidden])){display:flex;flex-direction:column;height:100%}
+#p-main>.pick{flex:1}
+.pstart{display:flex;flex-direction:column;align-items:center;gap:2px;margin:auto 0;padding-bottom:70px;color:var(--o0);font-size:11px}
+.pstart .i{width:44px;height:44px;margin-bottom:10px;color:var(--mauve);animation:pfloat 2.4s ease-in-out infinite alternate}
+.pstart b{font-size:13px;color:var(--text)}
+@keyframes pfloat{to{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.pstart .i{animation:none}}
 .grp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tree .sub{margin:0 6px;padding:10px 8px 2px 18px;font-size:11px;color:var(--o0);list-style:none}
 .grp[aria-expanded=true]+ul{margin-bottom:10px}
@@ -499,8 +514,8 @@ details.ver p{font-size:11px}
 .rh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .rhact{display:flex;align-items:center;gap:8px}
 .rhact .btn{margin-top:0}
-.btn.ghost.danger{color:var(--red)}
-.btn.ghost.danger:hover{background:color-mix(in srgb,var(--red) 15%,var(--s0))}
+.btn.ghost.danger{background:var(--red);color:var(--crust)}
+.btn.ghost.danger:hover{background:color-mix(in srgb,var(--red) 72%,var(--text))}
 .btn.danger{background:var(--red);color:var(--crust)}
 .btn.danger:hover{background:color-mix(in srgb,var(--red) 72%,var(--text))}
 .modalbg{position:fixed;inset:0;background:#11111bcc;display:grid;place-items:center;z-index:20;padding:16px}
@@ -584,7 +599,7 @@ details.ver p{font-size:11px}
 /* Bright: code bubbles inside the coloured boxes are white, not gray */
 :root[data-theme="bright"] .callout code{background:var(--base)}
 /* Bright: gray buttons hover only one step darker, not the dark divider gray */
-:root[data-theme="bright"] .btn.ghost:not(.danger):hover,:root[data-theme="bright"] .ntg:not(.off):hover,:root[data-theme="bright"] .tb button.bt:not(.on):hover,:root[data-theme="bright"] .fb:not(.on):hover,:root[data-theme="bright"] .pgb:not(.big):hover,:root[data-theme="bright"] .pgs:hover:not(:disabled),:root[data-theme="bright"] .lctl button:hover:not(:disabled),:root[data-theme="bright"] .pgn:hover,:root[data-theme="bright"] .pgn:focus,:root[data-theme="bright"] .apre .seg2:not(.on):hover,:root[data-theme="bright"] .wg .seg2:not(.on):hover,:root[data-theme="bright"] .wg .tpb:not(.on):hover{background:#e2e5ea}
+:root[data-theme="bright"] .pick .btn:hover,:root[data-theme="bright"] .btn.ghost:not(.danger):hover,:root[data-theme="bright"] .ntg:not(.off):hover,:root[data-theme="bright"] .tb button.bt:not(.on):hover,:root[data-theme="bright"] .fb:not(.on):hover,:root[data-theme="bright"] .pgb:not(.big):hover,:root[data-theme="bright"] .pgs:hover:not(:disabled),:root[data-theme="bright"] .lctl button:hover:not(:disabled),:root[data-theme="bright"] .pgn:hover,:root[data-theme="bright"] .pgn:focus,:root[data-theme="bright"] .apre .seg2:not(.on):hover,:root[data-theme="bright"] .wg .seg2:not(.on):hover,:root[data-theme="bright"] .wg .tpb:not(.on):hover{background:#e2e5ea}
 /* "> [!more] Title" dropdown, FAQ style: a thin line, the title, a "+" on the right. The body slides open (see the click handler at the end of md.js) */
 details.more{margin:12px 0;border-top:1px solid var(--s0);border-bottom:1px solid var(--s0);color:var(--sub0);font-size:13px;line-height:1.7}
 details.more+details.more{margin-top:0;border-top:0}
@@ -1656,6 +1671,18 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
    Uses the site's own bundled sans font, not a system math/serif font: those fall back to plain Times New Roman wherever Cambria Math / STIX Two Math / Georgia aren't installed. */
 .mathb{margin:12px 0;text-align:center;font:15px/1.9 "LINE Seed",system-ui,sans-serif;color:var(--text)}
 .mathb>div{white-space:pre-wrap}
+.mathb{container-type:inline-size;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:44px}
+.mathb>div{flex-basis:100%}
+.lesson h3:has(+.mathb){font-size:15px;margin-bottom:22px}
+.mathb+.mathb{margin-top:18px}
+.oplab{display:inline-grid;padding:.15em 0;text-align:left;line-height:1.7;color:var(--o1);font-size:.9em;grid-auto-rows:1.89em;align-items:center}
+.mathb>.mxrow{flex:0 1 auto;max-width:100%;display:flex;align-items:center;justify-content:safe center;gap:.6em;margin:8px 0;padding:2px 0;white-space:nowrap;overflow-x:auto;font-size:clamp(9px,calc(100cqw / var(--w)),15px)}
+.mx{position:relative;display:inline-grid;gap:0 .9em;padding:.15em .6em;text-align:center;vertical-align:middle;white-space:nowrap;line-height:1.7;font-variant-numeric:tabular-nums}
+.mx::before,.mx::after{content:"";position:absolute;top:0;bottom:0;width:.3em;border:1.5px solid currentColor}
+.mx::before{left:0;border-right:0}
+.mx::after{right:0;border-left:0}
+.mx>.bar{border-left:1px solid currentColor}
+td .mx,li .mx,p .mx{font-size:.92em;line-height:1.5;margin:3px 1px;color:var(--text)}
 .lesson[data-cls="ai-development"] details.more p code,.lesson[data-cls="ai-development"] details.more li code,.lesson[data-cls="ai-development"] details.more td code{background:none;padding:0;color:var(--text);font:1.06em "LINE Seed",system-ui,sans-serif}
 
 /* AI Development diagrams: one text size, taken from the MLP diagrams (11px labels, 9px small ticks) */
@@ -1845,3 +1872,5 @@ button.flv.on svg{border-color:var(--mauve)}
 :root[data-theme="bright"] .tab .i,:root[data-theme="bright"] .walk .i,:root[data-theme="bright"] .demo.icons,:root[data-theme="bright"] .deco .big,:root[data-theme="bright"] .deco.gal h4 .i,:root[data-theme="bright"] .row.link .big,:root[data-theme="bright"] .row .meta .ni,:root[data-theme="bright"] .pop .who .i,:root[data-theme="bright"] .set .si,:root[data-theme="bright"] .hi .i,:root[data-theme="bright"] .tcat h3 .i,:root[data-theme="bright"] .wlist a .i,:root[data-theme="bright"] .ctac .tmi{color:var(--sub0)}
 :root[data-theme="bright"] .ctac .tmi,:root[data-theme="bright"] .row .meta .ni{background:var(--s0)}
 :root[data-theme="bright"] .tab.on .i{color:var(--mauve)}
+/* Bright: academic diagrams are drawn in ink; blue is kept for the thing the picture points at */
+:root[data-theme="bright"] .nndiag.acad{--mauve:var(--text);--blue:var(--text);--green:var(--text);--peach:var(--text);--red:var(--text);--hi:#1f66d1;background:var(--base);border:1px solid var(--s0)}

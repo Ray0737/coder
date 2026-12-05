@@ -3,7 +3,43 @@
 
 // ---- tiny Markdown: headings, paragraphs, lists, tables, code blocks, note boxes, images, links, bold, italic, inline code
 const mdEsc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// one matrix drawn with tall brackets; a "∣" cell is the divider of an augmented matrix
+const mdMx = rows => `<span class="mx" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.map(r => r.map(c => c === '∣' ? '<span class="bar"></span>' : `<span>${mdEsc(c)}</span>`).join('')).join('')}</span>`;
+// math fence: bracket rows ("A = [ 1  2 ]") become matrices, other lines stay text; wide ones shrink to fit.
+// "[ 1  2 ] « R₂ − R₁" writes the row operation beside that row
+const mdMath = buf => {
+  const out = []; let run = [];
+  const flush = () => {
+    if (!run.length) return;
+    let html = '', width = 0;
+    for (let k = 0; k < run[0].length; k++) {
+      if (k % 2) {
+        const m = run.map(r => r[k].trim().split(/\s+/));
+        html += mdMx(m);
+        width += 1.2 + m[0].reduce((w, _, j) => w + 0.9 + 0.6 * Math.max(...m.map(r => (r[j] || '').length)), 0);
+      } else {
+        const t = run.map(r => r[k].trim()).find(Boolean);
+        if (t) { html += `<span>${mdEsc(t)}</span>`; width += 0.6 * t.length + 0.6; }
+      }
+    }
+    if (run.some(r => r.op)) {
+      html = `<span>→</span>${html}<span class="oplab">${run.map(r => `<span>${mdEsc(r.op || '') || '&nbsp;'}</span>`).join('')}</span>`;
+      width += 2 + 0.6 * Math.max(...run.map(r => (r.op || '').length));
+    }
+    out.push(`<div class="mxrow" style="--w:${width.toFixed(1)}">${html}</div>`); run = [];
+  };
+  for (const line of buf) {
+    const [body, op] = line.split(' « '), parts = body.split(/\[ ([^[\]]*) \]/);
+    parts.op = op;
+    if (run.length && parts.length !== run[0].length) flush();
+    if (parts.length > 1) run.push(parts);
+    else if (line.trim()) out.push(`<div>${mdEsc(line.trim()).replace(/ {2,}/g, '  ')}</div>`);
+  }
+  flush();
+  return `<div class="mathb">${out.join('')}</div>`;
+};
 const mdInline = s => mdEsc(s)
+  .replace(/\{mx:([^}]*)\}/g, (_, m) => mdMx(m.split(';').map(r => r.trim().split(/\s+/))))
   .replace(/`([^`]+)`/g, '<code>$1</code>')
   .replace(/\{(#[0-9a-fA-F]{3,6})\}/g, '<i class="rdot" style="background:$1"></i>')
   .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
@@ -77,7 +113,7 @@ function mdParse(src) {
       else if (lang === 'tgrid' || lang === 'tgrid4' || lang === 'tgrid5') out.push(`<div class="tgrid${lang === 'tgrid4' ? ' c4' : lang === 'tgrid5' ? ' c5' : ''}">${buf.filter(x => x.trim()).map(x => { const i = x.indexOf('|'); return `<div class="tg"><b>${mdInline(x.slice(0, i).trim())}</b><span>${mdInline(x.slice(i + 1).trim())}</span></div>`; }).join('')}</div>`);
       else if (lang === 'flow') out.push(`<div class="tgrid c5 eras">${buf.filter(x => x.trim()).map(x => { const [ic, t, d] = x.split('|').map(s => s.trim()); return `<div class="tg">${icon(ic)}<b>${mdInline(t)}</b><span>${mdInline(d)}</span></div>`; }).join('')}</div>`);
       else if (lang === 'cards') out.push(`<div class="pcs">${buf.filter(x => x.trim()).map(x => { const [n, f, d, p, c] = x.split('|').map(s => s.trim()); return `<div class="pc"><b class="pn">${mdInline(n)}</b><code>${mdInline(f)}</code><p>${mdInline(d)}</p><p class="pcl"><span class="pro"><em>Pros:</em> ${mdInline(p)}</span><span class="con"><em>Cons:</em> ${mdInline(c)}</span></p></div>`; }).join('')}</div>`);
-      else if (lang === 'math') out.push(`<div class="mathb">${buf.filter(x => x.trim()).map(x => `<div>${mdEsc(x.trim()).replace(/ {2,}/g, '  ')}</div>`).join('')}</div>`);
+      else if (lang === 'math') out.push(mdMath(buf));
       else if (lang === 'widget') out.push(`<div class="wg" data-widget="${mdEsc(buf.join('').trim())}"></div>`);
       else out.push(`<figure class="code">${lang ? `<figcaption>${mdEsc(lang)}</figcaption>` : ''}<pre><code>${mdCode(buf.join('\n'), lang)}</code></pre></figure>`);
     } else if ((m = l.match(/^(#{1,3})\s+(.*)/))) {
