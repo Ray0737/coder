@@ -153,15 +153,17 @@
       const draw = () => {
         const v = +q('#ol-v').value, r = +q('#ol-r').value, i = v / r, p = v * i;
         q('#ol-vv').textContent = v + ' V'; q('#ol-rv').textContent = ohm(r);
-        // the wire gets thicker as more current flows; it tops out at 100 mA so the small currents still show a change
-        const k = Math.min(1, i / 0.1), sw = 1.5 + k * 7, a = 4 + k * 3;
-        const arrow = (x, y, d) => `<polygon transform="translate(${x} ${y}) scale(${a / 4})" points="${{ r: '-3,-4 -3,4 4,0', l: '3,-4 3,4 -4,0', d: '-4,-3 4,-3 0,4', u: '-4,3 4,3 0,-4' }[d]}" fill="var(--text)"/>`;
-        q('#ol-s').innerHTML = `<path d="M60 82 V50 Q60 40 70 40 H430 Q440 40 440 50 V140 Q440 150 430 150 H70 Q60 150 60 140 V108" fill="none" stroke="var(--blue)" stroke-opacity=".85" stroke-width="${sw.toFixed(1)}" stroke-linejoin="round"/>`
-          + node(60, 95, v + ' V', 'var(--red)', 52) + lab(125, 92, 'battery') + lab(125, 106, 'the push', 'var(--red)', 9)
-          + node(250, 40, ohm(r), 'var(--peach)') + lab(250, 20, 'resistor: the narrow pipe', 'var(--peach)')
+        // dots run round a wire of one width: the more current, the faster they go (clamped so both ends stay readable)
+        const dur = Math.min(4, Math.max(.15, .03 / i)).toFixed(2), loop = 'M60 82 V50 Q60 40 70 40 H430 Q440 40 440 50 V140 Q440 150 430 150 H70 Q60 150 60 140 V108';
+        const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches;
+        const arrow = (x, y, d) => `<polygon transform="translate(${x} ${y})" points="${{ r: '-3,-4 -3,4 4,0', l: '3,-4 3,4 -4,0', d: '-4,-3 4,-3 0,4', u: '-4,3 4,3 0,-4' }[d]}" fill="var(--sub0)"/>`;
+        q('#ol-s').innerHTML = `<path d="${loop}" fill="none" stroke="var(--s1)" stroke-width="1.5" stroke-linejoin="round"/>`
+          + `<path d="${loop}" fill="none" stroke="var(--text)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 28">${still ? '' : `<animate attributeName="stroke-dashoffset" from="0" to="-28" dur="${dur}s" repeatCount="indefinite"/>`}</path>`
+          + node(60, 95, v + ' V', 'var(--sub0)', 52) + lab(125, 92, 'battery') + lab(125, 106, 'the push', 'var(--o1)', 9)
+          + node(250, 40, ohm(r), 'var(--sub0)') + lab(250, 20, 'resistor: the narrow pipe')
           + arrow(150, 40, 'r') + arrow(350, 40, 'r') + arrow(440, 95, 'd') + arrow(250, 150, 'l')
-          + lab(250, 172, 'flow (current) = ' + (i * 1000).toFixed(i < .01 ? 2 : 1) + ' mA', 'var(--blue)')
-          + lab(330, 95, 'thicker wire = more current', 'var(--o1)', 9);
+          + lab(250, 172, 'flow (current) = ' + (i * 1000).toFixed(i < .01 ? 2 : 1) + ' mA', 'var(--text)')
+          + lab(330, 95, 'faster dots = more current', 'var(--o1)', 9);
         q('#ol-a').innerHTML = cell('Current', 'I = V / R', (i * 1000).toFixed(i < .01 ? 2 : 1) + ' mA') + cell('Power', 'P = V x I', (p * 1000).toFixed(0) + ' mW') + cell('Check', 'V / R x R', (i * r).toFixed(1) + ' V');
       };
       q('#ol-v').oninput = q('#ol-r').oninput = draw; draw();
@@ -178,9 +180,9 @@
       // node: a rounded box with the value inside, in the same outline style as the MLP circles
       const node = (x, y, txt, c = 'var(--sub0)', w = 56) => `<rect x="${x - w / 2}" y="${y - 13}" width="${w}" height="26" rx="8" fill="var(--base)" stroke="${c}" stroke-width="1.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" fill="var(--text)">${txt}</text>`;
       const lab = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="11" fill="var(--o1)">${t}</text>`;
-      const arrow = (x, y, d) => { const p = { r: '-3,-4 -3,4 4,0', l: '3,-4 3,4 -4,0', d: '-4,-3 4,-3 0,4', u: '-4,3 4,3 0,-4' }[d]; return `<polygon transform="translate(${x} ${y})" points="${p}" fill="var(--mauve)"/>`; };
+      const arrow = (x, y, d) => { const p = { r: '-3,-4 -3,4 4,0', l: '3,-4 3,4 -4,0', d: '-4,-3 4,-3 0,4', u: '-4,3 4,3 0,-4' }[d]; return `<polygon transform="translate(${x} ${y})" points="${p}" fill="var(--text)"/>`; };
       const wire = d => `<path d="${d}" fill="none" stroke="var(--s1)" stroke-width="1.5" stroke-linejoin="round"/>`;
-      const battery = node(60, 95, '5 V', 'var(--mauve)', 52);
+      const battery = node(60, 95, '5 V', 'var(--text)', 52);
       const draw = () => {
         const r1 = +q('#sp-1').value, r2 = +q('#sp-2').value;
         q('#sp-1v').textContent = ohm(r1); q('#sp-2v').textContent = ohm(r2);
@@ -224,8 +226,8 @@
       const loop = 'M60 87 V50 Q60 40 70 40 H430 Q440 40 440 50 V150 Q440 160 430 160 H70 Q60 160 60 150 V113';
       const dot = (x, y, c) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`;
       // the meter body: a symbol, the two sockets on its top edge and the dial setting under it
-      const body = (cx, cy, w, sym, dial) => `<rect x="${cx - w / 2}" y="${cy - 15}" width="${w}" height="30" rx="7" fill="var(--base)" stroke="var(--mauve)" stroke-width="1.5"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" fill="var(--text)">${sym}</text>${lab(cx, cy + 30, dial)}`;
-      const battery = node(60, 100, '5 V', 'var(--mauve)', 52) + lab(60, 140, 'battery') + lab(46, 80, '+', 'end', RED) + lab(46, 124, '\u2212', 'end', 'var(--blue)');
+      const body = (cx, cy, w, sym, dial) => `<rect x="${cx - w / 2}" y="${cy - 15}" width="${w}" height="30" rx="7" fill="var(--base)" stroke="var(--text)" stroke-width="1.5"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" fill="var(--text)">${sym}</text>${lab(cx, cy + 30, dial)}`;
+      const battery = node(60, 100, '5 V', 'var(--sub0)', 52) + lab(60, 140, 'battery') + lab(46, 80, '+', 'end', BLK) + lab(46, 124, '\u2212', 'end', BLK);
       const draw = i => {
         let s = '';
         if (i === 0) s = wire(loop) + node(190, 40, '220\u03a9') + lab(190, 20, 'resistor') + node(330, 40, 'LED', 'var(--sub0)', 44) + battery
@@ -240,7 +242,7 @@
         if (i === 2) s = node(250, 60, '220\u03a9') + lab(250, 30, 'resistor, taken out') + wire('M160 60 H222', 'var(--s1)') + wire('M278 60 H340', 'var(--s1)')
           + wire('M212 60 V130', RED) + wire('M288 60 V130', BLK) + dot(212, 60, RED) + dot(288, 60, BLK)
           + body(250, 145, 116, '\u03a9', 'dial: ohms') + dot(212, 130, RED) + dot(288, 130, BLK) + lab(219, 123, 'V\u03a9', 'start', RED) + lab(281, 123, 'COM', 'end')
-          + lab(204, 98, 'red probe', 'end') + lab(296, 98, 'black probe', 'start') + lab(350, 64, 'power off', 'start', RED);
+          + lab(204, 98, 'red probe', 'end') + lab(296, 98, 'black probe', 'start') + lab(350, 64, 'power off', 'start', BLK);
         q('#mm-s').innerHTML = s; q('#mm-t').textContent = say[i];
       };
       pick(q, '#mm-c', draw); draw(0);
