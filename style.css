@@ -28,19 +28,36 @@
 }
 :root[data-theme="ivory"] .tree a.on{color:var(--mauve)}
 :root[data-theme="ivory"] .sequote{background:#EBDBBC}
-/* Bright: pure white and black, with exam-app blue, yellow and red */
+/* Bright: GoodNotes-like. Blue outer frame, light gray sidebar, white dotted paper, blue accents */
 :root[data-theme="bright"]{
-  --crust:#ffffff;--mantle:#f5f5f5;--base:#ffffff;
-  --s0:#e5e5e5;--s1:#cccccc;--o0:#6e6e6e;--o1:#595959;
-  --sub0:#3b3b3b;--sub1:#262626;--text:#000000;
-  --mauve:#324dc7;--blue:#0b5cd5;--green:#1b7a3a;--peach:#b84d00;--yellow:#8a6100;
+  --crust:#eef0f3;--mantle:#f6f7f9;--base:#ffffff;
+  --s0:#e2e5ea;--s1:#c8cdd5;--o0:#6b717b;--o1:#565c66;
+  --sub0:#3a3f47;--sub1:#272b31;--text:#1b1e23;
+  --mauve:#1f66d1;--blue:#1a5cc4;--green:#1b7a3a;--peach:#b84d00;--yellow:#8a6100;
   --red:#c4242b;--teal:#00736b;--sky:#006a94;--pink:#b0246b;--lavender:#4b46b8;--sapphire:#145f8c;--maroon:#99222f;--flamingo:#a8433c;
+  --bar:#2c56a0;
   color-scheme:light;
 }
-/* white panels on a white page need an edge; the open chapter and quotes get blue and highlighter yellow */
-:root[data-theme="bright"] .ed{border:1px solid var(--s0)}
+/* the open chapter is blue; quotes get highlighter yellow */
 :root[data-theme="bright"] .tree a.on{color:var(--mauve)}
 :root[data-theme="bright"] .sequote{background:#fff0a8}
+/* blue outer frame: title bar and icon bar sit on blue; footer is gray; sidebar and editor stay light panels */
+:root[data-theme="bright"] body,:root[data-theme="bright"] nav.act{background:var(--bar)}
+:root[data-theme="bright"] nav.act button,:root[data-theme="bright"] nav.act a{color:#ffffffb3}
+:root[data-theme="bright"] nav.act button:hover,:root[data-theme="bright"] nav.act a:hover,:root[data-theme="bright"] nav.act .on{color:#fff}
+:root[data-theme="bright"] nav.act .on{background:#ffffff2e}
+:root[data-theme="bright"] nav.act .div{background:#ffffff4d}
+:root[data-theme="bright"] .status{background:var(--crust)}
+:root[data-theme="bright"] .ed,:root[data-theme="bright"] .side{border:0}
+:root[data-theme="bright"] .top .logo,:root[data-theme="bright"] .top .menu a,:root[data-theme="bright"] .top .menu button,:root[data-theme="bright"] .top .ib{color:#ffffffcc}
+:root[data-theme="bright"] .top .menu a:hover,:root[data-theme="bright"] .top .menu button:hover,:root[data-theme="bright"] .top .menu .on,:root[data-theme="bright"] .top .ib:hover{color:#fff}
+:root[data-theme="bright"] .cmd input{background:#ffffff26;color:#fff}
+:root[data-theme="bright"] .cmd input::placeholder,:root[data-theme="bright"] .cmd>.i{color:#ffffffb3}
+:root[data-theme="bright"] .cmd input:focus{background:#fff;color:var(--text);outline:0}
+:root[data-theme="bright"] .cmd ul{color:var(--text);box-shadow:0 8px 24px #0002}
+/* dotted paper behind the page, the active tab is a white sheet */
+:root[data-theme="bright"] .view{background:radial-gradient(circle,#d3d8df 1px,transparent 1.3px) 0 0/22px 22px}
+:root[data-theme="bright"] .tab.on{background:var(--base);box-shadow:0 1px 2px #0000001f}
 /* Claude: near-black greys with one orange, after the Claude desktop dark look */
 :root[data-theme="claude"]{
   --crust:#0f0f0e;--mantle:#141413;--base:#1a1a19;
@@ -549,7 +566,10 @@ details.ver p{font-size:11px}
 .callout .ct .i{width:14px;height:14px}
 .callout.aha{background:color-mix(in srgb,var(--yellow) 9%,var(--mantle))}
 .callout.aha .ct{color:var(--yellow)}
-:root[data-theme="bright"] .callout.aha{background:#fff6c2}
+:root[data-theme="bright"] .callout.aha{background:#fff4b3}
+:root[data-theme="bright"] .callout.compare{background:#dcebff}
+:root[data-theme="bright"] .callout.tip{background:#dcf2e2}
+:root[data-theme="bright"] .callout.warn{background:#ffdde3}
 :root[data-theme="strawberry"] .callout.aha{background:#ffe3e8}
 .callout.compare{background:color-mix(in srgb,var(--blue) 9%,var(--mantle))}
 .callout.compare .ct{color:var(--blue)}
