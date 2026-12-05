@@ -19,10 +19,7 @@ summary: โมลคือหน่วยนับเป็นชุด ที�
 **มวลต่อโมล**: มวลของ 1 โมลเป็นกรัม เป็นตัวเลขเดียวกับมวลอะตอมหรือมวลโมเลกุล
 
 ```math
-mass of 1 mole (g) =
-number of atoms × mass of that atom (g/mol)
-added up for every element
-mass of each atom is read from the periodic table
+mass of 1 mole (g) = sum of (number of atoms × mass of that atom)
 ```
 
 | 1 โมลของ | จำนวนอนุภาค | ที่มา: จำนวนอะตอม × มวลของอะตอมนั้น | มวลของ 1 โมล (g) |
@@ -39,9 +36,8 @@ mass of each atom is read from the periodic table
 > [!compare] โมลคือสถานีกลาง กรัม จำนวนอนุภาค และลิตรคือสายรถไฟ จะข้ามจากสายหนึ่งไปอีกสายต้องผ่านสถานีกลาง
 
 ```math
-moles = mass (g) / molar mass (g/mol)
-moles = number of particles / 6.02 × 10²³ per mol
-moles = gas volume at STP (L) / 22.4 L per mol
+moles = mass (g) ÷ molar mass (g/mol) = particles ÷ 6.02 × 10²³ per mol
+moles = gas volume at STP (L) ÷ 22.4 L per mol
 ```
 
 ```widget
@@ -73,17 +69,14 @@ molemap
 ### กรณีที่ 2: จากกรัมเป็นปริมาตรแก๊ส
 
 ```math
-molar mass of CO₂ = 1 × mass of C 12 + 2 × mass of O 16
-= 44 g/mol
-moles of CO₂ = mass 11 g / molar mass 44 g/mol = 0.25 mol
+moles of CO₂ = mass 11 g ÷ molar mass (12 + 2 × 16 = 44 g/mol) = 0.25 mol
 volume at STP = 0.25 mol × 22.4 L per mol = 5.6 L
 ```
 
 ### กรณีที่ 3: หามวลโมเลกุลจากความหนาแน่นแก๊ส
 
 ```math
-density at STP (g/L) = molar mass (g/mol) / 22.4 L per mol
-gas density = 1.25 g/L
+molar mass (g/mol) = density at STP (g/L) × 22.4 L per mol
 molar mass = 1.25 g/L × 22.4 L per mol = 28 g/mol (N₂ or CO)
 ```
 
@@ -112,3 +105,60 @@ molar mass = 1.25 g/L × 22.4 L per mol = 28 g/mol (N₂ or CO)
 | มวลต่อโมล | mol = g / M | น้ำหนักหนึ่งโหล |
 | แก๊สที่ STP | 22.4 L/mol | กล่องขนาดเดียวทุกแก๊ส |
 | เลขห้อย | อัตราส่วนโมล | สูตรอาหาร |
+
+## ตัวอย่างโจทย์แสดงวิธีทำ
+
+### ตัวอย่างที่ 1: หาโมลจากมวล
+
+**โจทย์:** NaOH 8 g มีกี่โมล
+
+| ขั้น | วิธีทำ |
+|---|---|
+| โจทย์ให้ | มวล 8 g, molar mass ของ NaOH 40 g/mol (23 + 16 + 1) |
+| สูตร | โมล = มวล (g) ÷ molar mass (g/mol) |
+| แทนค่า | 8 g ÷ 40 g/mol |
+| คำตอบ | **0.2 mol** |
+
+### ตัวอย่างที่ 2: หาจำนวนอนุภาคจากโมล
+
+**โจทย์:** CO₂ 0.25 mol มีกี่โมเลกุล
+
+| ขั้น | วิธีทำ |
+|---|---|
+| โจทย์ให้ | 0.25 mol |
+| สูตร | อนุภาค = โมล × 6.02 × 10²³ ต่อ mol |
+| แทนค่า | 0.25 mol × 6.02 × 10²³ |
+| คำตอบ | **1.51 × 10²³ โมเลกุล** |
+
+### ตัวอย่างที่ 3: ปริมาตรแก๊สที่ STP
+
+**โจทย์:** N₂ 0.5 mol มีปริมาตรเท่าไรที่ STP
+
+| ขั้น | วิธีทำ |
+|---|---|
+| โจทย์ให้ | แก๊ส 0.5 mol ที่ STP |
+| สูตร | ปริมาตร (L) = โมล × 22.4 L ต่อ mol |
+| แทนค่า | 0.5 mol × 22.4 L per mol |
+| คำตอบ | **11.2 L** |
+
+### ตัวอย่างที่ 4: molar mass จากความหนาแน่นแก๊ส
+
+**โจทย์:** แก๊สชนิดหนึ่งหนาแน่น 1.43 g/L ที่ STP หา molar mass
+
+| ขั้น | วิธีทำ |
+|---|---|
+| โจทย์ให้ | ความหนาแน่น 1.43 g/L |
+| สูตร | molar mass = ความหนาแน่น (g/L) × 22.4 L ต่อ mol |
+| แทนค่า | 1.43 g/L × 22.4 L per mol |
+| คำตอบ | **32 g/mol (O₂)** |
+
+### ตัวอย่างที่ 5: โมลของไอออนในเกลือ
+
+**โจทย์:** CaCl₂ 0.2 mol มี Cl⁻ กี่โมล
+
+| ขั้น | วิธีทำ |
+|---|---|
+| โจทย์ให้ | เกลือ 0.2 mol หนึ่งหน่วยมี Cl⁻ 2 ตัว |
+| สูตร | โมลไอออน = โมลเกลือ × จำนวนไอออนนั้นในสูตร |
+| แทนค่า | 0.2 mol × 2 |
+| คำตอบ | **0.4 mol Cl⁻** |

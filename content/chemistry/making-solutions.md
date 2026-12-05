@@ -14,8 +14,7 @@ summary: From a pure substance, by dilution, and by mixing.
 | mixing | total moles | C₁V₁ + C₂V₂ = C V |
 
 ```math
-moles of solute (mol) =
-concentration C (mol/L) × volume V (L)
+moles of solute (mol) = concentration C (mol/L) × volume V (L)
 ```
 
 First, where the molar masses in this lesson come from:
@@ -49,8 +48,7 @@ dilution
 500 mL of 1 M HCl from 12 M stock.
 
 ```math
-stock 12 mol/L × volume of stock V₁
-= wanted 1 mol/L × wanted volume 500 mL
+stock 12 mol/L × stock volume V₁ = wanted 1 mol/L × wanted 500 mL
 V₁ = 41.7 mL of stock
 ```
 
@@ -83,3 +81,38 @@ The answer sits between 0.2 and 1.0, closer to the bigger bottle.
 | solid | g = C V M | weigh then fill |
 | dilute | C₁V₁ = C₂V₂ | weaker syrup |
 | mix | add the moles | pooling money |
+
+## Example questions, worked
+
+### Example 1: from a solid
+
+**Question:** How many grams of NaCl make 500 mL of 0.2 M solution?
+
+| Step | Working |
+|---|---|
+| Given | concentration 0.2 mol/L, volume 0.5 L, molar mass of NaCl 58.5 g/mol |
+| Formula | mass (g) = concentration × volume (L) × molar mass |
+| Put numbers in | 0.2 mol/L × 0.5 L × 58.5 g/mol |
+| Answer | **5.85 g** |
+
+### Example 2: dilution
+
+**Question:** How much 6 M stock makes 250 mL of 0.3 M?
+
+| Step | Working |
+|---|---|
+| Given | stock 6 mol/L; wanted 0.3 mol/L, 250 mL |
+| Formula | stock concentration × stock volume = new concentration × new volume |
+| Put numbers in | 6 × V = 0.3 × 250 |
+| Answer | **V = 12.5 mL, then add water to 250 mL** |
+
+### Example 3: mixing two solutions
+
+**Question:** 200 mL of 0.5 M is mixed with 300 mL of 1.0 M, same solute. New molarity?
+
+| Step | Working |
+|---|---|
+| Given | bottle 1: 0.5 mol/L, 0.2 L; bottle 2: 1.0 mol/L, 0.3 L |
+| Formula | new molarity = total moles ÷ total volume (L) |
+| Put numbers in | (0.5 × 0.2 + 1.0 × 0.3) mol ÷ (0.2 + 0.3) L = 0.4 ÷ 0.5 |
+| Answer | **0.8 mol/L** |

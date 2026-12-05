@@ -18,9 +18,7 @@ summary: Percent by mass, the simplest formula and the true formula.
 > [!compare] In a 100 g bag of trail mix, how many grams are nuts?
 
 ```math
-% by mass of an element =
-number of its atoms × mass of that atom (g/mol)
-/ molar mass of the compound (g/mol) × 100
+% by mass = (atoms × mass of that atom) ÷ molar mass of compound × 100
 ```
 
 | Compound | Element | Working: mass of that element inside ÷ molar mass of compound × 100 | % |
@@ -50,10 +48,8 @@ C 40.0%, H 6.7%, O 53.3%, molecular mass 60. Pretend you have 100 g.
 | moles ÷ smallest moles | 1 | 2 | 1 |
 
 ```math
-mass of CH₂O = 1 × mass of C 12 + 2 × mass of H 1
-+ 1 × mass of O 16 = 30 g/mol
-n = molecular mass 60 g/mol / empirical mass 30 g/mol = 2
-molecular formula = 2 × CH₂O = C₂H₄O₂
+CH₂O mass = mass of C (12) + 2 × mass of H (1) + mass of O (16) = 30 g/mol
+n = molecular mass 60 ÷ empirical mass 30 = 2, so 2 × CH₂O = C₂H₄O₂
 ```
 
 ### Case 2: a ratio that is not whole
@@ -108,3 +104,60 @@ Ratio 2 : 6 : 1, so **C₂H₆O**.
 | percent | part / whole × 100 | trail mix |
 | empirical | mole ratio | reduced fraction |
 | molecular | (empirical) × n | copies of the unit |
+
+## Example questions, worked
+
+### Example 1: percent by mass
+
+**Question:** What percent of NH₄NO₃ is nitrogen?
+
+| Step | Working |
+|---|---|
+| Given | 2 N atoms, molar mass 80 g/mol (2 × 14 + 4 × 1 + 3 × 16) |
+| Formula | % = mass of that element inside ÷ molar mass of compound × 100 |
+| Put numbers in | (2 atoms × mass of N 14) ÷ 80 g/mol × 100 |
+| Answer | **35% N** |
+
+### Example 2: empirical formula from percent
+
+**Question:** A compound is S 50% and O 50%. Empirical formula?
+
+| Step | Working |
+|---|---|
+| Given | in 100 g: S 50 g (32 g/mol), O 50 g (16 g/mol) |
+| Formula | moles = mass ÷ atom mass, then ÷ the smallest moles |
+| Put numbers in | S: 50 ÷ 32 = 1.56 mol; O: 50 ÷ 16 = 3.13 mol; ratio 1 : 2 |
+| Answer | **SO₂** |
+
+### Example 3: ratio that is not whole
+
+**Question:** A compound is Fe 70% and O 30%. Empirical formula?
+
+| Step | Working |
+|---|---|
+| Given | in 100 g: Fe 70 g (55.85 g/mol), O 30 g (16 g/mol) |
+| Formula | if the ratio ends in .5, multiply every number by 2 |
+| Put numbers in | Fe: 70 ÷ 55.85 = 1.25 mol; O: 30 ÷ 16 = 1.875 mol; ratio 1 : 1.5, × 2 = 2 : 3 |
+| Answer | **Fe₂O₃** |
+
+### Example 4: molecular formula
+
+**Question:** Empirical formula CH₂O, molar mass 180 g/mol. Molecular formula?
+
+| Step | Working |
+|---|---|
+| Given | mass of one CH₂O unit 30 g/mol (12 + 2 × 1 + 16) |
+| Formula | n = molar mass ÷ empirical mass |
+| Put numbers in | 180 g/mol ÷ 30 g/mol = 6 |
+| Answer | **C₆H₁₂O₆** |
+
+### Example 5: combustion analysis
+
+**Question:** 3.0 g of a compound of C and H (maybe O) gives 8.8 g CO₂ and 5.4 g H₂O. Empirical formula?
+
+| Step | Working |
+|---|---|
+| Given | CO₂ 44 g/mol, water 18 g/mol |
+| Formula | all C ends in CO₂, all H ends in water; O = sample mass − C − H |
+| Put numbers in | C: 8.8 ÷ 44 = 0.2 mol = 2.4 g; H: 5.4 ÷ 18 × 2 = 0.6 mol = 0.6 g; O: 3.0 − 2.4 − 0.6 = 0 g |
+| Answer | **ratio 0.2 : 0.6 = 1 : 3, so CH₃** |

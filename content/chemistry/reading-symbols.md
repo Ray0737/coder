@@ -115,3 +115,49 @@ Mass of reactants (4 g H₂ + 32 g O₂ = 36 g) matches mass of product (36 g H�
 | atomic mass | grams per mole | weight |
 | front number | whole formula, mole ratio | sets ordered |
 | small number below | that atom | patties in a set |
+
+## Example questions, worked
+
+### Example 1: count neutrons
+
+**Question:** How many neutrons are in ³⁹₁₉K⁺?
+
+| Step | Working |
+|---|---|
+| Given | mass number 39, protons 19 |
+| Formula | neutrons = mass number − protons |
+| Put numbers in | 39 − 19 |
+| Answer | **20 neutrons** |
+
+### Example 2: count electrons
+
+**Question:** How many electrons are in ³⁹₁₉K⁺?
+
+| Step | Working |
+|---|---|
+| Given | protons 19, charge +1 |
+| Formula | electrons = protons − charge |
+| Put numbers in | 19 − (+1) |
+| Answer | **18 electrons** |
+
+### Example 3: count atoms in a formula
+
+**Question:** How many O atoms are in 2Mg(OH)₂?
+
+| Step | Working |
+|---|---|
+| Given | front number 2, O inside bracket 1, bracket number 2 |
+| Formula | atoms = front number × atoms inside bracket × bracket number |
+| Put numbers in | 2 × 1 × 2 |
+| Answer | **4 O atoms** |
+
+### Example 4: mole ratio from an equation
+
+**Question:** 2H₂ + O₂ → 2H₂O. How many moles of O₂ react with 6 mol of H₂?
+
+| Step | Working |
+|---|---|
+| Given | H₂ 6 mol; front numbers: H₂ is 2, O₂ is 1 |
+| Formula | moles wanted = moles known × (front number wanted ÷ front number known) |
+| Put numbers in | 6 mol × (1 ÷ 2) |
+| Answer | **3 mol of O₂** |

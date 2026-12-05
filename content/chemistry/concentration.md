@@ -28,9 +28,8 @@ summary: How much solute is in the mix, written six ways.
 > [!warn] Molarity uses the whole **solution** in litres. Molality uses only the **solvent** in kilograms.
 
 ```math
-ppm = mass of solute (mg) / volume of solution (L)
-ppb = mass of solute (µg) / volume of solution (L)
-this works for dilute solutions in water
+ppm = solute mass (mg) ÷ solution volume (L)
+ppb = solute mass (µg) ÷ solution volume (L)        (dilute water solutions)
 ```
 
 First, where the molar masses in this lesson come from:
@@ -60,9 +59,7 @@ First, where the molar masses in this lesson come from:
 ## Jump from percent to molarity
 
 ```math
-molarity (mol/L) =
-10 × percent by mass × density of solution (g/mL)
-/ molar mass of solute (g/mol)
+molarity (mol/L) = 10 × % by mass × density (g/mL) ÷ molar mass (g/mol)
 ```
 
 Concentrated HCl: 37% by mass, density 1.19 g/mL, molar mass 36.5 g/mol. `M = 10 × 37 × 1.19 / 36.5` = **12.1 mol/L**.
@@ -83,3 +80,104 @@ Concentrated HCl: 37% by mass, density 1.19 g/mL, molar mass 36.5 g/mol. `M = 10
 | M | mol / L | per litre of drink |
 | m | mol / kg | per kilo of water |
 | X | mol / mol | share |
+
+## Example questions, worked
+
+### Example 1: percent by mass (w/w)
+
+**Question:** 5 g of salt is dissolved in 95 g of water. % w/w?
+
+| Step | Working |
+|---|---|
+| Given | salt 5 g, solution 5 + 95 = 100 g |
+| Formula | % w/w = mass of solute ÷ mass of solution × 100 |
+| Put numbers in | 5 g ÷ 100 g × 100 |
+| Answer | **5% w/w** |
+
+### Example 2: percent by volume (v/v)
+
+**Question:** 25 mL of ethanol is made up to 500 mL. % v/v?
+
+| Step | Working |
+|---|---|
+| Given | ethanol 25 mL, solution 500 mL |
+| Formula | % v/v = volume of solute ÷ volume of solution × 100 |
+| Put numbers in | 25 mL ÷ 500 mL × 100 |
+| Answer | **5% v/v** |
+
+### Example 3: percent mass by volume (w/v)
+
+**Question:** 2 g of sugar is made up to 250 mL. % w/v?
+
+| Step | Working |
+|---|---|
+| Given | sugar 2 g, solution 250 mL |
+| Formula | % w/v = mass of solute (g) ÷ volume of solution (mL) × 100 |
+| Put numbers in | 2 g ÷ 250 mL × 100 |
+| Answer | **0.8% w/v** |
+
+### Example 4: ppm
+
+**Question:** 3 L of water holds 6 mg of iron. ppm?
+
+| Step | Working |
+|---|---|
+| Given | iron 6 mg, solution 3 L |
+| Formula | ppm = mass of solute (mg) ÷ volume of solution (L) |
+| Put numbers in | 6 mg ÷ 3 L |
+| Answer | **2 ppm** |
+
+### Example 5: ppb
+
+**Question:** 2 L of water holds 4 µg of lead. ppb?
+
+| Step | Working |
+|---|---|
+| Given | lead 4 µg, solution 2 L |
+| Formula | ppb = mass of solute (µg) ÷ volume of solution (L) |
+| Put numbers in | 4 µg ÷ 2 L |
+| Answer | **2 ppb** |
+
+### Example 6: molarity
+
+**Question:** 2 g of NaOH in 250 mL of solution. Molarity?
+
+| Step | Working |
+|---|---|
+| Given | mass 2 g, molar mass 40 g/mol, solution 0.25 L |
+| Formula | molarity = moles of solute ÷ volume of solution (L) |
+| Put numbers in | moles = 2 g ÷ 40 g/mol = 0.05 mol; 0.05 mol ÷ 0.25 L |
+| Answer | **0.2 mol/L (M)** |
+
+### Example 7: molality
+
+**Question:** 6 g of urea (60 g/mol) in 500 g of water. Molality?
+
+| Step | Working |
+|---|---|
+| Given | mass 6 g, molar mass 60 g/mol, water 0.5 kg |
+| Formula | molality = moles of solute ÷ mass of solvent (kg) |
+| Put numbers in | moles = 6 g ÷ 60 g/mol = 0.1 mol; 0.1 mol ÷ 0.5 kg |
+| Answer | **0.2 mol/kg (m)** |
+
+### Example 8: mole fraction
+
+**Question:** 23 g of ethanol (46 g/mol) and 27 g of water (18 g/mol). Mole fraction of ethanol?
+
+| Step | Working |
+|---|---|
+| Given | ethanol 23 ÷ 46 = 0.5 mol, water 27 ÷ 18 = 1.5 mol |
+| Formula | mole fraction = moles of that part ÷ total moles |
+| Put numbers in | 0.5 mol ÷ (0.5 + 1.5 mol) |
+| Answer | **0.25** |
+
+### Example 9: percent to molarity
+
+**Question:** H₂SO₄ is 98% by mass, density 1.84 g/mL, molar mass 98 g/mol. Molarity?
+
+| Step | Working |
+|---|---|
+| Given | 98%, 1.84 g/mL, 98 g/mol |
+| Formula | molarity = 10 × percent by mass × density ÷ molar mass |
+| Put numbers in | 10 × 98 × 1.84 ÷ 98 |
+| Answer | **18.4 mol/L** |
