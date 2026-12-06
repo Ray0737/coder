@@ -791,6 +791,8 @@ const TH = {
   'Math set 4': 'คณิต ชุดที่ 4',
   'Math set 5': 'คณิต ชุดที่ 5',
   'Math set 6': 'คณิต ชุดที่ 6',
+  'Math set 7': 'คณิต ชุดที่ 7',
+  'Math set 8': 'คณิต ชุดที่ 8',
   'Math set 1': 'คณิต ชุดที่ 1',
   'Formula': 'สูตร',
   'Formulas': 'สูตร',

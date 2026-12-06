@@ -1098,7 +1098,7 @@ if (LANG === 'th') wItems.forEach(f => {
 });
 
 // practice sets are Markdown pages (work/<id>.md) read in the main panel, like a chapter
-const SETS = { 'sat/math-set-1': 'Math set 1', 'sat/math-set-2': 'Math set 2', 'sat/math-set-3': 'Math set 3', 'sat/math-set-4': 'Math set 4', 'sat/math-set-5': 'Math set 5', 'sat/math-set-6': 'Math set 6' };
+const SETS = { 'sat/math-set-1': 'Math set 1', 'sat/math-set-2': 'Math set 2', 'sat/math-set-3': 'Math set 3', 'sat/math-set-4': 'Math set 4', 'sat/math-set-5': 'Math set 5', 'sat/math-set-6': 'Math set 6', 'sat/math-set-7': 'Math set 7', 'sat/math-set-8': 'Math set 8' };
 async function showSet(id) {
   const name = SETS[id];
   setHead(name, `Coder › Work › SAT practice › ${name}`);
