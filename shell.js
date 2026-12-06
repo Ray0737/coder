@@ -183,7 +183,7 @@ const notes = [
   ['SAT','exam','peach',['# The test','Test overview','Test day tools','# Reading and Writing','Craft and structure','Information and ideas','Grammar conventions','Expression of ideas','# Math','Algebra','Advanced math','Data analysis','Geometry and trig','# Desmos','Desmos basics','Solving with graphs','Sliders and tables','Desmos regression','More Desmos hacks'],'Exam prep'],
   ['IELTS','book-open','red',['Coming soon'],'Exam prep'],
 ];
-const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Work','work.html','toolbox'],['Src Code','work.html#src','code'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
+const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Work','work.html','toolbox'],['Src Code','work.html#src','code'],['Formulas','formulas.html','calculator'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const esc = s => s.replace(/&/g,'&amp;');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -272,7 +272,8 @@ const modeOf = yr => /^M\.\d$/.test(yr) || yr === 'Exam prep' ? 'acad' : 'tech';
 const folderId = (g, yr) => /^M\.\d$/.test(yr) ? `${g} ${yr}` : g;
 $('#tree').innerHTML = ['tech', 'acad'].map(m => {
   let lastYr = '';
-  return `<div data-side="${m}">` + notes.filter(x => modeOf(x[4]) === m).map(([g,ic,c,ns,yr]) => {
+  const sheet = m === 'acad' ? `<ul class="tree"><li style="--c:var(--yellow)"><a href="formulas.html">${icon('calculator')}Formula sheet</a></li></ul>` : '';
+  return `<div data-side="${m}">` + sheet + notes.filter(x => modeOf(x[4]) === m).map(([g,ic,c,ns,yr]) => {
     const head = yr !== lastYr ? `<p class="yr">${yr}</p>` : '';
     lastYr = yr;
     return head + `<button class="grp" style="--c:var(--${c})" aria-expanded="false" data-g="${esc(folderId(g, yr))}">${icon('caret-right')}<svg class="i f"><use href="#i-${ic}"/></svg><span>${esc(g)}</span></button><ul class="tree">${ns.map(n=>n.startsWith('# ')?`<li class="sub">${esc(n.slice(2))}</li>`:item({g,c,n})).join('')}</ul>`;
@@ -297,7 +298,7 @@ function setMode(m, keep = true){
   $('#pick').hidden = !!m;
   $('#side-h').textContent = m === 'tech' ? 'Code' : m === 'acad' ? 'Academic' : 'Explorer';
   $$('#tree > div').forEach(d => d.hidden = d.dataset.side !== m);
-  $$('.act [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m && ['home', 'chapter', 'work'].includes(page)));
+  $$('.act [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m && ['home', 'chapter', 'work', 'formulas'].includes(page)));
   // on Work the light moves between its own icon and Code or Academic, following the tree on show
   if (page === 'work') $('.act a[href="work.html"]').classList.toggle('on', m === 'work');
   if (page === 'home') $('#homebtn').classList.toggle('on', !m);
@@ -310,7 +311,7 @@ const chapterMode = () => {
   return x && modeOf(x[4]);
 };
 // Home always opens on the two-button picker; the lock still decides the tree on every other page
-setMode(page === 'home' ? null : (page === 'chapter' && chapterMode()) || load('coder:mode') || 'tech', false);
+setMode(page === 'home' ? null : (page === 'chapter' && chapterMode()) || (page === 'formulas' && 'acad') || load('coder:mode') || 'tech', false);
 if (page === 'chapter') addEventListener('hashchange', () => setMode(chapterMode() || mode, false));
 $$('[data-mode]').forEach(b => b.onclick = () => {
   // clicking the lit icon again hides the sidebar, as in VS Code

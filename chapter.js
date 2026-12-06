@@ -2431,6 +2431,9 @@ function showMessage(h, p) { lessonEl.innerHTML = `<h1>${h}</h1><p class="sum">$
 function setTitle(title, entry) {
   document.title = title + ' · Coder';
   $('#ctab span').textContent = title;
+  const sub = entry ? slug(entry.g) : ''; // Math, Physics and Chemistry chapters get the Formula tab
+  $('#ftab').hidden = !['math', 'physics', 'chemistry'].includes(sub);
+  $('#ftab').href = 'formulas.html#' + sub;
   $('#ccrumb').textContent = entry ? `Coder › ${entry.g} › ${title}` : 'Coder › Chapter';
 }
 

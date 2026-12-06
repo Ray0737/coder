@@ -1908,3 +1908,16 @@ button.flv.on svg{border-color:var(--mauve)}
 .dzc svg{display:block;width:100%;height:auto;font-family:Arial,sans-serif}
 @media (max-width:640px){.dzm{grid-template-columns:minmax(0,1fr)}.dzl{border-right:0;border-bottom:1px solid #c9c9c9}.dze,.dzt{display:none}}
 .wset{max-width:760px;margin:0 auto}
+
+/* formula sheet (formulas.html): plain like Src Code; every row shares one name column, so names and formulas line up down the whole page */
+.tab[hidden]{display:none}
+.fxs{margin:0 0 30px}
+.fxs h4{font-size:13px;font-weight:700;padding-bottom:7px;margin-bottom:6px;border-bottom:1px solid var(--s0)}
+.fxs h4 a{color:var(--text)}
+.fxs h4 a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.fxr{display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:24px;align-items:center;padding:5px 0;font-size:13px;line-height:1.7}
+.fxn{color:var(--o1)}
+.fxf{color:var(--text);min-width:0;overflow-wrap:anywhere}
+.fxl{display:flex;flex-wrap:wrap;align-items:center;column-gap:22px}
+.fxf .mx{margin:2px 1px;line-height:1.5}
+@media(max-width:640px){.fxr{grid-template-columns:minmax(0,1fr);padding:7px 0}}

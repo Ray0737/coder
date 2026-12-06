@@ -745,6 +745,13 @@ const TH = {
   'Math set 5': 'คณิต ชุดที่ 5',
   'Math set 6': 'คณิต ชุดที่ 6',
   'Math set 1': 'คณิต ชุดที่ 1',
+  'Formula': 'สูตร',
+  'Formulas': 'สูตร',
+  'Formula sheet': 'รวมสูตร',
+  'Formulas from the M.4 and M.5 chapters. A chapter name opens its lesson.': 'สูตรจากบทเรียน ม.4 และ ม.5 กดชื่อบทเพื่อเปิดบทเรียน',
+  'Math formula': 'สูตรคณิต',
+  'Physics formula': 'สูตรฟิสิกส์',
+  'Chemistry formula': 'สูตรเคมี',
 };
 
 // text with a number or a name inside it. Each function gets (tr, whole match, ...groups); tr translates a part

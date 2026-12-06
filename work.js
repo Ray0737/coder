@@ -1119,7 +1119,7 @@ async function showSet(id) {
 // the files are added as a third side of the tree, so the Code and Academic buttons can still switch away from them
 // Work has no sub-sections and no empty chapters: a class lists its files one after another, and a class with no files is left out
 let wYr = '';
-$('#tree').insertAdjacentHTML('beforeend', '<div data-side="work">' + notes.map(([g, ic, c, ns, yr]) => {
+$('#tree').insertAdjacentHTML('beforeend', '<div data-side="work">' + `<ul class="tree"><li style="--c:var(--yellow)"><a href="work.html#src">${icon('code')}Src Code</a></li></ul>` + notes.map(([g, ic, c, ns, yr]) => {
   const cs = slug(g);
   const items = ns.map(n => (WORK[cs + '/' + slug(n)] || []).map(f => `<li style="--c:var(--${c})"><a href="work.html#${cs}/${f.file}">${icon('code')}${esc(f.file)}</a></li>`).join('')).join('');
   if (!items) return '';
@@ -1157,7 +1157,7 @@ async function showWork() {
   $$('#tree a.on').forEach(a => a.classList.remove('on'));
   const isSrc = id === 'src' || id.startsWith('src/');
   $('#wtab').classList.toggle('on', !isSrc); $('#srctab').classList.toggle('on', isSrc);
-  if (isSrc) { $('#wtab span').textContent = 'Work'; return showSrc(); }
+  if (isSrc) { $('#wtab span').textContent = 'Work'; $('#tree a[href="work.html#src"]').classList.add('on'); return showSrc(); }
   if (Object.hasOwn(SETS, id)) return showSet(id);
   const f = wItems.find(x => wId(x) === id);
   if (!f) {
