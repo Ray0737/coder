@@ -163,7 +163,7 @@ const essay = ([h, lead, pts], i) => `<h${i ? 4 : 3} class="${i ? 'ch' : 'wh'}">
 const SSDS = 'Satit Prasarnmit Demonstration School (Secondary).';
 const DEVELOPER = `<div class="welcome wide narrow">
   <blockquote class="banner" translate="no">Software engineering is <u>the art and skill</u> of releasing <u>production-quality code and products</u> to the world in a <u>reliable and safe manner</u>, with the <u>ability to recover from disaster</u>.</blockquote>
-  <div class="me"><h1>Hi, I'm Ray</h1><p>I'm an Engineering Student · Mediocre Photographer · Military Aviation Enthusiast</p><p><b>Mr. Raphee Rattanamanoonporn</b></p></div>` +
+  <div class="me"><h1>Hi, I'm Ray</h1><p>I'm the one who made this.</p><p>I'm an Engineering Student · Mediocre Photographer · Military Aviation Enthusiast</p><p><b>You may know me as Mr. Raphee Rattanamanoonporn</b></p></div>` +
   group('Education', [
     ['cpu', 'Artificial Intelligence Engineering.', [SSDS, 'May 2025 – Present · Gen 07']],
     ['translate', 'Trilingual Plus Program.', [SSDS, 'May 2022 – Mar 2025 · Gen 01']],
