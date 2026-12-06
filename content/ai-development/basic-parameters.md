@@ -42,7 +42,7 @@ Picture every possible set of weights as a spot on the ground, and the loss ("ho
 
 ```cta
 flask | Try the settings yourself | Change the learning rate, the activation and the batch size on a live network and watch what happens to the loss.
-Neural network playground | @neural-playground | Pick data, layers and settings, and watch it learn
+TensorFlow Playground | https://playground.tensorflow.org | Pick data, layers and settings, and watch it learn
 ```
 
 ## Try it

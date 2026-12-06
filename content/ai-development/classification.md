@@ -144,11 +144,6 @@ Squared error works for predicting numbers, but pair it with a sigmoid output an
 >
 > The squared-error slope carries the extra factor `σ′(z)`, which is nearly 0 when the neuron is saturated, so a confident mistake barely moves the weights. In cross-entropy the factor cancels, leaving just the size of the mistake. It also punishes confident mistakes harshly: predicting `a = 0.01` when the truth is 1 costs `−ln(0.01) = 4.6`, while `a = 0.5` costs only 0.69. With several classes the same idea becomes `C = −ln(probability given to the true class)`.
 
-```cta
-flask | See it for yourself | Compare classifiers, from logistic regression to an MLP, side by side on MNIST.
-Neural network comparison | @compare#Logistic%20Regression,SVM | Logistic regression next to an SVM
-```
-
 ## Try it
 
 1. In the four-classifier diagram pick "Two clusters" and cycle through all four. Which ones draw nearly the same boundary, and why?

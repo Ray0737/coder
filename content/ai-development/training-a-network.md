@@ -262,9 +262,8 @@ Math Level | The same formulas from this chapter (`z`, the activation, the cost,
 ```
 
 ```cta
-flask | See it for yourself | Train a small network in your browser, or put an MLP next to a CNN and compare them.
-Neural network playground | @neural-playground | Pick data, layers and settings, and watch it learn
-Neural network comparison | @compare#MLP,CNN | MLP next to a CNN
+flask | See it for yourself | Train a small network in your browser.
+TensorFlow Playground | https://playground.tensorflow.org | Pick data, layers and settings, and watch it learn
 ```
 
 ## Try it

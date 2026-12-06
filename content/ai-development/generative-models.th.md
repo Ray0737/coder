@@ -64,11 +64,6 @@ diffusionreal
 
 Stable Diffusion = VAE (บีบอัด) + diffusion (ลบ noise ในพื้นที่เล็ก) + CLIP (ข้อความบังคับทิศ) แต่ละชิ้นแก้ปัญหาเฉพาะหนึ่งอย่าง
 
-```cta
-flask | ดูด้วยตาตัวเอง | เปรียบเทียบ VAE กับ GAN ข้างกัน
-Neural network comparison | @compare#VAE,GAN | VAE วางข้าง GAN
-```
-
 ## ลองทำดู
 
 1. ใน widget diffusion กด Play แล้วดูตั้งแต่ต้นจนจบ รูปเริ่มจำได้ประมาณก้าวไหน เทียบกับที่ยังดูเป็น noise ลองรูปเป้าที่สองแล้วเทียบ

@@ -79,11 +79,6 @@ seq2seqdemo
 
 Step through it: three input words go in, the encoder compresses them into a single context cell, then the decoder reads only that context and emits two output words, a different length, built entirely from the one summary vector.
 
-```cta
-flask | See it for yourself | Compare a simple RNN, an LSTM and a GRU side by side.
-Neural network comparison | @compare#Simple%20RNN,LSTM | RNN next to an LSTM
-```
-
 ## Try it
 
 1. Set the RNN weight w to 0.8 and press Play. How much of the signal is left after 20 steps back?

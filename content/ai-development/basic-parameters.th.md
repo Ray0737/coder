@@ -42,7 +42,7 @@ learningrate
 
 ```cta
 flask | ลองปรับค่าเอง | เปลี่ยน learning rate, activation และ batch size บน network สด แล้วดูว่า loss เป็นอย่างไร
-Neural network playground | @neural-playground | เลือกข้อมูล ชั้น และค่าต่างๆ แล้วดูมันเรียน
+TensorFlow Playground | https://playground.tensorflow.org | เลือกข้อมูล ชั้น และค่าต่างๆ แล้วดูมันเรียน
 ```
 
 ## ลองทำดู

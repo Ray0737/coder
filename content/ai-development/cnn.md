@@ -130,11 +130,6 @@ Two habits make CNNs work with modest data. **Transfer learning** starts from a 
 > [!more] TLDR: when transfer learning fails, and what augmentation must not do
 > Early layers learn general things, but late layers learn things specific to the original photos. If your images look nothing like ordinary photos (medical scans, satellite maps), fewer of the early layers carry over, so you retrain more of them. For augmentation, only use changes that keep the label true: a flipped cat is still a cat, but a flipped "b" is a "d", and a rotated "6" is a "9".
 
-```cta
-flask | See it for yourself | Put a CNN side by side with an MLP and compare size, speed and accuracy on MNIST.
-Neural network comparison | @compare#MLP,CNN | MLP next to a CNN
-```
-
 ## Try it
 
 1. In the convolution diagram, switch between Vertical edge and Horizontal edge on the same input. Why does one light up strongly and the other barely react?

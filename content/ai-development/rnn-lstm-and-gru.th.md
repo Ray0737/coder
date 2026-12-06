@@ -79,11 +79,6 @@ seq2seqdemo
 
 เดินดู: คำ input สามคำเข้าไป encoder บีบเป็น context cell เดียว แล้ว decoder อ่านแค่ context นั้นและปล่อยคำ output สองคำ ความยาวต่างกัน สร้างจาก vector สรุปตัวเดียวล้วนๆ
 
-```cta
-flask | ดูด้วยตาตัวเอง | เปรียบเทียบ RNN ธรรมดา LSTM และ GRU ข้างกัน
-Neural network comparison | @compare#Simple%20RNN,LSTM | RNN วางข้าง LSTM
-```
-
 ## ลองทำดู
 
 1. ตั้ง weight w ของ RNN เป็น 0.8 แล้วกด Play สัญญาณเหลือเท่าไรหลังย้อน 20 ก้าว

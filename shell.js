@@ -77,7 +77,6 @@ const HEADER = `
       <a href="work.html">Work</a>
       <a href="roadmap.html">Roadmap</a>
       <a href="tools.html">Tools</a>
-      <a href="playground.html">Playground</a>
       <a href="about.html">About</a>
     </nav>
     <div class="nav">
@@ -100,7 +99,6 @@ const ACT_REST = `
     <a href="work.html" title="Work" aria-label="Work"><svg class="i"><use href="#i-toolbox"/></svg></a>
     <a href="roadmap.html" title="Roadmap" aria-label="Roadmap"><svg class="i"><use href="#i-map-trifold"/></svg></a>
     <a href="tools.html" title="Tools" aria-label="Tools"><svg class="i"><use href="#i-wrench"/></svg></a>
-    <a href="playground.html" title="Playground" aria-label="Playground"><svg class="i"><use href="#i-flask"/></svg></a>
     <span class="gap"></span>
     <span class="div" role="separator"></span>
     <button id="gear" title="Settings" aria-label="Settings"><svg class="i"><use href="#i-gear-six"/></svg></button>
@@ -185,7 +183,7 @@ const notes = [
   ['SAT','exam','peach',['# The test','Test overview','Test day tools','# Reading and Writing','Craft and structure','Information and ideas','Grammar conventions','Expression of ideas','# Math','Algebra','Advanced math','Data analysis','Geometry and trig','# Desmos','Desmos basics','Solving with graphs','Sliders and tables','Desmos regression','More Desmos hacks'],'Exam prep'],
   ['IELTS','book-open','red',['Coming soon'],'Exam prep'],
 ];
-const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Playground','playground.html','flask'],['Work','work.html','toolbox'],['Src Code','work.html#src','code'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
+const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Work','work.html','toolbox'],['Src Code','work.html#src','code'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const esc = s => s.replace(/&/g,'&amp;');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');

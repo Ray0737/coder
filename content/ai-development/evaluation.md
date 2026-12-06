@@ -31,7 +31,7 @@ regviz
 
 > [!compare] Think of L2 as a tax on loud weights. A weight is only allowed to grow large if the drop in loss it buys is worth the tax. The tax rate is a dial called **λ** (lambda): turn it down and the network just minimises the original loss, turn it up and it prefers small weights above all.
 
-Want to see an L1 tax at work? Open the [Playground](playground.html), switch Regularization to L1, raise the regularization rate and press play: lines whose weights are pushed to zero fade out for good.
+Want to see an L1 tax at work? Open the [TensorFlow Playground](https://playground.tensorflow.org), switch Regularization to L1, raise the regularization rate and press play: lines whose weights are pushed to zero fade out for good.
 
 ## Turning "wrong" into four numbers
 

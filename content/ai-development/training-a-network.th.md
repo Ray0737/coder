@@ -262,9 +262,8 @@ Math Level | สูตรเดียวกันจากบทนี้ (`z`, 
 ```
 
 ```cta
-flask | ดูด้วยตาตัวเอง | ฝึก network เล็กๆ ใน browser หรือวาง MLP ข้าง CNN แล้วเปรียบเทียบ
-Neural network playground | @neural-playground | เลือกข้อมูล ชั้น และค่าต่างๆ แล้วดูมันเรียน
-Neural network comparison | @compare#MLP,CNN | MLP วางข้าง CNN
+flask | ดูด้วยตาตัวเอง | ฝึก network เล็กๆ ใน browser
+TensorFlow Playground | https://playground.tensorflow.org | เลือกข้อมูล ชั้น และค่าต่างๆ แล้วดูมันเรียน
 ```
 
 ## ลองทำดู

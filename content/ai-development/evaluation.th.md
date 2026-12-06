@@ -31,7 +31,7 @@ regviz
 
 > [!compare] นึกว่า L2 คือภาษีของ weight เสียงดัง weight จะโตได้ก็ต่อเมื่อ loss ที่ลดลงคุ้มค่าภาษี อัตราภาษีคือปุ่มชื่อ **λ** (lambda): หมุนลง network แค่ลด loss เดิม หมุนขึ้น network ชอบ weight เล็กเหนือสิ่งอื่น
 
-อยากเห็นภาษี L1 ทำงาน เปิด [Playground](playground.html) เปลี่ยน Regularization เป็น L1 เพิ่ม regularization rate แล้วกด play: เส้นที่ weight ถูกดันเป็นศูนย์จะจางหายถาวร
+อยากเห็นภาษี L1 ทำงาน เปิด [TensorFlow Playground](https://playground.tensorflow.org) เปลี่ยน Regularization เป็น L1 เพิ่ม regularization rate แล้วกด play: เส้นที่ weight ถูกดันเป็นศูนย์จะจางหายถาวร
 
 ## เปลี่ยนคำว่า "ผิด" เป็นตัวเลขสี่ตัว
 
