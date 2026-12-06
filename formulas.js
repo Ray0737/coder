@@ -385,6 +385,7 @@
   function show() {
     const sub = Object.hasOwn(SHEET, location.hash.slice(1)) ? location.hash.slice(1) : 'math';
     $$('.tabs [data-sub]').forEach(a => a.classList.toggle('on', a.dataset.sub === sub));
+    $$('#tree a[href^="formulas.html"]').forEach(a => a.classList.toggle('on', a.getAttribute('href') === `formulas.html#${sub}`));
     $('#fcrumb').textContent = tr(`Coder › Academic › Formula › ${NAMES[sub][0]}`);
     $('#fmain').innerHTML = `<h1>${tr(NAMES[sub][0] + ' formula')}</h1><p class="lead">${tr('Formulas from the M.4 and M.5 chapters. A chapter name opens its lesson.')}</p>` + SHEET[sub].map(([yr, chapters]) => `<h3 class="wh">${yr}</h3>` + chapters.map(([ch, rows]) => {
       const x = all.find(a => slug(a.g) === sub && slug(a.n) === ch);
@@ -392,7 +393,6 @@
     }).join('')).join('');
     $('.view').scrollTop = 0;
   }
-  $('#tree a[href="formulas.html"]')?.classList?.add('on');
   addEventListener('hashchange', show);
   show();
 })();

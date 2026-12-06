@@ -272,7 +272,7 @@ const modeOf = yr => /^M\.\d$/.test(yr) || yr === 'Exam prep' ? 'acad' : 'tech';
 const folderId = (g, yr) => /^M\.\d$/.test(yr) ? `${g} ${yr}` : g;
 $('#tree').innerHTML = ['tech', 'acad'].map(m => {
   let lastYr = '';
-  const sheet = m === 'acad' ? `<ul class="tree"><li style="--c:var(--yellow)"><a href="formulas.html">${icon('calculator')}Formula sheet</a></li></ul>` : '';
+  const sheet = m === 'acad' ? `<ul class="tree">${[['math','calculator','blue','Math formula'],['physics','atom','green','Physics formula'],['chemistry','flask','teal','Chemistry formula']].map(([s,ic,c,n]) => `<li style="--c:var(--${c})"><a href="formulas.html#${s}">${icon(ic)}${n}</a></li>`).join('')}</ul>` : '';
   return `<div data-side="${m}">` + sheet + notes.filter(x => modeOf(x[4]) === m).map(([g,ic,c,ns,yr]) => {
     const head = yr !== lastYr ? `<p class="yr">${yr}</p>` : '';
     lastYr = yr;
