@@ -439,6 +439,8 @@ const TH = {
   // ---- about: overview
   'A notebook for code, circuits, robots and AI, laid out like an editor': 'สมุดโน้ตเรื่อง code วงจร หุ่นยนต์ และ AI ที่จัดหน้าแบบ editor',
   'Disclaimer': 'ข้อควรทราบ',
+  'Version 2.1.0 <span>updated 6 Dec 2026</span>': 'เวอร์ชัน 2.1.0 <span>update 6 ธ.ค. 2026</span>',
+  'Complex numbers join M.5 Math: arithmetic, polar form and roots, and roots of equations, in English and Thai, with the formulas added to the formula sheet. SAT Math practice sets with Desmos screens are in Work. The site is read-only, with no exercises for now. New dark blue icon.': 'จำนวนเชิงซ้อนเข้ามาใน Math ม.5: การคำนวณ รูปเชิงขั้วและราก และรากของสมการ ทั้งภาษาอังกฤษและไทย พร้อมสูตรในแผ่นสูตร มีชุดฝึก SAT Math พร้อมหน้าจอ Desmos อยู่ใน Work เว็บนี้อ่านได้อย่างเดียว ตอนนี้ยังไม่มีแบบฝึกหัด และมีไอคอนสีน้ำเงินเข้มใหม่',
   'Version 2.0.0 <span>updated 5 Dec 2026</span>': 'เวอร์ชัน 2.0.0 <span>update 5 ธ.ค. 2026</span>',
   'The Academic side is here: M.4 and M.5 Math and Physics and M.5 Chemistry, in English and Thai, with tables, diagrams and worked examples. Switch between Code and Academic in the sidebar, and it stays on the one you picked. Also new: the AI Now chapters, Bright as the default theme, Claude and Strawberry themes, and search that finds words inside chapters. SAT and IELTS are coming soon.': 'ฝั่งวิชาการมาแล้ว คณิตและฟิสิกส์ ม.4 และ ม.5 กับเคมี ม.5 ทั้งภาษาอังกฤษและภาษาไทย มีตาราง แผนภาพ และตัวอย่างแสดงวิธีทำ สลับระหว่าง Code กับวิชาการได้ที่แถบข้าง และจะอยู่ฝั่งที่เลือกไว้ ของใหม่อีกอย่างคือบทเรียน AI Now ธีม Bright เป็นค่าเริ่มต้น ธีม Claude และ Strawberry และการค้นหาที่เจอคำในบทเรียน ส่วน SAT และ IELTS กำลังจะมา',
   'Version 1.1.0 <span>updated 30 Nov 2026</span>': 'เวอร์ชัน 1.1.0 <span>update 30 พ.ย. 2026</span>',
