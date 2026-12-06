@@ -609,6 +609,7 @@ details.ver p{font-size:11px}
 .callout.tip{background:color-mix(in srgb,var(--green) 8%,var(--mantle))}
 .callout.tip .ct{color:var(--green)}
 .callout.warn{background:color-mix(in srgb,var(--red) 9%,var(--mantle))}
+.callout a[data-devpage]:hover{text-decoration:underline;text-underline-offset:2px}
 .callout.warn .ct{color:var(--red)}
 /* Bright: code bubbles inside the coloured boxes are white, not gray */
 :root[data-theme="bright"] .callout code{background:var(--base)}

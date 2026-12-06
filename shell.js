@@ -502,6 +502,7 @@ addEventListener('keydown', e => {
   else if (!e.shiftKey && k === 'b') { e.preventDefault(); toggle(); }
   else if (!e.shiftKey && (k === 'p' || k === 'k')) { e.preventDefault(); cmd.focus(); }
 });
+$$('[data-devpage]').forEach(a => a.onclick = e => { e.preventDefault(); developer.open(); });
 $('#dev').onclick = () => developer.view.hidden ? developer.open() : developer.close();
 
 // language: the footer button flips it, Settings picks it. The button text is set here so it is never translated
