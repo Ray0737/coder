@@ -439,15 +439,15 @@ details.ver{margin-top:-16px}
 #sview .setlist{margin-top:0}
 /* Developer page: one narrow centred column like the developer's work page; quote banner, small name block, plain rows (icon tile, bold name, lines under it) */
 #dview .welcome{max-width:600px}
-#dview .me{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px}
+#dview .me{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
 #dview .me h1{margin-top:0}
 #dview .me img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
-#dview .me h1{font-size:18px;margin-bottom:4px}
+#dview .me h1{font-size:14px;margin-bottom:4px}
 #dview .me{margin-bottom:36px}
 #dview .hi{font-size:12px;line-height:1.9;color:var(--o1);margin:0 0 22px}
 #dview .me a{color:var(--blue)}
 #dview .me a:hover{text-decoration:underline;text-underline-offset:2px}
-#dview .me p{font-size:13px;color:var(--o1)}
+#dview .me p{font-size:11px;color:var(--o1)}
 #dview .wh{margin:60px 0 14px}
 #dview .setlist{border:0;border-radius:0;overflow:visible}
 #dview .set{flex-direction:row;align-items:flex-start;gap:14px;padding:9px 0;border:0;color:var(--text)}
