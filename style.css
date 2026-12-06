@@ -553,7 +553,7 @@ details.ver p{font-size:11px}
   .road .rhact .btn{justify-content:center;white-space:nowrap;padding:10px 14px}
   .road .rhact #start{flex:1}
   .road .pfilterrow{flex-wrap:wrap;gap:10px}
-  .road .pscroll{margin-left:auto}
+  .road .pscroll{display:none} /* phones swipe the path instead */
 }
 
 /* chapter page */
