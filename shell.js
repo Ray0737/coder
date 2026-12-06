@@ -182,7 +182,7 @@ const notes = [
   ['Math','calculator','blue',['Coming soon'],'M.6'],
   ['Physics','atom','green',['Coming soon'],'M.6'],
   ['Chemistry','flask','teal',['Coming soon'],'M.6'],
-  ['SAT','exam','peach',['Coming soon'],'Exam prep'],
+  ['SAT','exam','peach',['# The test','Test overview','Test day tools','# Reading and Writing','Craft and structure','Information and ideas','Grammar conventions','Expression of ideas','# Math','Algebra','Advanced math','Data analysis','Geometry and trig','# Desmos','Desmos basics','Solving with graphs','Sliders and tables','Desmos regression','More Desmos hacks'],'Exam prep'],
   ['IELTS','book-open','red',['Coming soon'],'Exam prep'],
 ];
 const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Playground','playground.html','flask'],['Work','work.html','toolbox'],['Src Code','work.html#src','code'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
@@ -210,7 +210,7 @@ app.innerHTML = HEADER
   + `<nav class="act" aria-label="Activity bar">\n    <a href="index.html" id="homebtn" title="Home" aria-label="Home">${icon('house')}</a>` + ACT_REST + '</nav>'
   + '<aside class="side" id="side">'
   + (tpl ? `<div class="panel" id="p-page"><h2>Outline</h2><ul class="tree outline">${tpl.innerHTML}</ul></div>` : '')
-  + `<div class="panel" id="p-main"${tpl ? ' hidden' : ''}><h2 id="side-h">Explorer</h2><div id="pick" class="pick"><p>No subject open yet.</p><button type="button" class="btn" data-mode="tech">${icon('code')}Open Code</button><p>You will learn about programming, embedded systems, robotics, computer vision and AI, from your first line of Python to training your own models.</p><button type="button" class="btn" data-mode="acad">${icon('graduation-cap')}Open Academic</button><p>You will learn M.4 and M.5 Math and Physics, and M.5 Chemistry, with tables, diagrams and worked examples. SAT and IELTS are coming soon.</p><div class="pstart">${icon('books')}<b>Start learning</b><span>One chapter at a time</span></div></div><div id="tree"></div></div></aside>`;
+  + `<div class="panel" id="p-main"${tpl ? ' hidden' : ''}><h2 id="side-h">Explorer</h2><div id="pick" class="pick"><p>No subject open yet.</p><button type="button" class="btn" data-mode="tech">${icon('code')}Open Code</button><p>You will learn about programming, embedded systems, robotics, computer vision and AI, from your first line of Python to training your own models.</p><button type="button" class="btn" data-mode="acad">${icon('graduation-cap')}Open Academic</button><p>You will learn M.4 and M.5 Math and Physics, M.5 Chemistry and the SAT with Desmos, with tables, diagrams and worked examples. IELTS is coming soon.</p><div class="pstart">${icon('books')}<b>Start learning</b><span>One chapter at a time</span></div></div><div id="tree"></div></div></aside>`;
 app.append(main);
 app.insertAdjacentHTML('beforeend', FOOTER);
 document.body.prepend(app);

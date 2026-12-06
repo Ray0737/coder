@@ -718,6 +718,25 @@ const TH = {
   'Read one box of the periodic table': 'อ่านหนึ่งช่องบนตารางธาตุ',
   'atomic number': 'เลขอะตอม',
   'mass': 'มวล',
+  // SAT
+  'The test': 'ข้อสอบ',
+  'Test overview': 'ภาพรวมข้อสอบ',
+  'Test day tools': 'เครื่องมือในห้องสอบ',
+  'Reading and Writing': 'การอ่านและการเขียน',
+  'Craft and structure': 'การใช้คำและโครงสร้าง',
+  'Information and ideas': 'ข้อมูลและใจความ',
+  'Grammar conventions': 'ไวยากรณ์ที่ออกสอบ',
+  'Expression of ideas': 'การเรียบเรียงความคิด',
+  'Algebra': 'พีชคณิต',
+  'Advanced math': 'คณิตขั้นสูง',
+  'Data analysis': 'การวิเคราะห์ข้อมูล',
+  'Geometry and trig': 'เรขาคณิตและตรีโกณ',
+  'Desmos basics': 'พื้นฐาน Desmos',
+  'Solving with graphs': 'แก้สมการด้วยกราฟ',
+  'Sliders and tables': 'slider และตาราง',
+  'Desmos regression': 'regression ใน Desmos',
+  'More Desmos hacks': 'เทคนิค Desmos เพิ่มเติม',
+  'You will learn M.4 and M.5 Math and Physics, M.5 Chemistry and the SAT with Desmos, with tables, diagrams and worked examples. IELTS is coming soon.': 'คุณจะได้เรียนคณิตและฟิสิกส์ ม.4 และ ม.5 เคมี ม.5 และ SAT พร้อม Desmos มีตาราง แผนภาพ และตัวอย่างแสดงวิธีทำ ส่วน IELTS กำลังจะมา',
 };
 
 // text with a number or a name inside it. Each function gets (tr, whole match, ...groups); tr translates a part

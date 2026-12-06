@@ -1877,3 +1877,32 @@ button.flv.on svg{border-color:var(--mauve)}
 :root[data-theme="bright"] .tab.on .i{color:var(--mauve)}
 /* Bright: academic diagrams are drawn in ink; blue is kept for the thing the picture points at */
 :root[data-theme="bright"] .nndiag.acad{--mauve:var(--text);--blue:var(--text);--green:var(--text);--peach:var(--text);--red:var(--text);--hi:#1f66d1;background:var(--base);border:1px solid var(--s0)}
+/* calculator screens in the SAT Desmos lessons: always light, like the real one */
+.wg:has(>.dz){padding:0;background:none}
+.dz{border:1px solid #c9c9c9;border-radius:8px;overflow:hidden;background:#fff;color:#222;font-size:13px;line-height:1.4}
+.dzh{display:flex;justify-content:space-between;padding:6px 12px;background:#2b2b2b;color:#fff;font-size:11px}
+.dzm{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.dzl{border-right:1px solid #c9c9c9;min-width:0}
+.dzt{display:flex;gap:18px;padding:5px 12px;background:#ededed;border-bottom:1px solid #d6d6d6;color:#555}
+.dzt span:last-child{margin-left:auto}
+.dzr{display:flex;border-bottom:1px solid #e2e2e2;min-height:46px}
+.dzg{flex:none;width:34px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:3px 0 6px;background:#f6f6f6;border-right:1px solid #e2e2e2;color:#888;font-size:10px}
+.dzi{display:grid;place-items:center;width:22px;height:22px;border-radius:50%}
+.dzi svg{width:18px;height:18px}
+.dzi u{width:7px;height:7px;border-radius:50%;background:#fff}
+.dzb{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px 10px;overflow-x:auto}
+.dzx,.dzp span{font-family:"Times New Roman",Cambria,serif;font-size:16px;white-space:nowrap}
+.dz sup,.dz sub{font-size:.72em;line-height:0}
+.dzf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;font-size:.85em;line-height:1.2}
+.dzf>span+span{border-top:1px solid currentColor;padding:0 3px}
+.dzo{align-self:flex-end;padding:1px 9px;border:1px solid #ddd;border-radius:4px;background:#f4f4f4;font-family:"Times New Roman",Cambria,serif;font-size:15px}
+.dzp{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 9px;border-radius:4px;background:#f4f4f4}
+.dzp small{width:100%;color:#777;font-size:9px;letter-spacing:.06em}
+.dz table{border-collapse:collapse;margin:0;width:auto;align-self:flex-start;font-size:13px}
+.dz th,.dz td{border:1px solid #d6d6d6;padding:3px 14px;text-align:left;background:#fff;color:#222;font-weight:400;font-family:"Times New Roman",Cambria,serif;font-size:15px}
+.dzs{display:flex;align-items:center;gap:8px;color:#777}
+.wg .dzs input{flex:1;width:auto;min-width:0;padding:0;background:none;border:0;accent-color:#2d70b3}
+.dze{min-height:34px;opacity:.6}
+.dzc{align-self:start;min-width:0}
+.dzc svg{display:block;width:100%;height:auto;font-family:Arial,sans-serif}
+@media (max-width:640px){.dzm{grid-template-columns:minmax(0,1fr)}.dzl{border-right:0;border-bottom:1px solid #c9c9c9}.dze,.dzt{display:none}}
