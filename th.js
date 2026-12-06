@@ -737,6 +737,14 @@ const TH = {
   'Desmos regression': 'regression ใน Desmos',
   'More Desmos hacks': 'เทคนิค Desmos เพิ่มเติม',
   'You will learn M.4 and M.5 Math and Physics, M.5 Chemistry and the SAT with Desmos, with tables, diagrams and worked examples. IELTS is coming soon.': 'คุณจะได้เรียนคณิตและฟิสิกส์ ม.4 และ ม.5 เคมี ม.5 และ SAT พร้อม Desmos มีตาราง แผนภาพ และตัวอย่างแสดงวิธีทำ ส่วน IELTS กำลังจะมา',
+  'SAT practice': 'ฝึกทำข้อสอบ SAT',
+  'SAT practice: Math set 1': 'ฝึกทำข้อสอบ SAT: คณิต ชุดที่ 1',
+  'Math set 2': 'คณิต ชุดที่ 2',
+  'Math set 3': 'คณิต ชุดที่ 3',
+  'Math set 4': 'คณิต ชุดที่ 4',
+  'Math set 5': 'คณิต ชุดที่ 5',
+  'Math set 6': 'คณิต ชุดที่ 6',
+  'Math set 1': 'คณิต ชุดที่ 1',
 };
 
 // text with a number or a name inside it. Each function gets (tr, whole match, ...groups); tr translates a part

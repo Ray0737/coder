@@ -1097,6 +1097,24 @@ if (LANG === 'th') wItems.forEach(f => {
   Object.assign(f, { note: t.note || f.note, about: t.about || f.about, does: f.does.map((d, i) => t.does?.[i] || d) });
 });
 
+// practice sets are Markdown pages (work/<id>.md) read in the main panel, like a chapter
+const SETS = { 'sat/math-set-1': 'Math set 1', 'sat/math-set-2': 'Math set 2', 'sat/math-set-3': 'Math set 3', 'sat/math-set-4': 'Math set 4', 'sat/math-set-5': 'Math set 5', 'sat/math-set-6': 'Math set 6' };
+async function showSet(id) {
+  const name = SETS[id];
+  setHead(name, `Coder › Work › SAT practice › ${name}`);
+  const a = $(`#tree a[href="work.html#${id}"]`);
+  if (a) { a.classList.add('on'); const grp = a.closest('ul').previousElementSibling; if (grp) setGroup(grp, true); }
+  let text = null;
+  try { const r = await fetch(`work/${id}.md`); if (r.ok) text = await r.text(); } catch {}
+  if (decodeURIComponent(location.hash.slice(1)) !== id) return; // another page was picked while this one loaded
+  wmain.className = 'wset';
+  if (text === null) { wmain.innerHTML = `<article class="lesson"><h1>${name}</h1><p class="sum">This page could not be loaded. It needs to be opened through a server such as VS Code Live Server.</p></article>`; return; }
+  const { meta, html } = mdParse(text);
+  wmain.innerHTML = `<article class="lesson"><h1>${esc(meta.title || name)}</h1>${meta.summary ? `<p class="sum">${mdEsc(meta.summary)}</p>` : ''}${html}</article>`;
+  $$('#wmain [data-widget]').forEach(el => window.moreWidgets?.[el.dataset.widget]?.(el));
+  $('.view').scrollTop = 0;
+}
+
 // ---- the sidebar: same hierarchy as Main, but the chapters that have work are replaced by their real files
 // the files are added as a third side of the tree, so the Code and Academic buttons can still switch away from them
 // Work has no sub-sections and no empty chapters: a class lists its files one after another, and a class with no files is left out
@@ -1108,7 +1126,7 @@ $('#tree').insertAdjacentHTML('beforeend', '<div data-side="work">' + notes.map(
   const head = yr !== wYr ? `<p class="yr">${yr}</p>` : '';
   wYr = yr;
   return head + `<button class="grp" style="--c:var(--${c})" aria-expanded="false" data-g="${esc(g)}">${icon('caret-right')}<svg class="i f"><use href="#i-${ic}"/></svg><span>${esc(g)}</span></button><ul class="tree">${items}</ul>`;
-}).join('') + '</div>');
+}).join('') + `<p class="yr">Exam prep</p><button class="grp" style="--c:var(--peach)" aria-expanded="false" data-g="SAT practice">${icon('caret-right')}<svg class="i f"><use href="#i-exam"/></svg><span>SAT practice</span></button><ul class="tree">${Object.entries(SETS).map(([id, name]) => `<li style="--c:var(--peach)"><a href="work.html#${id}">${icon('file-text')}${name}</a></li>`).join('')}</ul></div>`);
 setMode('work', false);
 $('#side-h').textContent = 'Work';
 (load('coder:open') || []).forEach(g => paintSame(g, true));
@@ -1140,6 +1158,7 @@ async function showWork() {
   const isSrc = id === 'src' || id.startsWith('src/');
   $('#wtab').classList.toggle('on', !isSrc); $('#srctab').classList.toggle('on', isSrc);
   if (isSrc) { $('#wtab span').textContent = 'Work'; return showSrc(); }
+  if (Object.hasOwn(SETS, id)) return showSet(id);
   const f = wItems.find(x => wId(x) === id);
   if (!f) {
     setHead('Work', 'Coder › Work');
@@ -1153,6 +1172,7 @@ async function showWork() {
             <h3>Start</h3>
             <ul class="links">
               <li><a href="#src">${icon('code')}Src Code: all classwork files</a></li>
+              <li><a href="#sat/math-set-1">${icon('exam')}SAT practice: Math set 1</a></li>
               <li><a href="#" data-open="main">${icon('folder-open')}Browse notes</a></li>
               <li><a href="#" data-cmd>${icon('magnifying-glass')}Go to a chapter</a></li>
               <li><a href="#" data-group="Basic Python">${icon('terminal-window')}Open Python</a></li>

@@ -11,7 +11,7 @@ for (const [name, s] of Object.entries(scenes)) {
   const call = v => typeof v === 'function' ? v(p) : v || [];
   const curves = (s.plot || []).filter(g => !g.shade);
   const on = ([x, y]) => curves.some(g => Math.abs(g.y ? g.y(x, p) - y : g.F(x, y, p)) < 1e-6);
-  const marked = call(s.dots).concat(name === 'dz-point' || name === 'dz-ineq2' || name === 'dz-circle2' || name === 'dz-list' ? [] : (s.points || []).flatMap(g => call(g.at)));
+  const marked = call(s.dots).concat(name === 'dz-point' || name === 'dz-ineq2' || name === 'dz-circle2' || name === 'dz-list' || name === 'dz-s1-q15' || s.approx /* rounded table values, or points meant to be off the line */ ? [] : (s.points || []).flatMap(g => call(g.at)));
   for (const d of marked) assert(on(d), `${name}: point ${d.slice(0, 2)} is not on a curve`);
   let html = '';
   widgets[name]({ set innerHTML(v) { html = v; }, querySelectorAll: () => [] });
@@ -20,7 +20,7 @@ for (const [name, s] of Object.entries(scenes)) {
 }
 
 // the written PARAMETERS of the x, y, z systems really solve them
-for (const name of ['dz-sys3', 'dz-sys2']) {
+for (const name of ['dz-sys3', 'dz-sys2', 'dz-s1-q7']) {
   const [, , text, params] = scenes[name].rows[0];
   const v = Object.fromEntries(params.map(t => t.split('=')));
   const [left, right] = text.split('~').map(s => s.slice(1, -1).split(','));
@@ -29,6 +29,7 @@ for (const name of ['dz-sys3', 'dz-sys2']) {
 }
 
 const used = new Set();
-for (const f of fs.readdirSync('content/sat')) for (const [, n] of fs.readFileSync('content/sat/' + f, 'utf8').matchAll(/```widget\r?\n(\S+)/g)) { assert(scenes[n], `${f}: no screen ${n}`); used.add(n); }
+const pages = ['content/sat', 'work/sat'].flatMap(d => fs.readdirSync(d).map(f => d + '/' + f));
+for (const f of pages) for (const [, n] of fs.readFileSync(f, 'utf8').matchAll(/```widget\r?\n(?:> )?(dz-\S+)/g)) { assert(scenes[n], `${f}: no screen ${n}`); used.add(n); }
 assert.deepStrictEqual(Object.keys(scenes).filter(k => !used.has(k)), [], 'screens no lesson shows');
 console.log(`ok, ${used.size} screens`);

@@ -140,7 +140,8 @@ function mdParse(src) {
       out.push(`<${ordered ? 'ol' : 'ul'}>${buf.join('')}</${ordered ? 'ol' : 'ul'}>`);
     } else {
       const buf = [];
-      for (; i < lines.length && lines[i].trim() && !/^(```|~~~|#{1,3}\s|>|\||\s*([-*]|\d+\.)\s)/.test(lines[i]); i++) buf.push(lines[i]);
+      // the first line is always taken: a lone "|x| = 3" is not a table, and skipping it would loop here for ever
+      for (; i < lines.length && lines[i].trim() && (!buf.length || !/^(```|~~~|#{1,3}\s|>|\||\s*([-*]|\d+\.)\s)/.test(lines[i])); i++) buf.push(lines[i]);
       out.push(`<p>${mdInline(buf.join(' '))}</p>`);
     }
   }

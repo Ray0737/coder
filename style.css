@@ -1907,3 +1907,4 @@ button.flv.on svg{border-color:var(--mauve)}
 .dzc{align-self:start;min-width:0}
 .dzc svg{display:block;width:100%;height:auto;font-family:Arial,sans-serif}
 @media (max-width:640px){.dzm{grid-template-columns:minmax(0,1fr)}.dzl{border-right:0;border-bottom:1px solid #c9c9c9}.dze,.dzt{display:none}}
+.wset{max-width:760px;margin:0 auto}
