@@ -293,15 +293,22 @@ const open = () => { side.hidden = false; showPanel('main'); };
 // the side last clicked stays locked on every page except Home, which shows the two-button picker.
 // A chapter from the other side shows its own tree without moving the lock
 let mode = null;
+// pages that show a subject tree from the start; on the others the page's own icon stays lit until a tree is picked
+let picked = ['home', 'chapter', 'work', 'formulas'].includes(page);
+// one light in the activity bar: Code or Academic while its tree is on show, otherwise the page's own icon
+function light(){
+  const shown = picked && !$('#p-main').hidden;
+  $$('.act [data-mode]').forEach(b => b.classList.toggle('on', shown && b.dataset.mode === mode));
+  if (page === 'home') $('#homebtn').classList.toggle('on', !mode);
+  else $(`.act a[href="${file}"]`)?.classList.toggle('on', page === 'work' ? mode === 'work' : !(shown && mode));
+}
 function setMode(m, keep = true){
   mode = m;
+  if (keep) picked = true;
   $('#pick').hidden = !!m;
   $('#side-h').textContent = m === 'tech' ? 'Code' : m === 'acad' ? 'Academic' : 'Explorer';
   $$('#tree > div').forEach(d => d.hidden = d.dataset.side !== m);
-  $$('.act [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m && ['home', 'chapter', 'work', 'formulas'].includes(page)));
-  // on Work the light moves between its own icon and Code or Academic, following the tree on show
-  if (page === 'work') $('.act a[href="work.html"]').classList.toggle('on', m === 'work');
-  if (page === 'home') $('#homebtn').classList.toggle('on', !m);
+  light();
   if (m && keep) try { localStorage.setItem('coder:mode', JSON.stringify(m)); } catch {}
 }
 // a chapter opens its own side
@@ -315,10 +322,13 @@ setMode(page === 'home' ? null : (page === 'chapter' && chapterMode()) || (page 
 if (page === 'chapter') addEventListener('hashchange', () => setMode(chapterMode() || mode, false));
 $$('[data-mode]').forEach(b => b.onclick = () => {
   // clicking the lit icon again hides the sidebar, as in VS Code
-  if (b.closest('.act') && mode === b.dataset.mode && !side.hidden && !$('#p-main').hidden) { side.hidden = true; return; }
+  if (b.closest('.act') && b.classList.contains('on') && !side.hidden) { side.hidden = true; return; }
   open(); setMode(b.dataset.mode);
 });
 const toggle = () => { side.hidden = !side.hidden; };
+// About swaps its outline back in from its own tabs and links, so the light is checked again after any click or address change
+document.addEventListener('click', light);
+addEventListener('hashchange', light);
 // on the Welcome page the Home icon goes back to the two buttons, then hides and shows them; on other pages it goes home
 $('#homebtn').addEventListener('click', e => { if (page !== 'home') return; e.preventDefault(); if (mode) { open(); setMode(null); } else toggle(); });
 function paintGroup(btn, on){
