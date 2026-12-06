@@ -404,9 +404,11 @@ details.ver p{font-size:11px}
 
 /* phone: sidebar overlays editor */
 @media (max-width:640px){
-  .app{grid-template-rows:32px minmax(0,1fr) 0}
+  /* the sidebar floats on phones, so its empty column keeps no gaps and the main panel sits right against the icons */
+  .app{grid-template-rows:32px minmax(0,1fr) 0;grid-template-columns:36px auto minmax(0,1fr);column-gap:0}
   .status{display:none} /* no footer on phones: language is in Settings, Developer opens from its links */
-  .side{position:fixed;left:48px;top:32px;bottom:0;z-index:2;box-shadow:0 8px 24px #0008;width:min(280px,calc(100vw - 56px))}
+  .logo{width:36px} /* lines up with the narrower icon column */
+  .side{position:fixed;left:36px;top:32px;bottom:0;z-index:2;box-shadow:0 8px 24px #0008;width:min(280px,calc(100vw - 44px))}
   .view{padding:24px 16px}
   .cols{grid-template-columns:1fr;gap:24px}
   .walk.grid{grid-template-columns:1fr}
