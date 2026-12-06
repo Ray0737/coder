@@ -183,6 +183,27 @@
           ['Parallelogram, triangle', 'สี่เหลี่ยมด้านขนาน สามเหลี่ยม', '|u × v|,   ½|u × v|'],
           ['Box, tetrahedron', 'ทรงสี่เหลี่ยมด้านขนาน ทรงสี่หน้า', '|u · (v × w)|,   ⅙|u · (v × w)|'],
         ]],
+        ['complex-arithmetic', [
+          ['Powers of i', 'กำลังของ i', 'i² = −1,   iⁿ = i^(n mod 4)   (i, −1, −i, 1)'],
+          ['Multiply', 'การคูณ', '(a + bi)(c + di) = (ac − bd) + (ad + bc)i'],
+          ['Conjugate', 'สังยุค', 'z̄ = a − bi,   z · z̄ = a² + b²'],
+          ['Inverse', 'ตัวผกผัน', '1/z = z̄ / (a² + b²)'],
+          ['Size', 'ขนาด', '|z| = √(a² + b²),   |z₁z₂| = |z₁||z₂|,   |zⁿ| = |z|ⁿ'],
+          ['Circle', 'วงกลม', '|z − c| = r'],
+        ]],
+        ['polar-form-and-roots', [
+          ['Polar form', 'รูปเชิงขั้ว', 'z = r cis θ,   r = √(a² + b²),   check the quadrant', 'z = r cis θ,   r = √(a² + b²),   ตรวจจตุภาค'],
+          ['Multiply, divide', 'คูณ หาร', 'multiply sizes, add angles / divide sizes, subtract angles', 'คูณขนาด บวกมุม / หารขนาด ลบมุม'],
+          ['De Moivre', 'เดอ มัววร์', '(r cis θ)ⁿ = rⁿ cis nθ'],
+          ['nth roots', 'รากที่ n', 'ⁿ√r cis((θ + 2πk)/n),   k = 0 … n − 1'],
+          ['Square root', 'รากที่สอง', '±(√((r + a)/2) + s√((r − a)/2) i),   s = sign of b', '±(√((r + a)/2) + s√((r − a)/2) i),   s = เครื่องหมายของ b'],
+        ]],
+        ['complex-roots-of-equations', [
+          ['Conjugate roots', 'รากสังยุค', 'real coefficients: a + bi a root ⟹ a − bi a root', 'สัมประสิทธิ์จริง: a + bi เป็นราก ⟹ a − bi เป็นราก'],
+          ['Pair to quadratic', 'คู่รากเป็นกำลังสอง', 'x² − 2 Re(p) x + |p|²'],
+          ['Sum of roots', 'ผลบวกของราก', '−a₁ / a₀'],
+          ['Product of roots', 'ผลคูณของราก', '(−1)ⁿ aₙ / a₀'],
+        ]],
       ]],
     ],
     physics: [
