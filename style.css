@@ -229,9 +229,9 @@ a.tab:hover{color:var(--text);text-decoration:underline;text-underline-offset:2p
 
 /* deco card: joined cells with a dotted drawing at the bottom */
 .ver{margin:28px 0 36px}
-.ver h2{font-size:20px;font-weight:700;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--s0)}
-.ver h2 span{font-size:12px;font-weight:400;color:var(--o1);margin-left:8px}
-.ver p{font-size:13px;line-height:1.7;color:var(--sub0)}
+.ver h2{font-size:13px;font-weight:700;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--s0)}
+.ver h2 span{font-size:10px;font-weight:400;color:var(--o1);margin-left:8px}
+.ver p{font-size:11px;line-height:1.7;color:var(--sub0)}
 .ver summary{cursor:pointer;list-style:none}
 .ver summary::-webkit-details-marker{display:none}
 .ver summary h2::after{content:"+";float:right;font-weight:400;color:var(--o1);transition:transform .25s ease,color .15s}
@@ -239,9 +239,6 @@ a.tab:hover{color:var(--text);text-decoration:underline;text-underline-offset:2p
 .ver summary:hover h2::after{color:var(--mauve)}
 .ver summary:focus-visible{outline:none;text-decoration:underline}
 details.ver{margin-top:-16px}
-details.ver h2{font-size:13px;padding-bottom:10px;margin-bottom:12px}
-details.ver h2 span{font-size:10px}
-details.ver p{font-size:11px}
 .deco{display:grid;grid-template-columns:repeat(3,1fr);background:var(--mantle);border:1px solid var(--s0);border-radius:10px;overflow:hidden;margin-top:24px}
 .deco>div{display:flex;flex-direction:column;padding:18px 18px 0;min-height:250px}
 .deco>div+div{border-left:1px solid var(--s0)}
@@ -610,6 +607,12 @@ details.ver p{font-size:11px}
 .callout.tip{background:color-mix(in srgb,var(--green) 8%,var(--mantle))}
 .callout.tip .ct{color:var(--green)}
 .callout.warn{background:color-mix(in srgb,var(--red) 9%,var(--mantle))}
+[data-page="about"] .note.wide{font-size:13px;line-height:1.7}
+[data-page="about"] ol.steps{list-style:decimal;margin:0 0 24px;padding-left:24px;font-size:13px;line-height:1.7;color:var(--sub0)}
+[data-page="about"] ol.steps li{margin-top:8px;padding-left:4px}
+[data-page="about"] ol.steps li::marker{color:var(--o1)}
+[data-page="about"] ol.steps a{color:var(--blue)}
+[data-page="about"] ol.steps a:hover{color:color-mix(in srgb,var(--blue) 72%,var(--text));text-decoration:underline;text-underline-offset:2px}
 .by a{display:inline-flex;align-items:center;color:var(--blue)}
 .by a:hover{color:color-mix(in srgb,var(--blue) 72%,var(--text));text-decoration:underline;text-underline-offset:2px}
 .by{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;color:var(--sub0);margin:0 0 14px}
