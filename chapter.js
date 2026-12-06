@@ -2554,7 +2554,7 @@ async function loadChapter() {
 
 // the chapter id comes from the path (/m5/ai-development/mlp) on the live site, from the hash (#ai-development/mlp) when opened locally
 function chapterId() {
-  const m = location.pathname.match(/^\/(?:m\d|extra)\/([^/]+)\/([^/]+?)\/?$/);
+  const m = location.pathname.match(/^\/(?:m\d|school|exam|extra)\/([^/]+)\/([^/]+?)\/?$/);
   return m ? m[1] + '/' + m[2] : decodeURIComponent(location.hash.slice(1));
 }
 // on the live site chapter links are real paths; swap the chapter in place instead of reloading the whole page
