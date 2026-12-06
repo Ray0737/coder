@@ -396,7 +396,8 @@ details.ver p{font-size:11px}
   .app{grid-template-rows:32px minmax(0,1fr) 0;grid-template-columns:36px auto minmax(0,1fr);column-gap:0}
   .status{display:none} /* no footer on phones: language is in Settings */
   .logo{width:36px} /* lines up with the narrower icon column */
-  .side{position:fixed;left:36px;top:32px;bottom:0;z-index:2;box-shadow:0 8px 24px #0008;width:min(280px,calc(100vw - 44px))}
+  .side{position:fixed;left:36px;right:0;top:32px;bottom:0;z-index:2;box-shadow:0 8px 24px #0008;width:auto;font-size:11px} /* opens over the whole main panel; smaller text */
+  .side h2,.side .yr,.side .tree .sub{font-size:10px}
   .view{padding:24px 16px}
   .cols{grid-template-columns:1fr;gap:24px}
   .walk.grid{grid-template-columns:1fr}
