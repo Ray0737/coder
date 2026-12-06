@@ -601,7 +601,7 @@ details.ver p{font-size:11px}
 /* Bright: code bubbles inside the coloured boxes are white, not gray */
 :root[data-theme="bright"] .callout code{background:var(--base)}
 /* Bright: gray buttons hover only one step darker, not the dark divider gray */
-:root[data-theme="bright"] .pick .btn:hover,:root[data-theme="bright"] .btn.ghost:not(.danger):hover,:root[data-theme="bright"] .ntg:not(.off):hover,:root[data-theme="bright"] .tb button.bt:not(.on):hover,:root[data-theme="bright"] .fb:not(.on):hover,:root[data-theme="bright"] .pgb:not(.big):hover,:root[data-theme="bright"] .pgs:hover:not(:disabled),:root[data-theme="bright"] .lctl button:hover:not(:disabled),:root[data-theme="bright"] .pgn:hover,:root[data-theme="bright"] .pgn:focus,:root[data-theme="bright"] .apre .seg2:not(.on):hover,:root[data-theme="bright"] .wg .seg2:not(.on):hover,:root[data-theme="bright"] .wg .tpb:not(.on):hover{background:#e2e5ea}
+:root[data-theme="bright"] .pick .btn:hover,:root[data-theme="bright"] .btn.ghost:not(.danger):hover,:root[data-theme="bright"] .ntg:not(.off):hover,:root[data-theme="bright"] .tb button.bt:not(.on):hover,:root[data-theme="bright"] .fb:not(.on):hover,:root[data-theme="bright"] .pgb:not(.big):hover,:root[data-theme="bright"] .pgs:hover:not(:disabled),:root[data-theme="bright"] .lctl button:hover:not(:disabled),:root[data-theme="bright"] .pgn:hover,:root[data-theme="bright"] .pgn:focus,:root[data-theme="bright"] .apre .seg2:not(.on):hover,:root[data-theme="bright"] .wg .seg2:not(.on):hover,:root[data-theme="bright"] .wg .tpb:not(.on):hover,:root[data-theme="bright"] .ctal a:hover{background:#e2e5ea}
 /* "> [!more] Title" dropdown, FAQ style: a thin line, the title, a "+" on the right. The body slides open (see the click handler at the end of md.js) */
 details.more{margin:12px 0;border-top:1px solid var(--s0);border-bottom:1px solid var(--s0);color:var(--sub0);font-size:13px;line-height:1.7}
 details.more+details.more{margin-top:0;border-top:0}
@@ -1296,6 +1296,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .ctal a .i{width:15px;height:15px;flex:none;color:var(--o0)}
 .lesson .ctal a:hover{background:color-mix(in srgb,var(--mauve) 12%,var(--crust));color:var(--text)}
 .ctal a:hover .i{color:var(--mauve)}
+:root[data-theme="bright"] .ctal a:hover .i{color:var(--text)}
 .ctac>div>b{font-size:13px}
 .lesson .ctac p{font-size:12px;line-height:1.6;margin:3px 0 10px}
 .ctal a b{font-size:12px}
