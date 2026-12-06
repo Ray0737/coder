@@ -46,4 +46,14 @@ assert.strictEqual(about.lit(), 'page');
 const home = bar('home'); home.setMode(null, false); assert.strictEqual(home.lit(), 'page'); home.setMode('acad'); assert.strictEqual(home.lit(), 'acad');
 const work = bar('work'); work.setMode('work', false); assert.strictEqual(work.lit(), 'page'); work.setMode('tech'); assert.strictEqual(work.lit(), 'tech');
 for (const page of ['chapter', 'formulas']) { const p = bar(page); p.setMode('acad', false); assert.strictEqual(p.lit(), 'acad', page); }
-console.log(`ok, ${links} links, light on 7 kinds of page`);
+// 3. Settings and Developer share the main panel: only one is open at a time
+const src = shell.slice(shell.indexOf('const panels = [];'), shell.indexOf('const gear = $('));
+const set = new Set(), node = () => ({ hidden: false, classList: { add() {}, remove() {} }, append() {}, after() {}, remove() { set.delete(this); }, querySelector() { return this.x ||= { after() {} }; } });
+const main = { ...node(), classList: { add: c => set.add(c), remove: c => set.delete(c) } };
+const panel = new Function('main', 'document', 'icon', '$', src + 'return panel;')(main, { createElement: node }, () => '', () => node());
+const a = panel('a', '', 'Settings', ''), b = panel('b', '', 'Developer', '');
+a.open(); b.open();
+assert(a.view.hidden && !b.view.hidden && set.has('sopen'), 'Developer replaces Settings');
+b.close();
+assert(b.view.hidden && !set.has('sopen'), 'closing gives the page back');
+console.log(`ok, ${links} links, light on 7 kinds of page, panels`);

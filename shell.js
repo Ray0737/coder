@@ -118,20 +118,96 @@ const FOOTER = `
     <span class="sep hide"></span>
     <a class="hide" href="about.html" title="About Coder"><svg class="i"><use href="#i-info"/></svg>About</a>
     <span class="sep hide"></span>
-    <button class="dev" id="dev" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dev-pop"><svg class="i"><use href="#i-user-circle"/></svg><span class="t">Developer</span></button>
+    <button class="dev" id="dev" type="button"><svg class="i"><use href="#i-user-circle"/></svg><span class="t">Developer</span></button>
     <span>© 2026 Coder</span>
   </footer>
 
-  <div class="pop" id="dev-pop" role="dialog" aria-label="Developer" hidden>
-    <div class="who"><svg class="i"><use href="#i-user-circle"/></svg><div><b>Mr. Raphee Rattanamanoonporn</b><span>Site developer</span></div></div>
-    <a href="https://github.com/Ray0737" target="_blank" rel="noopener"><svg class="i"><use href="#i-github-logo"/></svg>GitHub<span class="dim">Ray0737</span><svg class="i go"><use href="#i-arrow-up-right"/></svg></a>
-    <a href="mailto:raphee.rattanamanoonporn@gmail.com"><svg class="i"><use href="#i-envelope-simple"/></svg>Email<span class="dim">raphee.rattanamanoonporn@gmail.com</span><svg class="i go"><use href="#i-arrow-up-right"/></svg></a>
-    <a href="mailto:024329@spsm.ac.th"><svg class="i"><use href="#i-envelope-simple"/></svg>School email<span class="dim">024329@spsm.ac.th</span><svg class="i go"><use href="#i-arrow-up-right"/></svg></a>
-    <a href="https://www.linkedin.com/in/raphee-rattanamanoonporn" target="_blank" rel="noopener"><svg class="i"><use href="#i-globe"/></svg>LinkedIn<span class="dim">raphee-rattanamanoonporn</span><svg class="i go"><use href="#i-arrow-up-right"/></svg></a>
-    <a href="https://medium.com/@raphee.rattanamanoonporn" target="_blank" rel="noopener"><svg class="i"><use href="#i-book-open"/></svg>Medium<span class="dim">@raphee.rattanamanoonporn</span><svg class="i go"><use href="#i-arrow-up-right"/></svg></a>
-    <a href="https://github.com/eai-spsm" target="_blank" rel="noopener"><svg class="i"><use href="#i-buildings"/></svg>Major GitHub<span class="dim">eai-spsm</span><svg class="i go"><use href="#i-arrow-up-right"/></svg></a>
-  </div>
 `;
+// the Developer page: wording copied from the public home and work pages of the developer's own site
+const row = (ic, title, lines, url) => {
+  const tag = url ? 'a' : 'div', to = url ? ` href="${url}"${url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}` : '';
+  return `<${tag} class="set"${to}><span class="si"><svg class="i"><use href="#i-${ic}"/></svg></span><div class="st"><b>${title}</b>${[].concat(lines).map(l => `<p>${l}</p>`).join('')}</div></${tag}>`;
+};
+const group = (name, rows) => `<h3 class="wh">${name}</h3><div class="setlist">${rows.map(r => row(...r)).join('')}</div>`;
+const year = (y, rows) => `<h4 class="yr">${y}</h4><ul class="comps">${rows.map(([name, by, result]) => `<li><span><b>${name}</b><small>${by}</small></span><em>${result}</em></li>`).join('')}</ul>`;
+const WITH_ME = [
+  ["Working with Me", "This page explains how I work, what I expect from the people I work with, and how to get the best out of working with me. I would rather say it plainly up front than have anyone find out the hard way. None of it is personal. It is simply how I run projects, and it keeps everyone moving in the same direction.", []],
+  ["How I work", "I run projects at a high pace, and I expect the same energy from the people around me.", [
+    ["Fast and efficient.", "I am demanding about both speed and efficiency. Work should be done quickly and done right the first time, because rework costs everyone time. I would rather see a finished result early than a perfect plan that arrives late."],
+    ["I oversee the whole operation.", "Most of what I look after is software development, UI and graphic design, pitch deck and slide UI, and the overall direction of the project. That means I usually see how all the pieces fit together, and I will tell you when a piece does not fit."],
+    ["I may not communicate much.", "Often I start working on something on my own and only report back when it is done. That is not a sign that I am ignoring you or that something is wrong. If you want an update, message me and ask for progress, and I will tell you where it stands."],
+    ["If you are slow, I take over.", "When someone is behind or not working efficiently, I will do the work myself so the project does not stall. That task then leaves your hands. It is not a punishment, it is how I keep the deadline safe, so the best way to keep your work is to deliver it on time."],
+  ]],
+  ["My standards", "Design quality is the thing I am least willing to compromise on.", [
+    ["No bad UI.", "Anything ugly, sloppy or low-effort is not accepted. Every screen, slide and graphic should look deliberately designed, down to spacing, alignment and consistency. If it looks rushed, it goes back."],
+    ["Follow the rules and the CI.", "CI means corporate identity: the fixed fonts, colors, spacing and style of the project. Everything is checked against it, so learn it before you start designing, and do not invent your own variations."],
+    ["I keep my own typography and rules.", "They are fixed. Do not change or break them, even if you think another choice looks nicer. If you believe a rule should change, bring it to me with a reason and an example, and I will decide."],
+    ["Red-team yourself.", "Before showing me anything, attack your own work first. Look for flaws, weak spots, edge cases and shortcuts, and fix them, so I do not have to find them for you. If I find something you could have caught, it counts against you."],
+  ]],
+  ["How to reach me", "Where you contact me affects how fast I answer.", [
+    ["Discord, or anything that is not LINE.", "This is where I work and where work messages should go. Put your update, question or file there, with enough detail that I can answer without asking you to repeat it."],
+    ["No work texts on Instagram or LINE.", "Only message me there if it is truly urgent, for example if something is broken, blocked or about to miss a deadline. Everything else can wait for Discord."],
+  ]],
+  ["How to get a yes", "I am easiest to convince with evidence.", [
+    ["Bring an idea and proof.", "If you have an idea and can show that it works, such as a demo, a test or a measurable result, then it is all green and you can go ahead. A good idea without proof is only a suggestion, so build the smallest working version first and show me."],
+  ]],
+  ["What I expect from a teammate", "I work best with people who keep growing.", [
+    ["Willingness to improve.", "I want people who choose to get better and keep adding new skills. Your starting level matters less than how fast you learn, and how seriously you take feedback when I give it."],
+    ["I am always assessing.", "I evaluate my teammates continuously, on quality, speed, reliability and attitude, so do not be surprised if I have already formed a judgment about you. I would rather be honest about that than pretend I am not watching."],
+  ]],
+  ["Trust", "Trust decides how much I share.", [
+    ["I share my insight slowly.", "I will not give you all of my knowledge and thinking until I really trust you. Trust is earned by results and reliability, and over time you will see me share more with the people who have earned it."],
+  ]],
+];
+const essay = ([h, lead, pts], i) => `<h${i ? 4 : 3} class="${i ? 'ch' : 'wh'}">${h}</h${i ? 4 : 3}><p class="say">${lead}</p>${pts.length ? `<ul class="pts">${pts.map(([b, t]) => `<li><b>${b}</b> ${t}</li>`).join('')}</ul>` : ''}`;
+const SSDS = 'Satit Prasarnmit Demonstration School (Secondary).';
+const DEVELOPER = `<div class="welcome wide narrow">
+  <blockquote class="banner" translate="no">Software engineering is <u>the art and skill</u> of releasing <u>production-quality code and products</u> to the world in a <u>reliable and safe manner</u>, with the <u>ability to recover from disaster</u>.</blockquote>
+  <div class="me"><h1>Hi, I'm Ray</h1><p>I'm an Engineering Student · Mediocre Photographer · Military Aviation Enthusiast</p><p><b>Mr. Raphee Rattanamanoonporn</b></p></div>` +
+  group('Education', [
+    ['cpu', 'Artificial Intelligence Engineering.', [SSDS, 'May 2025 – Present · Gen 07']],
+    ['translate', 'Trilingual Plus Program.', [SSDS, 'May 2022 – Mar 2025 · Gen 01']],
+    ['book-open', 'English Program.', ['Panaya Phatthanakan School.', '2019 – 2022 · Gen 15']],
+  ]) +
+  group('Work', [
+    ['camera', 'Photography', 'Instagram: galaxy.me1.', 'https://www.instagram.com/galaxy.me1/'],
+    ['github-logo', 'E-AI SPSM GitHub Organization', 'Organization moderator.', 'https://github.com/eai-spsm'],
+    ['notebook', 'learnc0de', 'Revision for all major material.', 'https://learnc0de.vercel.app/'],
+    ['globe', 'E-AI Major Website', "Recreation of my major's website.", 'https://eaispsm.vercel.app/'],
+    ['map-trifold', 'Hivesys', 'Hazard map.', 'https://hivesys.vercel.app/'],
+  ]) +
+  '<h3 class="wh">Competitions and milestones</h3>' +
+  year('2026', [
+    ['Samsung Solve For Tomorrow', 'Samsung', 'Semifinalist · 11th'],
+    ['National Software Contest', 'NSC', 'Semifinals'],
+    ['Drone Formation Orientation', 'Drone Formation', 'Participant'],
+    ['CEDT Hackathon', 'CEDT, Chulalongkorn University', 'Participant'],
+    ['IECU Case Hackathon', 'IECU', 'Participant'],
+    ['Robo Soccer Competition', 'Robo Soccer', 'Participant'],
+  ]) +
+  year('2025', [
+    ['KMUTT Coding Competition', 'KMUTT', 'Participant'],
+    ['Accepted: Artificial Intelligence Engineering Major', 'Satit Prasarnmit Demonstration School', 'Student'],
+    ['BCC Scholar Market', 'Social studies competition · Bangkok Christian College · 15 Jan 25', '2nd Place'],
+    ['Triam Udom Gifted Social Studies Assessment', 'Social studies competition · TUGSA Academic Arena · 10 Jan 25', '2nd Place'],
+  ]) +
+  year('2024', [
+    ['ACSP Academic Show and Share', 'Social studies competition · Assumption College Samutprakarn · 25 Nov 24', '2nd Place'],
+    ['PDS Openhouse', 'Social studies competition · Patumwan Demonstration School · 1 July 24', '1st Place'],
+    ['Sunwu House Prefect (Year 2)', 'Trilingual Plus Program', 'House Prefect'],
+    ['China Harbin Summer Camp', 'HRNU, Heilongjiang University', 'Student'],
+  ]) +
+  year('2023', [['Sunwu House Prefect', 'Trilingual Plus Program', 'House Prefect']]) +
+  year('2022', [['Trilingual Plus Program Entry', 'Trilingual Plus Program (First Generation)', 'Student']]) +
+  WITH_ME.map(essay).join('') +
+  group('Contact', [
+    ['github-logo', 'Developer work', 'github.com/Ray0737', 'https://github.com/Ray0737'],
+    ['envelope-simple', 'Work', 'raphee.rattanamanoonporn@gmail.com', 'mailto:raphee.rattanamanoonporn@gmail.com'],
+    ['envelope-simple', 'School work', '024329@spsm.ac.th', 'mailto:024329@spsm.ac.th'],
+    ['globe', 'Official network', 'linkedin.com/in/raphee-rattanamanoonporn', 'https://www.linkedin.com/in/raphee-rattanamanoonporn-56b0323b3/'],
+    ['book-open', 'Blog', 'medium.com/@raphee.rattanamanoonporn', 'https://medium.com/@raphee.rattanamanoonporn'],
+  ]) + '</div>';
+
 const SETTINGS = `
 <div class="welcome wide narrow">
 <h1>Settings</h1>
@@ -216,32 +292,45 @@ $$('.menu a, .act a').forEach(a => a.getAttribute('href') === file && a.classLis
 // like VS Code, the Welcome tab stays open next to the page you are on
 if (page !== 'home') $('.tabs').insertAdjacentHTML('afterbegin', `<a class="tab" href="index.html">${icon('sparkle')}Welcome</a>`);
 
-// Settings opens in the main panel as its own closable tab, over the page, without leaving it
-const sview = document.createElement('div');
-sview.className = 'view'; sview.id = 'sview'; sview.hidden = true; sview.innerHTML = SETTINGS;
-main.append(sview);
-const stab = document.createElement('span');
-stab.className = 'tab on'; stab.id = 'stab';
-stab.innerHTML = icon('gear-six') + '<span>Settings</span><button class="x" type="button" aria-label="Close Settings">×</button>';
+// Settings and Developer open in the main panel as their own closable tab, over the page, without leaving it; one at a time
+const panels = [];
+const closePanels = () => panels.forEach(p => p.close());
+function panel(id, ic, name, html, button){
+  const view = document.createElement('div');
+  view.className = 'view xv'; view.id = id; view.hidden = true; view.innerHTML = html;
+  main.append(view);
+  const tab = document.createElement('span');
+  tab.className = 'tab on xt';
+  tab.innerHTML = icon(ic) + `<span>${name}</span><button class="x" type="button" aria-label="Close ${name}">×</button>`;
+  // its own breadcrumb row: the page's row holds elements and buttons the page still writes to, so it is only hidden, never rewritten
+  const crumb = document.createElement('div');
+  crumb.className = 'crumb xc'; crumb.textContent = `Coder › ${name}`;
+  const p = {
+    view,
+    open(){
+      if (!view.hidden) return;
+      closePanels();
+      $('.tabs').append(tab); main.querySelector('.crumb').after(crumb); view.hidden = false; main.classList.add('sopen'); button?.classList.add('on');
+      view.scrollTop = 0;
+    },
+    close(){
+      if (view.hidden) return;
+      tab.remove(); crumb.remove(); view.hidden = true; main.classList.remove('sopen'); button?.classList.remove('on');
+    },
+  };
+  tab.querySelector('.x').onclick = p.close;
+  panels.push(p);
+  return p;
+}
 const gear = $('#gear');
-// its own breadcrumb row: the page's row holds elements and buttons the page still writes to, so it is only hidden, never rewritten
-main.querySelector('.crumb').insertAdjacentHTML('afterend', '<div class="crumb" id="scrumb">Coder › Settings</div>');
-function openSettings(){
-  if (!sview.hidden) return;
-  $('.tabs').append(stab); sview.hidden = false; main.classList.add('sopen'); gear.classList.add('on');
-  sview.scrollTop = 0;
-}
-function closeSettings(){
-  if (sview.hidden) return;
-  stab.remove(); sview.hidden = true; main.classList.remove('sopen'); gear.classList.remove('on');
-}
-gear.onclick = () => sview.hidden ? openSettings() : closeSettings();
-stab.querySelector('.x').onclick = closeSettings;
-$('.tabs').addEventListener('click', e => { if (e.target.closest('.tab') && !e.target.closest('#stab')) closeSettings(); });
-// following any link (sidebar file, menu, search result) leaves Settings, even when it only changes the hash on this page
-document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a && a.getAttribute('href') !== '#' && !a.closest('#sview')) closeSettings(); }, true);
-addEventListener('hashchange', closeSettings);
-addEventListener('popstate', closeSettings);
+const settings = panel('sview', 'gear-six', 'Settings', SETTINGS, gear);
+const developer = panel('dview', 'user-circle', 'Developer', DEVELOPER, $('#dev'));
+gear.onclick = () => settings.view.hidden ? settings.open() : settings.close();
+$('.tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t && !t.classList.contains('xt')) closePanels(); });
+// following any link (sidebar file, menu, search result) leaves the panel, even when it only changes the hash on this page
+document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a && a.getAttribute('href') !== '#' && !a.closest('.xv')) closePanels(); }, true);
+addEventListener('hashchange', closePanels);
+addEventListener('popstate', closePanels);
 
 // a page can split into <div class="pane" id data-tab data-icon>; each pane opens as its own closable tab, one shown at a time
 const panes = [...$$('.pane')];
@@ -257,7 +346,7 @@ if (panes.length) {
     crumb.textContent = base + ' › ' + $('#' + cur).dataset.tab;
     $('.view').scrollTop = 0;
   };
-  const openTab = id => { closeSettings(); if (!panes.some(p => p.id === id)) id = panes[0].id; if (!opened.includes(id)) opened.push(id); show1(id); };
+  const openTab = id => { closePanels(); if (!panes.some(p => p.id === id)) id = panes[0].id; if (!opened.includes(id)) opened.push(id); show1(id); };
   document.addEventListener('click', e => {
     const x = e.target.closest('[data-close]'), a = e.target.closest('.tabs a[href^="#"], .outline a[href^="#"]');
     if (x) { const i = opened.indexOf(x.dataset.close), was = !$('#' + x.dataset.close).hidden; opened.splice(i, 1); show1(was ? opened[Math.max(0, i - 1)] : panes.find(p => !p.hidden).id); }
@@ -413,22 +502,7 @@ addEventListener('keydown', e => {
   else if (!e.shiftKey && k === 'b') { e.preventDefault(); toggle(); }
   else if (!e.shiftKey && (k === 'p' || k === 'k')) { e.preventDefault(); cmd.focus(); }
 });
-// developer popup: hover shows it while the pointer is on trigger or popup; click pins it open
-const dev = $('#dev'), pop = $('#dev-pop');
-let pinned = false, devTimer;
-function devShow(){
-  clearTimeout(devTimer); hideTip(); pop.hidden = false;
-  const r = dev.getBoundingClientRect(), w = pop.offsetWidth;
-  pop.style.left = Math.max(4, Math.min(r.left + r.width/2 - w/2, innerWidth - w - 4)) + 'px';
-  pop.style.bottom = (innerHeight - r.top + 6) + 'px';
-}
-function devHide(){ if (pinned) return; devTimer = setTimeout(() => { pop.hidden = true; }, 200); }
-function devClose(){ pinned = false; dev.setAttribute('aria-expanded', false); pop.hidden = true; }
-[dev, pop].forEach(el => { el.addEventListener('pointerenter', devShow); el.addEventListener('pointerleave', devHide); });
-dev.onclick = () => { pinned = !pinned; dev.setAttribute('aria-expanded', pinned); pinned ? devShow() : devClose(); };
-addEventListener('pointerdown', e => { if (pinned && !e.target.closest('#dev, #dev-pop')) devClose(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') devClose(); });
-$$('[data-dev]').forEach(a => a.onclick = e => { e.preventDefault(); if (!pinned) dev.click(); });
+$('#dev').onclick = () => developer.view.hidden ? developer.open() : developer.close();
 
 // language: the footer button flips it, Settings picks it. The button text is set here so it is never translated
 const langBtn = $('#lang');
@@ -468,5 +542,5 @@ $$('.flv[data-pick]').forEach(t => {
   t.onclick = () => { try { localStorage.setItem('coder:theme', id); sessionStorage.setItem('coder:insettings', '1'); } catch {} location.reload(); };
 });
 try {
-  if (sessionStorage.getItem('coder:insettings')) { sessionStorage.removeItem('coder:insettings'); openSettings(); }
+  if (sessionStorage.getItem('coder:insettings')) { sessionStorage.removeItem('coder:insettings'); settings.open(); }
 } catch {}

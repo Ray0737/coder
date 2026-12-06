@@ -380,23 +380,11 @@ details.ver p{font-size:11px}
 .plain{display:inline-flex;align-items:center;gap:6px;color:var(--sub0)}
 .links .plain+.dim{margin-left:8px}
 
-/* developer popup */
+/* developer button in the footer */
 .dev{display:flex;align-items:center;gap:5px;padding:0 9px;height:100%;color:var(--sub0);cursor:pointer}
-.dev:hover,.dev[aria-expanded=true]{color:var(--text)}
+.dev:hover,.dev.on{color:var(--text)}
 .dev:hover .t{text-decoration:underline;text-underline-offset:2px}
 .dev .i{width:12px;height:12px}
-.pop{position:fixed;z-index:9;width:284px;max-height:calc(100vh - 40px);overflow-y:auto;max-width:calc(100vw - 8px);background:var(--mantle);border-radius:10px;padding:6px;box-shadow:0 2px 8px #0004}
-.pop[hidden]{display:none}
-.pop .who{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:16px 8px 12px;margin-bottom:4px;border-bottom:1px solid var(--s0)}
-.pop .who .i{width:56px;height:56px;color:var(--mauve)}
-.pop .who b{display:block;font-size:12px}
-.pop .who span{color:var(--o1);font-size:11px}
-.pop a{display:grid;grid-template-columns:14px minmax(0,1fr) 10px;align-items:center;column-gap:8px;padding:5px 8px;border-radius:6px;color:var(--sub0)}
-.pop a:hover{color:var(--text)}
-.pop a:hover .t,.pop a:hover{text-decoration:underline;text-underline-offset:2px}
-.pop a .dim{grid-area:2/2;color:var(--o0);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pop a .go{grid-area:1/3;width:10px;height:10px;color:var(--o0)}
-.pop .i{width:14px;height:14px;flex:none}
 
 /* tooltip */
 .tip:not(.callout){position:fixed;z-index:10;pointer-events:none;background:var(--s0);color:var(--text);font-size:11px;padding:3px 8px;border-radius:6px;box-shadow:0 4px 12px #0008;white-space:nowrap}
@@ -406,7 +394,7 @@ details.ver p{font-size:11px}
 @media (max-width:640px){
   /* the sidebar floats on phones, so its empty column keeps no gaps and the main panel sits right against the icons */
   .app{grid-template-rows:32px minmax(0,1fr) 0;grid-template-columns:36px auto minmax(0,1fr);column-gap:0}
-  .status{display:none} /* no footer on phones: language is in Settings, Developer opens from its links */
+  .status{display:none} /* no footer on phones: language is in Settings */
   .logo{width:36px} /* lines up with the narrower icon column */
   .side{position:fixed;left:36px;top:32px;bottom:0;z-index:2;box-shadow:0 8px 24px #0008;width:min(280px,calc(100vw - 44px))}
   .view{padding:24px 16px}
@@ -424,12 +412,12 @@ details.ver p{font-size:11px}
 }
 
 /* settings in the main panel: view-only for now */
-.sopen>.view:not(#sview){display:none}
-#sview[hidden]{display:none}
-.sopen .tab.on:not(#stab){background:none;color:var(--o1)}
-.sopen .tab:not(#stab){cursor:pointer}
-.sopen .tab:not(#stab):hover{color:var(--text);text-decoration:underline;text-underline-offset:2px}
-#stab{padding-right:4px}
+.sopen>.view:not(.xv){display:none}
+.xv[hidden]{display:none}
+.sopen .tab.on:not(.xt){background:none;color:var(--o1)}
+.sopen .tab:not(.xt){cursor:pointer}
+.sopen .tab:not(.xt):hover{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.xt{padding-right:4px}
 .sec{margin-top:32px}
 .setlist{border:1px solid var(--s0);border-radius:10px;overflow:hidden;margin-top:8px}
 .set{display:flex;align-items:center;gap:16px;padding:16px 18px}
@@ -446,13 +434,37 @@ details.ver p{font-size:11px}
 .seg button.on{background:var(--s0);color:var(--text)}
 .seg button[data-lang]{cursor:pointer;transition:background .15s,color .15s}
 .seg button[data-lang]:not(.on):hover,.seg button[data-lang]:not(.on):focus-visible{background:var(--s0);color:var(--text)}
-#scrumb{display:none}
-.sopen #scrumb{display:block}
-.sopen .crumb:not(#scrumb){display:none}
+.sopen .crumb:not(.xc){display:none}
 .flavours{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 @media(max-width:640px){.flavours{grid-template-columns:1fr}.set{flex-direction:column;align-items:flex-start;gap:12px}}
 #sview .ph{font-size:14px;letter-spacing:.06em;margin-bottom:16px}
 #sview .setlist{margin-top:0}
+/* Developer page: one narrow centred column like the developer's work page; quote banner, small name block, plain rows (icon tile, bold name, lines under it) */
+#dview .welcome{max-width:600px}
+#dview .banner{background:#000000;border-radius:0;padding:26px 24px;font-size:17px;font-weight:700;line-height:1.55;text-align:left;color:#ffffff;margin:0 0 40px}
+#dview .banner u{text-decoration-color:#fff;text-decoration-thickness:2px;text-underline-offset:4px}
+#dview .me h1{font-size:18px;margin-bottom:4px}
+#dview .me p{font-size:13px;color:var(--o1)}
+#dview .me b{color:var(--text)}
+#dview .wh{margin:60px 0 14px}
+#dview .setlist{border:0;border-radius:0;overflow:visible}
+#dview .set{flex-direction:row;align-items:flex-start;gap:14px;padding:9px 0;border:0;color:var(--text)}
+#dview .set .si{color:var(--o1)}
+#dview .set .st{min-width:0;overflow-wrap:anywhere}
+#dview .set p{color:var(--text);margin-top:0}
+#dview a.set:hover b{text-decoration:underline;text-underline-offset:2px}
+#dview .yr{padding:22px 0 2px;font-weight:700}
+#dview .wh+.yr{padding-top:0}
+#dview .comps{list-style:none;margin:0;padding:0}
+#dview .comps li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid var(--s0)}
+#dview .comps b{display:block}
+#dview .comps small{display:block;font-size:11px;color:var(--o1)}
+#dview .comps em{flex:none;font-style:normal;font-size:12px;color:var(--sub0);text-align:right}
+#dview .ch{font-size:13px;font-weight:700;margin:40px 0 0}
+#dview .say{margin-top:6px;line-height:1.8}
+#dview .pts{margin:4px 0 0;padding-left:18px;line-height:1.8}
+#dview .pts li{margin-top:8px}
+@media(max-width:640px){#dview .banner{font-size:15px;padding:20px 16px}}
 
 .yr{font-size:11px;color:var(--o0);padding:12px 14px 4px;margin:0}
 #tree .yr:first-child{padding-top:2px}
@@ -1873,7 +1885,7 @@ button.flv.on svg{border-color:var(--mauve)}
 .flv.on .nm{color:var(--text);font-weight:700}
 .flv.on .nm span{color:var(--mauve)}
 /* Bright: decorative icons and card chips are gray, so blue only marks what you can click */
-:root[data-theme="bright"] .tab .i,:root[data-theme="bright"] .walk .i,:root[data-theme="bright"] .demo.icons,:root[data-theme="bright"] .deco .big,:root[data-theme="bright"] .deco.gal h4 .i,:root[data-theme="bright"] .row.link .big,:root[data-theme="bright"] .row .meta .ni,:root[data-theme="bright"] .pop .who .i,:root[data-theme="bright"] .set .si,:root[data-theme="bright"] .hi .i,:root[data-theme="bright"] .tcat h3 .i,:root[data-theme="bright"] .wlist a .i,:root[data-theme="bright"] .ctac .tmi{color:var(--sub0)}
+:root[data-theme="bright"] .tab .i,:root[data-theme="bright"] .walk .i,:root[data-theme="bright"] .demo.icons,:root[data-theme="bright"] .deco .big,:root[data-theme="bright"] .deco.gal h4 .i,:root[data-theme="bright"] .row.link .big,:root[data-theme="bright"] .row .meta .ni,:root[data-theme="bright"] .set .si,:root[data-theme="bright"] .hi .i,:root[data-theme="bright"] .tcat h3 .i,:root[data-theme="bright"] .wlist a .i,:root[data-theme="bright"] .ctac .tmi{color:var(--sub0)}
 :root[data-theme="bright"] .ctac .tmi,:root[data-theme="bright"] .row .meta .ni{background:var(--s0)}
 :root[data-theme="bright"] .tab.on .i{color:var(--mauve)}
 /* Bright: academic diagrams are drawn in ink; blue is kept for the thing the picture points at */
