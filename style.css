@@ -439,11 +439,15 @@ details.ver{margin-top:-16px}
 #sview .setlist{margin-top:0}
 /* Developer page: one narrow centred column like the developer's work page; quote banner, small name block, plain rows (icon tile, bold name, lines under it) */
 #dview .welcome{max-width:600px}
-#dview .banner{background:#000000;border-radius:0;padding:26px 24px;font-size:17px;font-weight:700;line-height:1.55;text-align:left;color:#ffffff;margin:0 0 40px}
-#dview .banner u{text-decoration-color:#fff;text-decoration-thickness:2px;text-underline-offset:4px}
+#dview .me{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px}
+#dview .me h1{margin-top:0}
+#dview .me img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none}
 #dview .me h1{font-size:18px;margin-bottom:4px}
+#dview .me{margin-bottom:36px}
+#dview .hi{font-size:12px;line-height:1.9;color:var(--o1);margin:0 0 22px}
+#dview .me a{color:var(--blue)}
+#dview .me a:hover{text-decoration:underline;text-underline-offset:2px}
 #dview .me p{font-size:13px;color:var(--o1)}
-#dview .me b{color:var(--text)}
 #dview .wh{margin:60px 0 14px}
 #dview .setlist{border:0;border-radius:0;overflow:visible}
 #dview .set{flex-direction:row;align-items:flex-start;gap:14px;padding:9px 0;border:0;color:var(--text)}
@@ -460,9 +464,10 @@ details.ver{margin-top:-16px}
 #dview .comps em{flex:none;font-style:normal;font-size:12px;color:var(--sub0);text-align:right}
 #dview .ch{font-size:13px;font-weight:700;margin:40px 0 0}
 #dview .say{margin-top:6px;line-height:1.8}
-#dview .pts{margin:4px 0 0;padding-left:18px;line-height:1.8}
+#dview .pts{list-style:decimal;margin:4px 0 0;padding-left:22px;line-height:1.8}
+#dview .pts li::marker{color:var(--o1)}
+#dview .hi,#dview .say,#dview .pts li,[data-page="about"] .note.wide,[data-page="about"] ol.steps li{text-align:justify}
 #dview .pts li{margin-top:8px}
-@media(max-width:640px){#dview .banner{font-size:15px;padding:20px 16px}}
 
 .yr{font-size:11px;color:var(--o0);padding:12px 14px 4px;margin:0}
 #tree .yr:first-child{padding-top:2px}
@@ -607,8 +612,9 @@ details.ver{margin-top:-16px}
 .callout.tip{background:color-mix(in srgb,var(--green) 8%,var(--mantle))}
 .callout.tip .ct{color:var(--green)}
 .callout.warn{background:color-mix(in srgb,var(--red) 9%,var(--mantle))}
-[data-page="about"] .note.wide{font-size:13px;line-height:1.7}
-[data-page="about"] ol.steps{list-style:decimal;margin:0 0 24px;padding-left:24px;font-size:13px;line-height:1.7;color:var(--sub0)}
+[data-page="about"] .welcome.narrow{max-width:600px}
+[data-page="about"] .note.wide{font-size:12px;line-height:1.9}
+[data-page="about"] ol.steps{list-style:decimal;margin:0 0 24px;padding-left:24px;font-size:12px;line-height:1.9;color:var(--sub0)}
 [data-page="about"] ol.steps li{margin-top:8px;padding-left:4px}
 [data-page="about"] ol.steps li::marker{color:var(--o1)}
 [data-page="about"] ol.steps a{color:var(--blue)}

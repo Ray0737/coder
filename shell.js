@@ -159,11 +159,18 @@ const WITH_ME = [
     ["I share my insight slowly.", "I will not give you all of my knowledge and thinking until I really trust you. Trust is earned by results and reliability, and over time you will see me share more with the people who have earned it."],
   ]],
 ];
-const essay = ([h, lead, pts], i) => `<h${i ? 4 : 3} class="${i ? 'ch' : 'wh'}">${h}</h${i ? 4 : 3}><p class="say">${lead}</p>${pts.length ? `<ul class="pts">${pts.map(([b, t]) => `<li><b>${b}</b> ${t}</li>`).join('')}</ul>` : ''}`;
+const essay = ([h, lead, pts], i) => `<h${i ? 4 : 3} class="${i ? 'ch' : 'wh'}">${h}</h${i ? 4 : 3}><p class="say">${lead}</p>${pts.length ? `<ol class="pts">${pts.map(([b, t]) => `<li><b>${b}</b> ${t}</li>`).join('')}</ol>` : ''}`;
 const SSDS = 'Satit Prasarnmit Demonstration School (Secondary).';
 const DEVELOPER = `<div class="welcome wide narrow">
-  <blockquote class="banner" translate="no">Software engineering is <u>the art and skill</u> of releasing <u>production-quality code and products</u> to the world in a <u>reliable and safe manner</u>, with the <u>ability to recover from disaster</u>.</blockquote>
-  <div class="me"><h1>Hi, I'm Ray</h1><p>I'm the one who made this.</p><p>I'm an Engineering Student · Mediocre Photographer · Military Aviation Enthusiast</p><p><b>You may know me as Mr. Raphee Rattanamanoonporn</b></p></div>` +
+  <div class="me"><img src="assets/me.jpg" alt="" width="84" height="84"><div><h1>Hi, I'm Ray (Mr. Raphee Rattanamanoonporn)</h1><p>I'm an Engineering Student · Mediocre Photographer · Military Aviation Enthusiast</p><p>Know me more at <a href="https://c0der.vercel.app/" target="_blank" rel="noopener">c0der.vercel.app</a></p></div></div>` +
+  '<p class="hi">Hi from Ray, I\'m the creator of this site. To be fair, I was first intrigued by the idea of summaries from my friend Kaopun, who was making an equation explorer, so I kept making my own summaries from around Feb 2026. It has gone through many variations until now and I expect to keep improving it as time passes. All of this is made with Claude and my own memory and understanding of each different topic I learned, and it also serves as my UI/UX experience. Thanks for visiting this site.</p>' +
+  group('Contact', [
+    ['github-logo', 'Developer work', 'github.com/Ray0737', 'https://github.com/Ray0737'],
+    ['envelope-simple', 'Work', 'raphee.rattanamanoonporn@gmail.com', 'mailto:raphee.rattanamanoonporn@gmail.com'],
+    ['envelope-simple', 'School work', '024329@spsm.ac.th', 'mailto:024329@spsm.ac.th'],
+    ['globe', 'Official network', 'linkedin.com/in/raphee-rattanamanoonporn', 'https://www.linkedin.com/in/raphee-rattanamanoonporn-56b0323b3/'],
+    ['book-open', 'Blog', 'medium.com/@raphee.rattanamanoonporn', 'https://medium.com/@raphee.rattanamanoonporn'],
+  ]) +
   group('Education', [
     ['cpu', 'Artificial Intelligence Engineering.', [SSDS, 'May 2025 – Present · Gen 07']],
     ['translate', 'Trilingual Plus Program.', [SSDS, 'May 2022 – Mar 2025 · Gen 01']],
@@ -199,14 +206,7 @@ const DEVELOPER = `<div class="welcome wide narrow">
   ]) +
   year('2023', [['Sunwu House Prefect', 'Trilingual Plus Program', 'House Prefect']]) +
   year('2022', [['Trilingual Plus Program Entry', 'Trilingual Plus Program (First Generation)', 'Student']]) +
-  WITH_ME.map(essay).join('') +
-  group('Contact', [
-    ['github-logo', 'Developer work', 'github.com/Ray0737', 'https://github.com/Ray0737'],
-    ['envelope-simple', 'Work', 'raphee.rattanamanoonporn@gmail.com', 'mailto:raphee.rattanamanoonporn@gmail.com'],
-    ['envelope-simple', 'School work', '024329@spsm.ac.th', 'mailto:024329@spsm.ac.th'],
-    ['globe', 'Official network', 'linkedin.com/in/raphee-rattanamanoonporn', 'https://www.linkedin.com/in/raphee-rattanamanoonporn-56b0323b3/'],
-    ['book-open', 'Blog', 'medium.com/@raphee.rattanamanoonporn', 'https://medium.com/@raphee.rattanamanoonporn'],
-  ]) + '</div>';
+  WITH_ME.map(essay).join('') + '</div>';
 
 const SETTINGS = `
 <div class="welcome wide narrow">
