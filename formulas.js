@@ -173,6 +173,7 @@
           ['Add', 'การบวก', '(ai + bj) + (ci + dj) = (a + c)i + (b + d)j'],
           ['Resultant at angle θ', 'ผลลัพธ์เมื่อทำมุม θ', 'R² = P² + Q² + 2PQ cos θ'],
           ['Direction angles', 'มุมแสดงทิศทาง', 'cos α = x/|v|,   cos² α + cos² β + cos² γ = 1'],
+          ['Cramer: w = au + bv', 'คราเมอร์: w = au + bv', 'D = uₓvᵧ − vₓuᵧ,   a = (wₓvᵧ − vₓwᵧ)/D,   b = (uₓwᵧ − wₓuᵧ)/D'],
         ]],
         ['dot-and-cross-product', [
           ['Dot product', 'ผลคูณเชิงสเกลาร์', 'u · v = |u||v| cos θ = x₁x₂ + y₁y₂ + z₁z₂'],

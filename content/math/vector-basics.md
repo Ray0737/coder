@@ -250,6 +250,54 @@ print(flat_distance((100, 64, 200), (130, 70, 240)))  # 50.0
 > [!more] 3D answers
 > 1. 7. 2. 9. 3. k = 4.
 
+## Cramer's rule: split a vector
+
+> [!aha] "How much of u and how much of v make w?" is two equations in two unknowns, so Cramer answers it with three determinants.
+
+```math
+w = a u + b v      →      uₓa + vₓb = wₓ
+                          uᵧa + vᵧb = wᵧ
+
+D = uₓvᵧ − vₓuᵧ        a = (wₓvᵧ − vₓwᵧ) / D        b = (uₓwᵧ − wₓuᵧ) / D
+```
+
+Put u and v in the **columns**. For `a`, swap w into the u column. For `b`, swap w into the v column.
+
+### Cramer case 1: 2D
+
+Write `w = 8i + 9j` using `u = 2i + j` and `v = i + 3j`.
+
+| Determinant | Matrix | Value | Unknown |
+|---|---|---|---|
+| D | {mx:2 1;1 3} | 5 | |
+| Dₐ (column 1) | {mx:8 1;9 3} | 15 | a = 3 |
+| D_b (column 2) | {mx:2 8;1 9} | 10 | b = 2 |
+
+So **w = 3u + 2v**. Check: 3(2i + j) + 2(i + 3j) = 8i + 9j ✓
+
+### Cramer case 2: negative D
+
+`w = 5i + j`, `u = i + j`, `v = i − j`
+
+| Determinant | Matrix | Value | Unknown |
+|---|---|---|---|
+| D | {mx:1 1;1 −1} | −2 | |
+| Dₐ | {mx:5 1;1 −1} | −6 | a = 3 |
+| D_b | {mx:1 5;1 1} | −4 | b = 2 |
+
+### Cramer case 3: 3D
+
+`w = 3i + 4j + 5k` from `u = i + k`, `v = j + k`, `t = i + j`. Solve `w = au + bv + ct`.
+
+| Determinant | Matrix | Value | Unknown |
+|---|---|---|---|
+| D | {mx:1 0 1;0 1 1;1 1 0} | −2 | |
+| Dₐ | {mx:3 0 1;4 1 1;5 1 0} | −4 | a = 2 |
+| D_b | {mx:1 3 1;0 4 1;1 5 0} | −6 | b = 3 |
+| D_c | {mx:1 0 3;0 1 4;1 1 5} | −2 | c = 1 |
+
+> [!warn] If `D = 0`, Cramer cannot be used: u and v are parallel (2D), or the three vectors lie in one plane (3D). Then w has either no split or endlessly many.
+
 ## The same idea in Python
 
 ```python
