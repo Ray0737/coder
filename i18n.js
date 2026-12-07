@@ -31,7 +31,7 @@ if (typeof document !== 'undefined') {
 
   if (LANG === 'th') {
     const ATTRS = ['title', 'data-tip', 'placeholder', 'aria-label'];
-    const SKIP = 'script,style,pre,code,textarea,.npv';
+    const SKIP = 'script,style,pre,code,textarea,.npv,.glo'; // .glo shows both languages already
     const attrs = el => ATTRS.forEach(a => {
       const v = el.getAttribute(a);
       if (v) { const t = trText(v); if (t !== v) el.setAttribute(a, t); }

@@ -1950,3 +1950,13 @@ button.flv.on svg{border-color:var(--mauve)}
 .fxl{display:flex;flex-wrap:wrap;align-items:center;column-gap:22px}
 .fxf .mx{margin:2px 1px;line-height:1.5}
 @media(max-width:640px){.fxr{grid-template-columns:minmax(0,1fr);padding:7px 0}}
+
+/* Glossary */
+.gfind{display:block;width:100%;margin:6px 0 14px;padding:8px 0;border:0;border-bottom:1px solid var(--s1);border-radius:0;background:transparent;color:var(--text)}
+.gfind:focus{outline:0;border-bottom-color:var(--o1)}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.8fr);gap:4px 16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--s0);color:var(--sub1);font-size:13px}
+.grow:hover{background:var(--mantle)}
+.grow b{display:block;color:var(--text)}
+.grow em{display:block;font-style:normal;color:var(--o1)}
+.grow i{font-style:normal;color:var(--blue);text-align:right}
+@media (max-width:640px){.grow{grid-template-columns:1fr}.grow i{text-align:left}}

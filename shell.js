@@ -77,6 +77,7 @@ const HEADER = `
       <a href="work.html">Work</a>
       <a href="roadmap.html">Roadmap</a>
       <a href="tools.html">Tools</a>
+      <a href="glossary.html">Glossary</a>
       <a href="about.html">About</a>
     </nav>
     <div class="nav">
@@ -259,7 +260,7 @@ const notes = [
   ['SAT','exam','peach',['# The test','Test overview','Test day tools','# Reading and Writing','Craft and structure','Information and ideas','Grammar conventions','Expression of ideas','# Math','Algebra','Advanced math','Data analysis','Geometry and trig','# Desmos','Desmos basics','Solving with graphs','Sliders and tables','Desmos regression','More Desmos hacks'],'Exam prep'],
   ['IELTS','book-open','red',['Coming soon'],'Exam prep'],
 ];
-const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Work','work.html','toolbox'],['Src Code','work.html#src','code'],['Formulas','formulas.html','calculator'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
+const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Work','work.html','toolbox'],['Src Code','work.html#src','code'],['Formulas','formulas.html','calculator'],['Glossary','glossary.html','book-open'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const esc = s => s.replace(/&/g,'&amp;');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -545,3 +546,6 @@ $$('.flv[data-pick]').forEach(t => {
 try {
   if (sessionStorage.getItem('coder:insettings')) { sessionStorage.removeItem('coder:insettings'); settings.open(); }
 } catch {}
+
+// offline mode (sw.js); only on the live https site, so local editing never reads a saved copy
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
