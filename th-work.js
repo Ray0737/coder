@@ -49,7 +49,7 @@ window.TH_WORK = {
    "note": "เปรียบเทียบ SGD, Momentum และ Adam",
    "about": "การทดลองที่เขียน SGD, Momentum และ Adam เองด้วย NumPy แล้วเปรียบเทียบที่ learning rate สามค่า บน network MNIST เดียวกัน",
    "does": [
-     "ค่าตั้งของการทดลอง: network 2x100, learning rate สามค่า (0.001, 0.01, 0.1), batch size 32, 100 epoch และเป้า accuracy 90% ตรวจทุก 50 step ตั้ง matplotlib เป็น Agg เพื่อ save กราฟลงไฟล์โดยไม่เปิดหน้าต่าง",
+     "ค่าตั้งของการทดลอง: network 2x100, learning rate สามค่า (0.001, 0.01, 0.1), batch size 32, 20 epoch และเป้า accuracy 90% ตรวจทุก 50 step ตั้ง matplotlib เป็น Agg เพื่อ save กราฟลงไฟล์โดยไม่เปิดหน้าต่าง",
      "SGD กฎธรรมดา: weight ทุกตัวขยับสวน gradient เป็นระยะ alpha คูณ gradient ใช้ p -= เพื่อแก้ array ที่เดิม network จึงเห็นค่าใหม่",
      "Momentum เก็บความเร็ว v ของทุก weight: v = beta * v + g แล้ว weight ขยับ alpha * v โดย beta เป็น 0.9 gradient ที่ชี้ทางเดิมจะสะสมกัน",
      "Adam เก็บความจำสองตัว คือ m (ค่าเฉลี่ย gradient) และ v (ค่าเฉลี่ย gradient ยกกำลังสอง) แก้ค่าที่เริ่มจากศูนย์ทั้งสอง แล้วขยับ alpha * m_hat / (sqrt(v_hat) + eps) โดย eps ถูกบวกในตัวส่วนเพื่อไม่ให้เป็นศูนย์ OPTIMIZERS จับคู่ชื่อกับ class",

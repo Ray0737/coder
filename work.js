@@ -772,7 +772,7 @@ const WORK = {
       ],
       "note": "SGD, Momentum and Adam compared.",
       "does": [
-        "The settings for the experiment: a 2x100 network, three learning rates (0.001, 0.01, 0.1), batch size 32, 100 epochs and a 90% target accuracy, checked every 50 steps. matplotlib is set to Agg so the graph is saved to a file without opening a window.",
+        "The settings for the experiment: a 2x100 network, three learning rates (0.001, 0.01, 0.1), batch size 32, 20 epochs and a 90% target accuracy, checked every 50 steps. matplotlib is set to Agg so the graph is saved to a file without opening a window.",
         "SGD, the plain rule: each weight moves against its gradient by alpha times the gradient. p -= changes the array in place, so the network sees the new value.",
         "Momentum keeps a velocity v for every weight: v = beta * v + g, then the weight moves by alpha * v. beta is 0.9. Gradients that keep pointing the same way add up.",
         "Adam keeps two memories, m (average gradient) and v (average squared gradient), corrects both for starting at zero, then moves by alpha * m_hat / (sqrt(v_hat) + eps). eps is added under the division so it is never zero. OPTIMIZERS maps each name to its class.",
