@@ -181,6 +181,8 @@ Map and street view images: Google.
 
 Other people's data has the same levels. In Thailand the Personal Data Protection Act (PDPA) limits how organisations collect and use it, and posting someone's details can also break other laws.
 
+**A screenshot is a new picture.** Capturing a photo on your screen normally does not copy its EXIF, so the original GPS position and camera model are left behind. It is not a clean picture though: the file name or file details can still show when you captured it, and **everything visible stays**, including skylines, signs, tabs and notifications. Crop first, and cover what is left with a solid block.
+
 ## Audit yourself
 
 Do this about yourself only.
