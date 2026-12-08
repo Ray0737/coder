@@ -249,6 +249,7 @@ const notes = [
   ['Final Project','sparkle','flamingo',['Coming soon'],'M.6 Capstone'],
   ['AI Now','globe','blue',['History of AI','State of AI','AI Providers'],'Extra'],
   ['Git and GitHub','github-logo','peach',['# Start','What Git is and setup','# On your computer','Your first commits','Branches and merging','# On GitHub','Push, pull and clone','Pull requests and issues','# In your editor','Git in VS Code','# When things break','Undoing mistakes','Common Git errors'],'Extra'],
+  ['Software Development','code','sapphire',['# Start','Beyond the basics','# Web: front end','How the web works','HTML, CSS and JavaScript','Choosing a tech stack','# Web: back end','Backend and APIs','Databases','# Web: ship it','Testing and CI/CD','Hosting and deploying'],'Extra'],
   // academic side, by school year; the same subject name in each year shares one content folder
   ['Math','calculator','blue',['# Sets','Subsets','Set operations','# Logic','Truth tables','Inference','# Real numbers','Polynomials','Inequalities','# Analytic geometry','Points and lines','# Conic sections','Circle and parabola','Ellipse and hyperbola','# Functions','Domain and range','Composite, inverse','Types of functions'],'M.4'],
   ['Physics','atom','green',['# Motion','Kinematics','Graphs and free fall','# Forces','Newton laws','Inclined planes','# Curved motion','Projectile motion','Circular motion','# Balance','Moments','# Energy and momentum','Work and energy','Momentum'],'M.4'],
