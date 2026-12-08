@@ -48,6 +48,8 @@ Now a stranger can send a very believable message: "Hi, I am from your club, ple
 
 A photo file can carry **EXIF** data: time, camera model and sometimes the exact GPS position. Many social apps remove it when they upload, but sending the original file by email, cloud link or "send as file" may keep it. Turn off location in your camera if you do not need it. The background still talks even when EXIF is gone.
 
+**A screenshot is a new picture.** Capturing a photo on your screen normally does not copy its EXIF, so the original GPS position and camera model are left behind. It is not a clean picture though: the file name or file details can still show when you captured it, and **everything visible stays**, including skylines, signs, tabs and notifications. Crop first, and cover what is left with a solid block.
+
 ## Mistakes that leak a login
 
 | What people do | What goes wrong |
@@ -180,8 +182,6 @@ Map and street view images: Google.
 | **Public** | What you are happy for anyone to keep for ever | Post freely |
 
 Other people's data has the same levels. In Thailand the Personal Data Protection Act (PDPA) limits how organisations collect and use it, and posting someone's details can also break other laws.
-
-**A screenshot is a new picture.** Capturing a photo on your screen normally does not copy its EXIF, so the original GPS position and camera model are left behind. It is not a clean picture though: the file name or file details can still show when you captured it, and **everything visible stays**, including skylines, signs, tabs and notifications. Crop first, and cover what is left with a solid block.
 
 ## Audit yourself
 
