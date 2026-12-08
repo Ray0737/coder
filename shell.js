@@ -491,7 +491,7 @@ function inText(q, chapters = texts) {
     return { found, total: found.reduce((n, s) => n + s.hits, 0) };
   }).filter(c => c.total).sort((a, b) => b.total - a.total).flatMap(c => c.found);
 }
-// open the chapter at the chosen section and mark the first place the word appears there
+// open the chapter at the chosen section, at the first place the word appears there
 function jump() {
   let to = null;
   try { to = JSON.parse(sessionStorage.getItem('coder:jump')); } catch {}
@@ -505,8 +505,6 @@ function jump() {
   const hit = blocks.slice(blocks.indexOf(head)).find(e => squash(e.textContent).includes(to.q)) || head;
   for (let d = hit.closest('details'); d; d = d.parentElement.closest('details')) { d.open = true; d.classList.add('is-open'); }
   hit.scrollIntoView({ block: 'center', behavior: 'instant' }); // .view scrolls smoothly, which is too slow to follow a long way down
-  lesson.querySelectorAll('.found').forEach(e => e.classList.remove('found'));
-  hit.classList.add('found');
 }
 function renderCmd(){
   const q = cmd.value.trim().toLowerCase();

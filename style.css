@@ -127,7 +127,6 @@ b,strong{font-weight:700}
 .cmd li a:has(small) .i{margin-top:2px}
 .cmd li a:has(small) .dim{white-space:nowrap}
 .cmd li small{grid-column:2/-1;min-width:0;color:var(--o0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.found{background:color-mix(in srgb,var(--yellow) 28%,transparent);border-radius:6px}
 .top .right{display:flex;margin-left:auto}
 
 .act{grid-row:2;background:var(--crust);display:flex;flex-direction:column;align-items:center;padding-top:2px}
