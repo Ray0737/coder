@@ -5,6 +5,14 @@ summary: Put your repository on GitHub, copy one down, and keep both sides up to
 
 > [!aha] Your commits do not reach GitHub until you push. A commit alone stays on your computer.
 
+## Step through it
+
+Pick a story, then press `<` and `>` to move one command at a time. The top panel is GitHub, the bottom panel is your computer. A dashed circle is a commit you have fetched but not merged yet.
+
+```widget
+gitflow
+```
+
 ## Two ways to start
 
 | You have | Do this |

@@ -473,5 +473,120 @@
       q('#sv-a').oninput = draw; draw();
     },
   };
+
+  // Git walkthrough: GitHub and your computer as parallel lines, one command per step. Press < and > to move.
+  // A story is a list of commits [column, row (0 main, 1 branch), who, parents] and a list of steps.
+  // A step is [command, explanation, what changed]; anything it does not mention stays as it was.
+  const gitBase = { A: [0, 0, 'start', ''], B: [1, 0, 'start', 'A'] };
+  const gitStart = { gh: 'AB', pc: 'AB', ghost: '', ghl: { main: 'B' }, pcl: { main: 'B' }, on: 'main', wf: '', st: '' };
+  const gitStories = [
+    {
+      name: 'Branch and pull request', branch: 'add-sensor',
+      commits: { ...gitBase, C: [2, 1, 'me', 'B'], D: [3, 1, 'me', 'C'], E: [3, 0, 'friend', 'B'], M: [5, 0, 'merge', 'ED'] },
+      steps: [
+        ['git clone URL', 'Copy the project from GitHub. Both sides now have the same commits.', { flow: 'down' }],
+        ['git switch -c add-sensor', 'Make a new branch and move to it. It exists only on your computer.', { pcl: { main: 'B', 'add-sensor': 'B' }, on: 'add-sensor' }],
+        ['(edit sensor.py)', 'You write code. The change is in your working folder only.', { wf: 'sensor.py' }],
+        ['git add sensor.py', 'Put the change in the staging area, ready to be saved.', { wf: '', st: 'sensor.py' }],
+        ['git commit -m "Add sensor"', 'Save it as commit C on your branch. GitHub does not have it yet.', { st: '', pc: 'ABC', pcl: { main: 'B', 'add-sensor': 'C' } }],
+        ['git push -u origin add-sensor', 'Send the branch to GitHub. main on GitHub does not change.', { gh: 'ABC', ghl: { main: 'B', 'add-sensor': 'C' }, flow: 'up' }],
+        ['(on GitHub) Compare & pull request', 'Open a pull request: you ask for your branch to be merged into main.', { pr: 'open' }],
+        ['git commit -am "Fix review" && git push', 'A reviewer asks for a fix. Commit and push to the same branch, and the pull request updates itself.', { gh: 'ABCD', pc: 'ABCD', ghl: { main: 'B', 'add-sensor': 'D' }, pcl: { main: 'B', 'add-sensor': 'D' }, flow: 'up' }],
+        ['(a friend merges their work)', 'main on GitHub moves forward. Your computer does not know yet.', { gh: 'ABCDE', ghl: { main: 'E', 'add-sensor': 'D' } }],
+        ['git fetch', 'Download the news. The new commit is only noted as origin/main. Your files do not change.', { ghost: 'E', pcl: { main: 'B', 'add-sensor': 'D', 'origin/main': 'E' }, flow: 'down' }],
+        ['(on GitHub) Merge pull request', 'GitHub joins your branch into main with merge commit M. Your computer is not updated by this.', { gh: 'ABCDEM', ghl: { main: 'M', 'add-sensor': 'D' }, pr: 'merged' }],
+        ['git switch main && git pull', 'Bring the merged work to your computer.', { pc: 'ABCDEM', ghost: '', pcl: { main: 'M', 'add-sensor': 'D' }, on: 'main', flow: 'down' }],
+        ['git branch -d add-sensor', 'Delete your finished branch. Its commits stay in main.', { pcl: { main: 'M' } }],
+        ['git push origin --delete add-sensor', 'Delete the branch on GitHub too. Deleting one side never deletes the other.', { ghl: { main: 'M' }, flow: 'up' }],
+      ],
+    },
+    {
+      name: 'Merge and conflict', branch: 'faster',
+      commits: { ...gitBase, C: [2, 1, 'me', 'B'], D: [3, 0, 'me', 'B'], M: [4, 0, 'merge', 'DC'] },
+      steps: [
+        ['git switch -c faster', 'Make a branch to try a higher speed.', { pcl: { main: 'B', faster: 'B' }, on: 'faster' }],
+        ['git commit -am "speed = 60"', 'Commit C changes the speed line on the branch.', { pc: 'ABC', pcl: { main: 'B', faster: 'C' } }],
+        ['git switch main', 'Go back to main. Your files show the old speed again.', { on: 'main' }],
+        ['git commit -am "speed = 40"', 'Commit D changes the same line on main. The two lines of work now differ.', { pc: 'ABCD', pcl: { main: 'D', faster: 'C' } }],
+        ['git merge faster', 'Conflict: both changed the same line, so Git stops and asks you.', { wf: 'main.py (conflict)' }],
+        ['(edit main.py, then) git add main.py', 'Choose the line you want, delete the markers and add the file.', { wf: '', st: 'main.py' }],
+        ['git commit', 'Finish the merge. Commit M has two parents.', { st: '', pc: 'ABCDM', pcl: { main: 'M', faster: 'C' } }],
+        ['git branch -d faster', 'The branch is merged, so it is safe to delete.', { pcl: { main: 'M' } }],
+        ['git push', 'Send main to GitHub, including the merged commits.', { gh: 'ABCDM', ghl: { main: 'M' }, flow: 'up' }],
+      ],
+    },
+    {
+      name: 'Undo', branch: '',
+      commits: { ...gitBase, C: [2, 0, 'me', 'B'], D: [3, 0, 'me', 'C'] },
+      steps: [
+        ['(edit main.py)', 'You change a file and do not like the result.', { wf: 'main.py' }],
+        ['git restore main.py', 'Throw the edit away. This cannot be undone.', { wf: '' }],
+        ['(edit again) git add main.py', 'You added the file too early.', { st: 'main.py' }],
+        ['git restore --staged main.py', 'Take it out of staging. The edit is kept.', { wf: 'main.py', st: '' }],
+        ['git commit -am "Try"', 'Commit C is saved on your computer.', { wf: '', pc: 'ABC', pcl: { main: 'C' } }],
+        ['git reset --soft HEAD~1', 'Undo a commit that was not pushed. The change goes back to staging.', { pc: 'AB', pcl: { main: 'B' }, st: 'main.py' }],
+        ['git commit -m "Better" && git push', 'Commit again and push.', { st: '', pc: 'ABC', gh: 'ABC', pcl: { main: 'C' }, ghl: { main: 'C' }, flow: 'up' }],
+        ['git revert HEAD', 'Already pushed, so add commit D that cancels C. History is kept.', { pc: 'ABCD', pcl: { main: 'D' } }],
+        ['git push', 'Share the revert.', { gh: 'ABCD', ghl: { main: 'D' }, flow: 'up' }],
+      ],
+    },
+  ];
+  // the picture after step n: changes are applied in order, the arrow belongs to its own step only
+  const gitState = (story, n) => ({ ...story.steps.slice(0, n + 1).reduce((s, [, , d]) => ({ ...s, flow: '', ...d }), gitStart) });
+  widgets.gitflow = el => {
+    const q = s => el.querySelector(s);
+    const safe = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    // plain on purpose: gray for what was there, one accent for what you make
+    const col = { start: 'o0', me: 'mauve', friend: 'o0', merge: 'mauve' };
+    let k = 0, n = 0;
+    const hr = '<hr style="border:0;border-top:1px solid var(--s0);margin:10px 0">';
+    // one side (GitHub or your computer): commits, the lines to their parents, and the branch names
+    const side = (story, ids, labels, ghost, y) => {
+      const at = id => { const [x, row] = story.commits[id]; return [150 + x * 84, y + row * 44]; };
+      const lines = [...ids].map(id => [...story.commits[id][3]].map(p => { const [ax, ay] = at(p), [bx, by] = at(id), m = (ax + bx) / 2; return W(`M${ax} ${ay} C${m} ${ay} ${m} ${by} ${bx} ${by}`, col[story.commits[id][2]], 2); }).join('')).join('');
+      const dots = [...ids].map(id => {
+        const [x, cy] = at(id), c = col[story.commits[id][2]], hollow = ghost.includes(id);
+        return (hollow ? `<circle cx="${x}" cy="${cy}" r="10" fill="var(--mantle)" stroke="var(--${c})" stroke-width="1.5" stroke-dasharray="3 3"/>` : D(x, cy, c, 11)) + T(x, cy + 4, id, hollow ? 'var(--text)' : 'var(--crust)', 11);
+      }).join('');
+      const names = {};
+      Object.entries(labels).forEach(([name, id]) => (names[id] ||= []).push(name));
+      return lines + dots + Object.entries(names).map(([id, list]) => { const [x, cy] = at(id); return T(x, cy + (story.commits[id][1] ? 25 : -18), list.join(', '), 'var(--text)', 11); }).join('');
+    };
+    const draw = () => {
+      const story = gitStories[k], s = gitState(story, n), [cmd, say] = story.steps[n];
+      const rule = y => `<path d="M0 ${y} H640" stroke="var(--s0)"/>`;
+      const label = (x, y, t, c = 'var(--text)') => T(x, y, t, c, 12, 'start');
+      const flow = s.flow ? W(s.flow === 'up' ? 'M60 138 V108 M53 115 L60 108 L67 115' : 'M60 108 V138 M53 131 L60 138 L67 131', 'mauve', 2) : '';
+      const tray = (x, title, file) => label(x, 284, title, 'var(--o1)') + label(x + 110, 284, file || '-');
+      q('#gf-s').innerHTML = label(0, 16, 'GitHub (cloud)') + (s.pr ? label(0, 34, s.pr === 'open' ? 'Pull request: open' : 'Pull request: merged', 'var(--mauve)') : '') + side(story, s.gh, s.ghl, '', 50)
+        + rule(123) + flow
+        + label(0, 160, 'Your computer') + label(0, 178, `on: ${s.on}`, 'var(--o1)') + side(story, s.pc + s.ghost, s.pcl, s.ghost, 190)
+        + rule(264) + tray(0, 'Working folder', s.wf) + tray(320, 'Staging area', s.st);
+      q('#gf-o').textContent = cmd;
+      q('#gf-t').textContent = say;
+      q('#gf-n').textContent = `${n + 1} / ${story.steps.length}`;
+      q('#gf-prev').disabled = n === 0;
+      q('#gf-next').disabled = n === story.steps.length - 1;
+      q('#gf-l').querySelectorAll('button').forEach((b, i) => { b.classList.toggle('on', i === n); b.setAttribute('aria-pressed', i === n); });
+    };
+    // every command of the story as a button, so any one can be opened directly
+    const list = () => { q('#gf-l').innerHTML = gitStories[k].steps.map(([cmd], i) => `<button type="button" class="bt" data-i="${i}">${safe(cmd)}</button>`).join(''); };
+    el.innerHTML = `<p class="wgt">Try it: step through the commands</p>
+      <div class="tb">${chips('gf-c', gitStories.map(s => s.name))}</div>
+      ${hr}<div class="tb" id="gf-l"></div>${hr}
+      <div class="tb"><button type="button" class="bt" id="gf-prev" aria-label="Previous step">&lt;</button><b class="wgv" id="gf-n"></b><button type="button" class="bt" id="gf-next" aria-label="Next step">&gt;</button></div>
+      <p><code id="gf-o"></code></p>
+      <p class="wgsay" id="gf-t" aria-live="polite"></p>
+      <svg id="gf-s" viewBox="0 0 640 292" width="100%" role="img" aria-label="Commit history on GitHub and on your computer"></svg>`;
+    pick(q, '#gf-c', i => { k = i; n = 0; list(); draw(); });
+    q('#gf-l').onclick = e => { const b = e.target.closest('button'); if (b) { n = +b.dataset.i; draw(); } };
+    q('#gf-prev').onclick = () => { if (n > 0) { n--; draw(); } };
+    q('#gf-next').onclick = () => { if (n < gitStories[k].steps.length - 1) { n++; draw(); } };
+    el._reset = () => { n = 0; draw(); };
+    list();
+    draw();
+  };
+  widgets.gitflow.stories = gitStories;
+  widgets.gitflow.state = gitState;
   window.moreWidgets = Object.assign(window.moreWidgets || {}, widgets);
 })();
