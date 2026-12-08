@@ -116,12 +116,18 @@ b,strong{font-weight:700}
 .cmd input:focus{outline:1px solid var(--s1);text-align:left}
 .cmd input::placeholder{color:var(--o0)}
 .cmd>.i{position:absolute;left:9px;top:4px;color:var(--o0);pointer-events:none}
-.cmd ul{position:absolute;top:26px;left:0;right:0;z-index:5;list-style:none;background:var(--mantle);border-radius:8px;padding:4px;max-height:320px;overflow:auto;box-shadow:0 8px 24px #0009}
+.cmd ul{position:absolute;top:26px;left:0;right:0;z-index:5;list-style:none;background:var(--mantle);border-radius:8px;padding:4px;max-height:min(70vh,520px);overflow:auto;box-shadow:0 8px 24px #0009}
 .cmd ul[hidden]{display:none}
 .cmd li a{display:flex;align-items:center;gap:8px;padding:3px 8px;border-radius:6px;color:var(--sub0)}
 .cmd li a:hover,.cmd li a.sel{color:var(--text)}
 .cmd li a.sel{background:var(--s0)}
 .cmd li .dim{margin-left:auto;color:var(--o0)}
+/* text results: icon | title (wraps in its own column) | class and count, with the snippet lined up under the title */
+.cmd li a:has(small){display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:8px;row-gap:2px;align-items:start;padding:6px 8px;text-align:left}
+.cmd li a:has(small) .i{margin-top:2px}
+.cmd li a:has(small) .dim{white-space:nowrap}
+.cmd li small{grid-column:2/-1;min-width:0;color:var(--o0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.found{background:color-mix(in srgb,var(--yellow) 28%,transparent);border-radius:6px}
 .top .right{display:flex;margin-left:auto}
 
 .act{grid-row:2;background:var(--crust);display:flex;flex-direction:column;align-items:center;padding-top:2px}
@@ -471,6 +477,7 @@ details.ver{margin-top:-16px}
 
 .yr{font-size:11px;color:var(--o0);padding:12px 14px 4px;margin:0}
 #tree .yr:first-child{padding-top:2px}
+#tree{padding-bottom:24px} /* room under the last subject, so it does not sit on the panel edge */
 #tree>div[hidden],.pick[hidden]{display:none}
 .pick{display:flex;flex-direction:column;gap:2px;padding:2px 12px;color:var(--sub0)}
 .pick .btn{justify-content:center;width:100%;margin:8px 0 6px;background:var(--s0);color:var(--text);padding:5px 10px;gap:6px;border-radius:6px;font-size:11.5px}

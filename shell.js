@@ -459,16 +459,54 @@ function loadTexts() {
   const read = async url => { try { const r = await fetch(url); return r.ok ? await r.text() : null; } catch { return null; } };
   Promise.all(all.map(async x => {
     const id = slug(x.g) + '/' + slug(x.n);
-    const t = (LANG === 'th' && await read(`/content/${id}.th.md`)) || await read(`/content/${id}.md`);
+    // relative, like chapter.js: the site may be served from a sub-folder (Live Server opened one level up)
+    const t = (LANG === 'th' && await read(`content/${id}.th.md`)) || await read(`content/${id}.md`);
     return t && { x, t };
   })).then(rows => { texts = rows.filter(Boolean); if (!list.hidden) renderCmd(); });
 }
-// chapters whose text mentions the word, most mentions first
-function inText(q) {
-  if (!texts) return [];
+// every section (from one heading to the next) that mentions the word: chapters with most mentions first, sections in reading order
+const plain = s => s.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[!\w+\]|[*`>|#]/g, ' ').replace(/\s+/g, ' ').trim();
+function sections(md) {
+  const out = [{ h: '', lines: [] }];
+  let fence = false;
+  for (const line of md.replace(/^---\r?\n[\s\S]*?\r?\n---/, '').split(/\r?\n/)) {
+    if (/^(\`\`\`|~~~)/.test(line)) fence = !fence;
+    const m = !fence && line.match(/^#{1,3}\s+(.*)/);
+    if (m) out.push({ h: m[1].replace(/[*`]/g, '').trim(), lines: [m[1]] });
+    else out[out.length - 1].lines.push(line);
+  }
+  return out;
+}
+function inText(q, chapters = texts) {
+  if (!chapters) return [];
   const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp((/^\w/.test(q) ? '\\b' : '') + safe, 'gi');   // "loss" must not match "glossary"
-  return texts.map(({ x, t }) => ({ x, hits: (t.match(re) || []).length })).filter(m => m.hits).sort((a, b) => b.hits - a.hits);
+  const re = new RegExp((/^\w/.test(q) ? '\\b' : '') + safe, 'i'), every = new RegExp(re.source, 'gi');   // "loss" must not match "glossary"
+  return chapters.map(({ x, t }) => {
+    const found = sections(t).map(({ h, lines }) => {
+      const line = lines.find(l => re.test(l));
+      if (line === undefined) return null;
+      const text = plain(line), at = Math.max(0, text.search(re) - 30);
+      return { x, h, hits: lines.join('\n').match(every).length, snip: (at ? '…' : '') + text.slice(at, at + 90) };
+    }).filter(Boolean);
+    return { found, total: found.reduce((n, s) => n + s.hits, 0) };
+  }).filter(c => c.total).sort((a, b) => b.total - a.total).flatMap(c => c.found);
+}
+// open the chapter at the chosen section and mark the first place the word appears there
+function jump() {
+  let to = null;
+  try { to = JSON.parse(sessionStorage.getItem('coder:jump')); } catch {}
+  const lesson = $('#lesson');
+  if (!to || !lesson || typeof chapterId !== 'function' || chapterId() !== to.id || !lesson.querySelector('h1')) return;
+  // forget it a little later: a link click fires both popstate and hashchange, so the chapter is drawn twice and must jump again
+  setTimeout(() => { try { sessionStorage.removeItem('coder:jump'); } catch {} }, 1500);
+  const squash = s => s.replace(/\s+/g, ' ').trim().toLowerCase();
+  const head = [...lesson.querySelectorAll('h1,h2,h3')].find(e => to.h && squash(e.textContent) === squash(to.h)) || lesson.querySelector('h1');
+  const blocks = [...lesson.querySelectorAll('h1,h2,h3,p,li,td,th,pre,summary,.callout')];
+  const hit = blocks.slice(blocks.indexOf(head)).find(e => squash(e.textContent).includes(to.q)) || head;
+  for (let d = hit.closest('details'); d; d = d.parentElement.closest('details')) { d.open = true; d.classList.add('is-open'); }
+  hit.scrollIntoView({ block: 'center', behavior: 'instant' }); // .view scrolls smoothly, which is too slow to follow a long way down
+  lesson.querySelectorAll('.found').forEach(e => e.classList.remove('found'));
+  hit.classList.add('found');
 }
 function renderCmd(){
   const q = cmd.value.trim().toLowerCase();
@@ -476,16 +514,33 @@ function renderCmd(){
     ...pages.filter(([n]) => both(n).includes(q)).map(([n,h,ic]) => [n,h,ic,'page']),
     ...(q ? find(q) : all.slice(0,8)).map(x => [x.n, href(x.g,x.n), 'file-text', x.g]),
   ];
+  rows.splice(12);
   if (q.length >= 2) {
     loadTexts();
-    const titled = new Set(find(q));
-    rows.push(...inText(q).filter(m => !titled.has(m.x)).map(({ x, hits }) => [x.n, href(x.g,x.n), 'magnifying-glass', `${x.g} · ${hits}×`]));
+    // every place the word appears; picking one jumps to that section
+    rows.push(...inText(q).slice(0, 80).map(({ x, h, hits, snip }) => [h ? `${x.n} › ${h}` : x.n, href(x.g,x.n), 'magnifying-glass', `${x.g} · ${hits}×`, { id: slug(x.g) + '/' + slug(x.n), h, q }, snip]));
   }
-  rows.splice(12);
   sel = Math.min(sel, Math.max(rows.length - 1, 0));
-  list.innerHTML = rows.map(([n,h,ic,d],k) => `<li><a href="${h}"${k===sel?' class="sel"':''}>${icon(ic)}${esc(n)}<span class="dim">${esc(d)}</span></a></li>`).join('') || `<li class="none">${q.length >= 2 && !texts ? 'Searching chapters…' : 'No results'}</li>`;
+  const attr = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  list.innerHTML = rows.map(([n,h,ic,d,to,snip],k) => `<li><a href="${h}"${k===sel?' class="sel"':''}${to ? ` data-ch="${to.id}" data-to="${attr(JSON.stringify(to))}"` : ''}>${icon(ic)}${attr(n)}<span class="dim">${esc(d)}</span>${snip ? `<small>${attr(snip)}</small>` : ''}</a></li>`).join('') || `<li class="none">${q.length >= 2 && !texts ? 'Searching chapters…' : 'No results'}</li>`;
   list.hidden = false;
+  list.querySelector('.sel')?.scrollIntoView({ block: 'nearest' });
 }
+// the bubble follows the mouse: one highlighted row at a time, shared with the arrow keys and Enter
+list.onmousemove = e => {
+  const a = e.target.closest('a');
+  if (!a || a.classList.contains('sel')) return;
+  const rows = [...list.querySelectorAll('a')];
+  sel = rows.indexOf(a);
+  rows.forEach(r => r.classList.toggle('sel', r === a));
+};
+list.onclick = e => {
+  const a = e.target.closest('a[data-to]');
+  if (!a) return;
+  try { sessionStorage.setItem('coder:jump', a.dataset.to); } catch {}
+  // already on that chapter: nothing will reload, so jump now
+  if (typeof chapterId === 'function' && chapterId() === a.dataset.ch) { e.preventDefault(); e.stopPropagation(); list.hidden = true; jump(); }
+};
 cmd.onfocus = () => { sel = 0; renderCmd(); };
 cmd.oninput = () => { sel = 0; renderCmd(); };
 cmd.onblur = () => setTimeout(() => list.hidden = true, 150);

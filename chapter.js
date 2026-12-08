@@ -2553,6 +2553,7 @@ async function loadChapter() {
   topmark.onclick = toggleDone;
   paint();
   $('.view').scrollTop = 0;
+  jump(); // a search result may have asked for one section
 }
 
 // the chapter id comes from the path (/m5/ai-development/mlp) on the live site, from the hash (#ai-development/mlp) when opened locally
