@@ -213,6 +213,8 @@ const TH = {
   'Web: ship it': 'เว็บ: ปล่อยขึ้นจริง',
   'How the web works': 'เว็บทำงานอย่างไร',
   'HTML, CSS and JavaScript': 'HTML, CSS และ JavaScript',
+  'Web: design': 'เว็บ: การออกแบบ',
+  'UI and UX design': 'การออกแบบ UI และ UX',
   'Choosing a tech stack': 'เลือก tech stack',
   'Backend and APIs': 'Backend และ API',
   'Databases': 'ฐานข้อมูล',
