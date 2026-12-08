@@ -183,6 +183,173 @@ costcompare
 
 Plain gradient descent uses only the slope under your feet. Optimizers also remember where you have been. **Momentum** keeps rolling in a steady direction, like a heavy ball. **RMSprop** divides each step by how big that weight's recent slopes were, so steep, jumpy directions slow down and gentle ones speed up. **Adam** does both, and it is the usual default: start with Adam and a learning rate of 0.001.
 
+### Why plain steps struggle
+
+Picture a long, narrow valley. The walls are steep and the floor slopes gently toward the goal.
+
+| Problem | What plain SGD does |
+|---|---|
+| Steep direction | Bounces from wall to wall |
+| Gentle direction | Crawls toward the goal |
+| Noisy mini-batches | Each step points a slightly different way |
+| Flat patch or saddle | The slope is nearly zero, so it almost stops |
+| One learning rate for every weight | Too big for some weights and too small for others |
+
+Optimizers fix this with two kinds of memory: **which way** the slopes have been pointing, and **how big** they have been.
+
+### Notation
+
+| Symbol | Meaning |
+|---|---|
+| `w` | A weight being learned |
+| `g` | The gradient of the cost for that weight, on this mini-batch |
+| `t` | The step number: 1, 2, 3 and so on |
+| `α` (alpha) | The learning rate |
+| `m` | Running average of the gradient: the direction |
+| `v` | Running average of the squared gradient: the size |
+| `β₁`, `β₂` (beta) | How much of the old memory to keep, between 0 and 1 |
+| `ε` (epsilon) | A tiny number that stops division by zero |
+
+Plain SGD is just this:
+
+```math
+w ← w − α · g
+```
+
+> [!more] The running average behind all of them
+> Keep most of the old value and mix in a little of the new one:
+>
+> ```math
+> average ← β · average + (1 − β) · new value
+> ```
+>
+> With `β = 0.9` it remembers roughly the last 10 values. With `β = 0.999` it remembers roughly the last 1000. A rough rule is `1 / (1 − β)`.
+
+> [!more] Momentum and Nesterov: remember the direction
+> ```math
+> v ← β · v + g
+> w ← w − α · v
+> ```
+>
+> Here `v` means velocity. (Adam below uses the letter `v` for something else.) Slopes that keep pointing the same way add up, so the ball speeds up. Slopes that flip from side to side cancel, so the bouncing calms down. If the gradient stayed the same and `β = 0.9`, the steps would grow toward 10 times a plain step.
+>
+> **Nesterov momentum** looks slightly ahead, to where the ball is about to be, and takes the slope there. It can correct an overshoot sooner.
+
+> [!more] AdaGrad and RMSProp: a step size for every weight
+> ### AdaGrad: a different step for every weight
+>
+> ```math
+> G ← G + g²
+> w ← w − α · g / (√G + ε)
+> ```
+>
+> A weight with large gradients gets smaller steps. A weight that rarely gets a gradient keeps larger ones, which helps with rare words in text. The weakness: `G` only grows, so the steps keep shrinking and learning can stall.
+>
+> ### RMSProp: forget old sizes
+>
+> ```math
+> v ← β · v + (1 − β) · g²
+> w ← w − α · g / (√v + ε)
+> ```
+>
+> It swaps AdaGrad's ever-growing sum for a running average, so the step size can recover.
+
+### Adam: direction and size together
+
+Adam stands for adaptive moment estimation. Each step has three stages: update the two memories, correct them, then move.
+
+```math
+m ← β₁ · m + (1 − β₁) · g
+v ← β₂ · v + (1 − β₂) · g²
+m̂ = m / (1 − β₁ᵗ)
+v̂ = v / (1 − β₂ᵗ)
+w ← w − α · m̂ / (√v̂ + ε)
+```
+
+The last line is the one to remember:
+
+```math
+w ← w − α · m̂ / (√v̂ + ε)
+```
+
+| Part | Job |
+|---|---|
+| `m̂` | Which way to go, smoothed like momentum |
+| `√v̂` | How big this weight's gradients usually are |
+| `m̂ / √v̂` | A direction with the size evened out, often close to between −1 and 1 |
+| `α` | How far to move |
+| `ε` | Added to the bottom so it is never zero |
+
+> [!warn] `ε` is **added** to the square root, not multiplied. `√v̂ × ε` would be a tiny number on the bottom and the step would explode.
+
+Usual starting values: `α = 0.001`, `β₁ = 0.9`, `β₂ = 0.999`, `ε = 1e-8`.
+
+> [!more] Bias correction, and one Adam step by hand
+> ### Why the hats: bias correction
+>
+> `m` and `v` start at zero, so in the first steps they are too small. Dividing by `1 − βᵗ` scales them back up. As `t` grows, `βᵗ` goes to zero and the correction fades away.
+>
+> ### One Adam step by hand
+>
+> First step (`t = 1`) with gradient `g = 4`:
+>
+> ```math
+> m = 0.9 · 0 + 0.1 · 4  = 0.4
+> v = 0.999 · 0 + 0.001 · 16 = 0.016
+> m̂ = 0.4 / 0.1 = 4
+> v̂ = 0.016 / 0.001 = 16
+> step = 0.001 · 4 / (√16 + 1e-8) ≈ 0.001
+> ```
+>
+> Now try `g = 0.01`. Then `m̂ = 0.01` and `√v̂ = 0.01`, and the step is still about `0.001`. A gradient 400 times smaller moves the weight the same distance. That is the main idea of Adam.
+>
+> Without bias correction the first step would be `0.001 · 0.4 / √0.016`, about `0.0032`, more than three times too big.
+
+> [!more] AdamW: weight decay done cleanly
+> Weight decay pulls weights gently toward zero to reduce overfitting. Adding it to the gradient inside Adam gets it divided by `√v̂`, so different weights decay by different amounts. **AdamW** applies it separately (`λ` is the decay strength):
+>
+> ```math
+> w ← w − α · ( m̂ / (√v̂ + ε) + λ · w )
+> ```
+
+> [!more] Learning rate schedules
+> The best learning rate changes during training.
+>
+> | Schedule | What happens | Why |
+> |---|---|---|
+> | Constant | Never changes | Simple first try |
+> | Step decay | Cut every so many epochs | Big moves first, fine tuning later |
+> | Cosine | Falls smoothly like half a wave | Popular for vision and language models |
+> | Warmup | Starts small and rises for the first steps | Avoids wild early steps, common for Transformers |
+> | Reduce on plateau | Cut when the validation loss stops improving | Reacts to what actually happens |
+
+### Which one to choose
+
+| Situation | Start with |
+|---|---|
+| First try on almost anything | Adam, `α = 0.001` |
+| Transformers | AdamW with warmup |
+| Image classifier where you can tune | SGD with momentum 0.9 and a schedule |
+| Sparse features such as rare words | Adam |
+
+If the loss jumps around or becomes `nan`, lower the learning rate first. If it falls very slowly and smoothly, try a higher one. Change one thing at a time.
+
+> [!more] In PyTorch
+> ```python
+> import torch
+>
+> opt = torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9)
+> opt = torch.optim.RMSprop(model.parameters(), lr=0.001)
+> opt = torch.optim.Adam(model.parameters(), lr=0.001, betas=(0.9, 0.999), eps=1e-8)
+> opt = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.01)
+>
+> # one training step, with whichever one you picked
+> opt.zero_grad()
+> loss = loss_fn(model(x), y)
+> loss.backward()
+> opt.step()
+> ```
+
 > [!more] Math: the update rules, and when to use which
 > Here `g` is the gradient and `lr` is the learning rate.
 >
