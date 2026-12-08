@@ -45,6 +45,22 @@ window.TH_WORK = {
    "สองตาราง ตารางแรกแสดงของแต่ละ config: จำนวน epoch ที่ใช้ถึง 85% (หรือ '>200' ถ้าไม่ถึง) validation accuracy สุดท้าย และวินาทีเฉลี่ยต่อ epoch ตารางที่สองพิมพ์ accuracy และเวลารวมทุก 10 epoch ของแต่ละ config"
   ]
  },
+ "ai-development/week5.py": {
+   "note": "เปรียบเทียบ SGD, Momentum และ Adam",
+   "about": "การทดลองที่เขียน SGD, Momentum และ Adam เองด้วย NumPy แล้วเปรียบเทียบที่ learning rate สามค่า บน network MNIST เดียวกัน",
+   "does": [
+     "ค่าตั้งของการทดลอง: network 2x100, learning rate สามค่า (0.001, 0.01, 0.1), batch size 32, 100 epoch และเป้า accuracy 90% ตรวจทุก 50 step ตั้ง matplotlib เป็น Agg เพื่อ save กราฟลงไฟล์โดยไม่เปิดหน้าต่าง",
+     "SGD กฎธรรมดา: weight ทุกตัวขยับสวน gradient เป็นระยะ alpha คูณ gradient ใช้ p -= เพื่อแก้ array ที่เดิม network จึงเห็นค่าใหม่",
+     "Momentum เก็บความเร็ว v ของทุก weight: v = beta * v + g แล้ว weight ขยับ alpha * v โดย beta เป็น 0.9 gradient ที่ชี้ทางเดิมจะสะสมกัน",
+     "Adam เก็บความจำสองตัว คือ m (ค่าเฉลี่ย gradient) และ v (ค่าเฉลี่ย gradient ยกกำลังสอง) แก้ค่าที่เริ่มจากศูนย์ทั้งสอง แล้วขยับ alpha * m_hat / (sqrt(v_hat) + eps) โดย eps ถูกบวกในตัวส่วนเพื่อไม่ให้เป็นศูนย์ OPTIMIZERS จับคู่ชื่อกับ class",
+     "hidden layer ใช้ sigmoid โดยตัด input ให้อยู่ใน -50..50 เพื่อไม่ให้ exp ล้น softmax เปลี่ยนคะแนนสิบตัวให้เป็นความน่าจะเป็น",
+     "NeuralNet สร้าง layer ด้วย weight สุ่มแบบ float32 ระหว่าง -0.5 ถึง 0.5 forward_prop คืน activation ทุกชั้น back_prop คืน loss ของ batch และ gradient โดยไม่แก้ weight จึงใช้กับ optimizer ตัวไหนก็ได้ accuracy เทียบ output ที่มากสุดกับ label",
+     "fit สับข้อมูลทุก epoch แต่ละ batch หา gradient แล้วเรียก optimizer.step จับเวลาเฉพาะการ train ทุก 50 step บันทึก loss เฉลี่ย และจด step แรกที่ validation accuracy ถึง 90% พิมพ์หนึ่งบรรทัดทุก 5 epoch",
+     "check_optimizers ก้าวหนึ่งครั้งจาก w = 1 ด้วย gradient 2 และ alpha 0.1 ซึ่งรู้คำตอบที่ถูก: 0.8 สำหรับ SGD และ Momentum, 0.9 สำหรับ Adam print_table พิมพ์ตารางโดยแถวเป็น optimizer และคอลัมน์เป็น learning rate",
+     "main ตรวจ optimizer ก่อน โหลด MNIST จาก train.csv ปรับ pixel เป็น 0..1 และกันไว้ 10% สำหรับ validation train ครบเก้าคู่ด้วย random seed เดียวกัน แล้วพิมพ์สี่ตาราง: accuracy, step ที่ถึง 90%, วินาทีที่ถึง 90% และเวลา train รวม",
+     "วาดหนึ่งช่องต่อหนึ่ง learning rate มีเส้น training loss ของแต่ละ optimizer บนสเกล log แล้ว save เป็น week5_loss.png ข้างไฟล์ script"
+   ]
+ },
  "ai-development/activation_week3.py": {
   "note": "เปรียบเทียบ ReLU, sigmoid และ tanh",
   "about": "การทดลองเปรียบเทียบ ReLU, sigmoid และ tanh ในฐานะ activation function ของ network เดียวกัน",

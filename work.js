@@ -744,6 +744,47 @@ const WORK = {
       ],
       "outs": []
     },
+    {
+      "file": "week5.py",
+      "title": "Optimizers: SGD, Momentum, Adam",
+      "cutLines": [
+        21,
+        30,
+        42,
+        63,
+        72,
+        106,
+        135,
+        150,
+        175
+      ],
+      "labels": [
+        "Imports and settings",
+        "SGD",
+        "Momentum",
+        "Adam",
+        "sigmoid and softmax",
+        "Network and backpropagation",
+        "Training loop",
+        "Self-check and tables",
+        "main: run every pair",
+        "Loss curves graph"
+      ],
+      "note": "SGD, Momentum and Adam compared.",
+      "does": [
+        "The settings for the experiment: a 2x100 network, three learning rates (0.001, 0.01, 0.1), batch size 32, 100 epochs and a 90% target accuracy, checked every 50 steps. matplotlib is set to Agg so the graph is saved to a file without opening a window.",
+        "SGD, the plain rule: each weight moves against its gradient by alpha times the gradient. p -= changes the array in place, so the network sees the new value.",
+        "Momentum keeps a velocity v for every weight: v = beta * v + g, then the weight moves by alpha * v. beta is 0.9. Gradients that keep pointing the same way add up.",
+        "Adam keeps two memories, m (average gradient) and v (average squared gradient), corrects both for starting at zero, then moves by alpha * m_hat / (sqrt(v_hat) + eps). eps is added under the division so it is never zero. OPTIMIZERS maps each name to its class.",
+        "sigmoid is used by the hidden layers, with the input clipped to -50..50 so exp cannot overflow. softmax turns the ten output scores into probabilities.",
+        "NeuralNet builds the layers with random float32 weights between -0.5 and 0.5. forward_prop returns every activation. back_prop returns the batch loss and the gradients without changing any weight, so any optimizer can do the update. accuracy compares the largest output with the label.",
+        "fit shuffles every epoch, and for each batch gets the gradients and calls optimizer.step. Only training is timed. Every 50 steps it records the average loss and notes the first step that reaches 90% validation accuracy. It prints a line every 5 epochs.",
+        "check_optimizers takes one step from w = 1 with gradient 2 and alpha 0.1, where the right answer is known: 0.8 for SGD and Momentum, 0.9 for Adam. print_table prints one grid with optimizers as rows and learning rates as columns.",
+        "main runs the check, loads MNIST from train.csv, scales pixels to 0..1 and holds out 10% for validation. It trains all nine pairs with the same random seed, then prints four tables: accuracy, steps to reach 90%, seconds to reach 90% and total training time.",
+        "Draws one panel per learning rate with a training loss curve for each optimizer, on a log scale, and saves it as week5_loss.png beside the script."
+      ],
+      "outs": []
+    },
   ],
   'circuits-arduino-gpio/led-blink-and-active-levels': [
     {
@@ -1070,6 +1111,7 @@ const ABOUT = {
   "ai-development/MLP_train_week2.py": "A neural network built with only NumPy and trained on the MNIST digits. Every part of the training loop is written by hand.",
   "ai-development/layer_week3.py": "An experiment that compares six networks, with 1, 2 or 3 hidden layers of 10 or 100 nodes each, on the same MNIST data.",
   "ai-development/week4.py": "An experiment that tries four learning rates against three batch sizes on the same two-layer MNIST network.",
+  "ai-development/week5.py": "An experiment that writes SGD, Momentum and Adam by hand in NumPy and compares them at three learning rates on the same MNIST network.",
   "ai-development/activation_week3.py": "An experiment that compares ReLU, sigmoid and tanh as the activation function of the same network.",
   "circuits-arduino-gpio/digital.ino": "Two LEDs wired differently, one active high and one active low, driven by digitalWrite. It shows why the wiring changes the code.",
   "circuits-arduino-gpio/fade.ino": "Fades three LEDs with analogWrite. It shows PWM on an Arduino, where a number from 0 to 255 sets the brightness.",
