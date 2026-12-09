@@ -990,7 +990,7 @@ const widgets = {
   openhousepins(el) {
     widgets.gpiopins(el, {
       tab: 'Used on the robot', row: 'On this robot', none: 'Not used by the robot', start: 2,
-      i2c: 'The two wires of the I2C bus. The robot does not use them.',
+      i2c: 'Normally the I2C bus. On the robot these two pins carry ultrasonic 2 (right), so I2C must stay off.',
       used: {
         2: '5V split to all 3 ultrasonic VCC',
         4: '5V into the Pi from the voltage adapter', 6: 'ground from the voltage adapter',
@@ -998,9 +998,9 @@ const widgets = {
         36: 'left driver IN1', 32: 'left driver IN2', 28: 'left driver IN3', 26: 'left driver IN4',
         24: 'right driver ENA (rear right speed)', 22: 'right driver ENB (front right speed)',
         18: 'right driver IN1', 16: 'right driver IN2', 12: 'right driver IN3', 10: 'right driver IN4',
-        19: 'front sensor TRIG', 21: 'front sensor ECHO, through a voltage divider',
-        29: 'left sensor TRIG (proposed)', 31: 'left sensor ECHO (proposed), through a divider',
-        33: 'right sensor TRIG (proposed)', 35: 'right sensor ECHO (proposed), through a divider',
+        19: 'ultrasonic 1 (front) TRIG', 21: 'ultrasonic 1 (front) ECHO, through a divider',
+        3: 'ultrasonic 2 (right) TRIG', 5: 'ultrasonic 2 (right) ECHO, through a divider',
+        13: 'ultrasonic 3 (left) TRIG', 11: 'ultrasonic 3 (left) ECHO, through a divider',
       },
     });
   },

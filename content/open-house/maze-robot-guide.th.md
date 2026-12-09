@@ -15,7 +15,7 @@ summary: วิธีจัดกิจกรรม Open House 2026: หุ่�
 | คะแนน | เวลาที่ใช้ขับ แสดงตอนออกโปรแกรม |
 | ไม่ใช้ | กล้อง และการขับอัตโนมัติ |
 
-> [!warn] **แผนกับ code ปัจจุบันยังต่างกัน** แผนคือใช้ sensor **สามตัว**: หน้า ซ้าย ขวา แต่ code ใน repository ตอนนี้อ่าน sensor หน้า**ตัวเดียว** ส่วนสาม sensor ด้านล่างยังต้องทำและทดสอบ
+> [!warn] **แผนกับ code ปัจจุบันยังต่างกัน** แผนคือใช้ sensor **สามตัว**: 1 หน้า 2 ขวา 3 ซ้าย แต่ code ใน repository ตอนนี้อ่าน sensor หน้า**ตัวเดียว** ส่วนสาม sensor ด้านล่างยังต้องทำและทดสอบ
 
 ## ตัวหุ่น
 
@@ -26,7 +26,7 @@ summary: วิธีจัดกิจกรรม Open House 2026: หุ่�
 | Raspberry Pi 4 | รันโปรแกรม Python |
 | บอร์ดขับ motor 2 ตัว (แบบ L298N) | ข้างละตัว |
 | DC motor 4 ตัวพร้อมล้อ mecanum | เคลื่อนที่ได้ทุกทิศ |
-| ultrasonic HC-SR04 | ตอนนี้ 1 ตัว แผนคือ 3 ตัว |
+| ultrasonic HC-SR04 | ใน code 1 ตัว ติดตั้งแล้ว 3 ตัว |
 | battery pack lithium-ion 2S | จ่ายไฟ |
 
 ```
@@ -95,13 +95,15 @@ GND: battery (−), adapter, Pi and both drivers all joined
 
 | Sensor | TRIG | ECHO | สถานะ |
 |---|---|---|---|
-| หน้า | 10 | 9 | อยู่ใน code แล้ว |
-| ซ้าย | 5 | 6 | เสนอไว้ ยังไม่ต่อ |
-| ขวา | 13 | 19 | เสนอไว้ ยังไม่ต่อ |
+| Ultrasonic 1 หน้า | 10 | 9 | อยู่ใน code แล้ว |
+| Ultrasonic 2 ขวา | 2 | 3 | เลือกแล้ว ยังไม่อยู่ใน code |
+| Ultrasonic 3 ซ้าย | 27 | 17 | เลือกแล้ว ยังไม่อยู่ใน code |
 
 ต่อ ground ทั้งหมดเข้าด้วยกัน: Pi บอร์ด motor ทั้งสอง และ sensor ทุกตัว
 
 > [!warn] **ป้องกัน Pi จากขา ECHO** HC-SR04 ที่ใช้ไฟ 5 V จะส่ง 5 V กลับมา แต่ขาของ Pi รับได้แค่ 3.3 V ให้ใส่ voltage divider ที่สาย ECHO ทุกเส้น (เช่น 1 kΩ จาก ECHO ไปที่ขา และ 2 kΩ จากขาลง ground) ตรวจหุ่นก่อนจ่ายไฟ แม้ sensor หน้าจะเคยใช้ได้
+
+> [!warn] **GPIO 2 และ GPIO 3 พิเศษ** สองขานี้คือขา I2C และบน Pi มี pull-up 1.8 kΩ ต่อไป 3.3 V ติดตั้งไว้แล้ว ถ้าใช้ divider 1 kΩ กับ 2 kΩ ตอน ECHO เป็น LOW จะอ่านได้ราว 0.9 V ใกล้ขีดจำกัด LOW ของ Pi อ่านค่าจึงอาจพลาด ที่ ECHO (GPIO 3) ให้ใช้ divider ที่เล็กลง เช่น 330 Ω จาก ECHO ไปที่ขา และ 680 Ω จากขาลง ground (ราว 0.4 V ตอน LOW และ 3.4 V ตอน HIGH ได้จากการคำนวณ ยังไม่ได้วัด) ปิด I2C ใน `raspi-config` ไว้ และทดสอบ sensor ตัวนี้ก่อน
 
 ### ขาเหล่านั้นอยู่ตรงไหนบน Pi
 
@@ -122,9 +124,9 @@ openhousepins
 
 | Sensor | GPIO TRIG | ขา header | GPIO ECHO | ขา header |
 |---|---|---|---|---|
-| หน้า | GPIO 10 | **19** | GPIO 9 | **21** |
-| ซ้าย (เสนอไว้) | GPIO 5 | **29** | GPIO 6 | **31** |
-| ขวา (เสนอไว้) | GPIO 13 | **33** | GPIO 19 | **35** |
+| Ultrasonic 1 หน้า | GPIO 10 | **19** | GPIO 9 | **21** |
+| Ultrasonic 2 ขวา | GPIO 2 | **3** | GPIO 3 | **5** |
+| Ultrasonic 3 ซ้าย | GPIO 27 | **13** | GPIO 17 | **11** |
 
 ground อยู่ที่ขา header 6, 9, 14, 20, 25, 30, 34 และ 39 ส่วน 5V อยู่ขา 2 และ 4
 
@@ -293,7 +295,7 @@ WHEEL_TRIM = {"fl": 0.9, "fr": 0.9, "rl": 1.0, "rr": 1.0}           # line 43
 
 ล้อจะหมุนต่อจนกว่าจะกด `Space` หรือคำสั่งอื่น code **ไม่ได้**หยุดหุ่นให้ก่อนชนผนัง
 
-## อ่าน sensor สามตัว (แผน)
+## อ่าน sensor สามตัว (ยังไม่อยู่ใน repository)
 
 ยิงทีละตัวและเว้นช่วงสั้นๆ sensor ตัวหนึ่งจะได้ไม่ได้ยิน echo ของอีกตัว
 
@@ -301,7 +303,7 @@ WHEEL_TRIM = {"fl": 0.9, "fr": 0.9, "rl": 1.0, "rr": 1.0}           # line 43
 import time
 import RPi.GPIO as GPIO
 
-SENSORS = {"front": (10, 9), "left": (5, 6), "right": (13, 19)}   # (TRIG, ECHO)
+SENSORS = {"front": (10, 9), "right": (2, 3), "left": (27, 17)}   # (TRIG, ECHO)
 
 GPIO.setmode(GPIO.BCM)
 for trig, echo in SENSORS.values():
