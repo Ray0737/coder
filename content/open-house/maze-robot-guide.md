@@ -142,7 +142,7 @@ header pin 2 (5V) ──── one wire ───┬──> VCC  front sensor
 
 - Solder with the power **off**, and cover every joint with heat shrink so it cannot touch another pin
 - Check with a multimeter that 5V and GND are not shorted before switching on
-- Each sensor also needs **GND** back to the Pi
+- Each sensor also needs **GND** back to the Pi. One ground pin each: ultrasonic 1 (front) uses header pin 9, ultrasonic 2 (right) pin 14 and ultrasonic 3 (left) pin 20
 - Each sensor still needs its **own** voltage divider on ECHO. Do not join the three ECHO wires
 - Pin 4 is already used: it brings power into the Pi. Do not move it. Because the Pi is fed through the header, set the adapter to 5.0 to 5.1 V before connecting
 

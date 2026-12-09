@@ -993,7 +993,7 @@ const widgets = {
       i2c: 'Normally the I2C bus. On the robot these two pins carry ultrasonic 2 (right), so I2C must stay off.',
       used: {
         2: '5V split to all 3 ultrasonic VCC',
-        4: '5V into the Pi from the voltage adapter', 6: 'ground from the voltage adapter',
+        4: '5V into the Pi from the voltage adapter', 6: 'ground from the voltage adapter', 9: 'GND for ultrasonic 1 (front)', 14: 'GND for ultrasonic 2 (right)', 20: 'GND for ultrasonic 3 (left)',
         40: 'left driver ENA (front left speed)', 38: 'left driver ENB (rear left speed)',
         36: 'left driver IN1', 32: 'left driver IN2', 28: 'left driver IN3', 26: 'left driver IN4',
         24: 'right driver ENA (rear right speed)', 22: 'right driver ENB (front right speed)',
