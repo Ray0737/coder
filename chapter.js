@@ -957,18 +957,20 @@ const widgets = {
     el._reset = () => { at = 'gpio'; draw(); }; draw();
   },
   // the 40-pin GPIO header: hover or click a pin for its job; pins used in this course are outlined
-  gpiopins(el) {
+  gpiopins(el, use) {
     const L = { 1: ['3V3', 'pwr3'], 2: ['5V', 'pwr5'], 3: ['GPIO2', 'i2c', 'I2C1 SDA'], 4: ['5V', 'pwr5'], 5: ['GPIO3', 'i2c', 'I2C1 SCL'], 6: ['GND', 'gnd'], 7: ['GPIO4', 'gpio'], 8: ['GPIO14', 'gpio', 'UART TXD'], 9: ['GND', 'gnd'], 10: ['GPIO15', 'gpio', 'UART RXD'], 11: ['GPIO17', 'gpio'], 12: ['GPIO18', 'pwm', 'hardware PWM'], 13: ['GPIO27', 'gpio'], 14: ['GND', 'gnd'], 15: ['GPIO22', 'gpio'], 16: ['GPIO23', 'gpio'], 17: ['3V3', 'pwr3'], 18: ['GPIO24', 'gpio'], 19: ['GPIO10', 'gpio', 'SPI MOSI'], 20: ['GND', 'gnd'], 21: ['GPIO9', 'gpio', 'SPI MISO'], 22: ['GPIO25', 'gpio'], 23: ['GPIO11', 'gpio', 'SPI SCLK'], 24: ['GPIO8', 'gpio', 'SPI CE0'], 25: ['GND', 'gnd'], 26: ['GPIO7', 'gpio', 'SPI CE1'], 27: ['GPIO0', 'gpio', 'ID EEPROM'], 28: ['GPIO1', 'gpio', 'ID EEPROM'], 29: ['GPIO5', 'gpio'], 30: ['GND', 'gnd'], 31: ['GPIO6', 'gpio'], 32: ['GPIO12', 'pwm', 'hardware PWM'], 33: ['GPIO13', 'pwm', 'hardware PWM'], 34: ['GND', 'gnd'], 35: ['GPIO19', 'pwm', 'hardware PWM'], 36: ['GPIO16', 'gpio'], 37: ['GPIO26', 'gpio'], 38: ['GPIO20', 'gpio'], 39: ['GND', 'gnd'], 40: ['GPIO21', 'gpio'] };
     const used = { 2: '5V for the servo, HC-SR04 and LCD', 4: '5V (a second 5V pin)', 3: 'LCD SDA (w7a, w7b)', 5: 'LCD SCL (w7a, w7b)', 6: 'a ground for sensors and the LCD', 12: 'LED (w2a, w3a), motor IN1 (w5), servo signal (w6)', 33: 'PWM LED (w2b), motor ENA (w5), one of the 5 LEDs', 32: 'motor IN2 (w5)', 16: 'button 1 (w3), HC-SR04 Trig (w4)', 18: 'button 2 (w3), HC-SR04 Echo (w4)', 29: 'LED chain (w3b, w4b)', 31: 'LED chain (w3b, w4b)', 35: 'LED chain (w3b, w4b), forward button (w5a)', 37: 'LED chain (w3b, w4b), backward button (w5a)' };
+    // another page can pass its own wiring; the course wiring above is the default
+    const u = use || { tab: 'Used in the course', row: 'In this course', none: 'Not used by the course scripts', start: 12, used };
     const col = { pwr3: 'peach', pwr5: 'red', gnd: 'o0', gpio: 'blue', pwm: 'mauve', i2c: 'teal' };
     el.innerHTML = `<p class="wgt">Try it: click a pin</p>
-      <div class="wgrow" id="w-gp-tabs">${['All', 'Used in the course', 'Power and ground', 'Special'].map((n, i) => `<button type="button" class="seg2${i ? '' : ' on'}" data-k="${n}">${n}</button>`).join('')}</div>
+      <div class="wgrow" id="w-gp-tabs">${['All', u.tab, 'Power and ground', 'Special'].map((n, i) => `<button type="button" class="seg2${i ? '' : ' on'}" data-k="${n}">${n}</button>`).join('')}</div>
       <div class="gph"><div class="gpl" id="w-gp"></div><div class="gpd" id="w-gp-d"></div></div>`;
-    let at = 12, tab = 'All';
+    let at = u.start, tab = 'All';
     const draw = () => {
       $$('#w-gp-tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === tab));
-      const show = n => { const t = L[n][1]; return tab === 'All' || (tab === 'Used in the course' && used[n]) || (tab === 'Power and ground' && /pwr|gnd/.test(t)) || (tab === 'Special' && /pwm|i2c/.test(t) || (tab === 'Special' && L[n][2])); };
-      const cell = n => `<button type="button" class="gpp${n === at ? ' sel' : ''}${used[n] ? ' used' : ''}" data-n="${n}" style="--c:var(--${col[L[n][1]]});opacity:${show(n) ? 1 : .22}"><i>${n}</i>${L[n][0]}</button>`;
+      const show = n => { const t = L[n][1]; return tab === 'All' || (tab === u.tab && u.used[n]) || (tab === 'Power and ground' && /pwr|gnd/.test(t)) || (tab === 'Special' && /pwm|i2c/.test(t) || (tab === 'Special' && L[n][2])); };
+      const cell = n => `<button type="button" class="gpp${n === at ? ' sel' : ''}${u.used[n] ? ' used' : ''}" data-n="${n}" style="--c:var(--${col[L[n][1]]});opacity:${show(n) ? 1 : .22}"><i>${n}</i>${L[n][0]}</button>`;
       let h = ''; for (let n = 1; n < 40; n += 2) h += cell(n) + cell(n + 1);
       $('#w-gp').innerHTML = h;
       const [name, t, fn] = L[at];
@@ -976,13 +978,31 @@ const widgets = {
       const KIND = { pwr3: 'Power, 3.3 volts', pwr5: 'Power, 5 volts', gnd: 'Ground, 0 volts', gpio: 'General input / output', pwm: 'General input / output', i2c: 'I2C bus (fixed, not general GPIO)' };
       const DESC = { pwr3: 'A 3.3 volt power pin.', pwr5: 'A 5 volt power pin, straight from the supply.', gnd: 'Ground. Connect the grounds of all parts together.', gpio: 'You can set it HIGH or LOW, or read it.', pwm: 'You can set it HIGH or LOW, or read it, and it can also make hardware PWM.', i2c: 'The two wires of the I2C bus, used by the LCD.' };
       const isGpio = /GPIO/.test(name), row = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
-      $('#w-gp-d').innerHTML = `<div class="gh"><b>${name}</b></div><p>${DESC[t]}</p>
-        <div class="hwt">${row('Physical pin', at)}${isGpio ? row('BCM number', name.slice(4)) : ''}${row('Kind', KIND[t])}${isGpio ? row('Hardware PWM', t === 'pwm' ? '<em class="yes">Yes</em>' : 'No') : ''}${fn && fn !== 'hardware PWM' ? row('Also used for', fn) : ''}${row('In this course', used[at] || 'Not used by the course scripts')}</div>
+      $('#w-gp-d').innerHTML = `<div class="gh"><b>${name}</b></div><p>${(t === 'i2c' && u.i2c) || DESC[t]}</p>
+        <div class="hwt">${row('Physical pin', at)}${isGpio ? row('BCM number', name.slice(4)) : ''}${row('Kind', KIND[t])}${isGpio ? row('Hardware PWM', t === 'pwm' ? '<em class="yes">Yes</em>' : 'No') : ''}${fn && fn !== 'hardware PWM' ? row('Also used for', fn) : ''}${row(u.row, u.used[at] || u.none)}</div>
         <p class="hwn">${icon('info')}Hardware PWM pins: GPIO12, GPIO13, GPIO18 and GPIO19 (physical pins 32, 33, 12 and 35). They are the mauve ones.</p>`;
     };
     $('#w-gp').onclick = e => { const b = e.target.closest('.gpp'); if (b) { at = +b.dataset.n; draw(); } };
     $('#w-gp-tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.k; draw(); } };
-    el._reset = () => { at = 12; tab = 'All'; draw(); }; draw();
+    el._reset = () => { at = u.start; tab = 'All'; draw(); }; draw();
+  },
+  // the same header, showing what the Open House robot has on each pin
+  openhousepins(el) {
+    widgets.gpiopins(el, {
+      tab: 'Used on the robot', row: 'On this robot', none: 'Not used by the robot', start: 2,
+      i2c: 'The two wires of the I2C bus. The robot does not use them.',
+      used: {
+        2: '5V split to all 3 ultrasonic VCC',
+        4: '5V into the Pi from the voltage adapter', 6: 'ground from the voltage adapter',
+        40: 'left driver ENA (front left speed)', 38: 'left driver ENB (rear left speed)',
+        36: 'left driver IN1', 32: 'left driver IN2', 28: 'left driver IN3', 26: 'left driver IN4',
+        24: 'right driver ENA (rear right speed)', 22: 'right driver ENB (front right speed)',
+        18: 'right driver IN1', 16: 'right driver IN2', 12: 'right driver IN3', 10: 'right driver IN4',
+        19: 'front sensor TRIG', 21: 'front sensor ECHO, through a voltage divider',
+        29: 'left sensor TRIG (proposed)', 31: 'left sensor ECHO (proposed), through a divider',
+        33: 'right sensor TRIG (proposed)', 35: 'right sensor ECHO (proposed), through a divider',
+      },
+    });
   },
   // H-bridge: two direction inputs and one enable pin decide what the motor does
   hbridge(el) {
