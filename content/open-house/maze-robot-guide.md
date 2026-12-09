@@ -96,14 +96,14 @@ Pin numbers are **BCM** numbers, not positions on the header.
 | Sensor | TRIG | ECHO | Status |
 |---|---|---|---|
 | Ultrasonic 1, front | 10 | 9 | In the code now |
-| Ultrasonic 2, right | 2 | 3 | Chosen, not in the code yet |
+| Ultrasonic 2, right | 3 | 2 | Chosen, not in the code yet |
 | Ultrasonic 3, left | 27 | 17 | Chosen, not in the code yet |
 
 Join all grounds: Pi, both motor boards and every sensor.
 
 > [!warn] **Protect the Pi from the ECHO pin.** An HC-SR04 powered by 5 V sends 5 V back, and Pi pins take only 3.3 V. Put a voltage divider on every ECHO wire (for example 1 kΩ from ECHO to the pin, and 2 kΩ from the pin to ground). Check the robot before powering it, even if the front sensor has worked so far.
 
-> [!warn] **GPIO 2 and GPIO 3 are special.** They are the I2C pins, and the Pi has 1.8 kΩ pull-up resistors to 3.3 V fixed on them. With the 1 kΩ and 2 kΩ divider, a LOW on ECHO then reads about 0.9 V, which is close to the Pi's LOW limit, so readings can fail. On ECHO (GPIO 3) use a smaller divider, for example 330 Ω from ECHO to the pin and 680 Ω from the pin to ground (about 0.4 V LOW and 3.4 V HIGH, calculated, not measured). Keep I2C turned off in `raspi-config`. Test this sensor first.
+> [!warn] **GPIO 2 and GPIO 3 are special.** They are the I2C pins, and the Pi has 1.8 kΩ pull-up resistors to 3.3 V fixed on them. With the 1 kΩ and 2 kΩ divider, a LOW on ECHO then reads about 0.9 V, which is close to the Pi's LOW limit, so readings can fail. On ECHO (GPIO 2) use a smaller divider, for example 330 Ω from ECHO to the pin and 680 Ω from the pin to ground (about 0.4 V LOW and 3.4 V HIGH, calculated, not measured). Keep I2C turned off in `raspi-config`. Test this sensor first.
 
 ### Where those pins are on the Pi
 
@@ -125,7 +125,7 @@ openhousepins
 | Sensor | TRIG GPIO | Header pin | ECHO GPIO | Header pin |
 |---|---|---|---|---|
 | Ultrasonic 1, front | GPIO 10 | **19** | GPIO 9 | **21** |
-| Ultrasonic 2, right | GPIO 2 | **3** | GPIO 3 | **5** |
+| Ultrasonic 2, right | GPIO 3 | **5** | GPIO 2 | **3** |
 | Ultrasonic 3, left | GPIO 27 | **13** | GPIO 17 | **11** |
 
 Ground is on header pins 6, 9, 14, 20, 25, 30, 34 and 39. 5V is on pins 2 and 4.
@@ -303,7 +303,7 @@ Fire them one at a time with a short gap, so one sensor does not hear another's 
 import time
 import RPi.GPIO as GPIO
 
-SENSORS = {"front": (10, 9), "right": (2, 3), "left": (27, 17)}   # (TRIG, ECHO)
+SENSORS = {"front": (10, 9), "right": (3, 2), "left": (27, 17)}   # (TRIG, ECHO)
 
 GPIO.setmode(GPIO.BCM)
 for trig, echo in SENSORS.values():

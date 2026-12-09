@@ -96,14 +96,14 @@ GND: battery (−), adapter, Pi and both drivers all joined
 | Sensor | TRIG | ECHO | สถานะ |
 |---|---|---|---|
 | Ultrasonic 1 หน้า | 10 | 9 | อยู่ใน code แล้ว |
-| Ultrasonic 2 ขวา | 2 | 3 | เลือกแล้ว ยังไม่อยู่ใน code |
+| Ultrasonic 2 ขวา | 3 | 2 | เลือกแล้ว ยังไม่อยู่ใน code |
 | Ultrasonic 3 ซ้าย | 27 | 17 | เลือกแล้ว ยังไม่อยู่ใน code |
 
 ต่อ ground ทั้งหมดเข้าด้วยกัน: Pi บอร์ด motor ทั้งสอง และ sensor ทุกตัว
 
 > [!warn] **ป้องกัน Pi จากขา ECHO** HC-SR04 ที่ใช้ไฟ 5 V จะส่ง 5 V กลับมา แต่ขาของ Pi รับได้แค่ 3.3 V ให้ใส่ voltage divider ที่สาย ECHO ทุกเส้น (เช่น 1 kΩ จาก ECHO ไปที่ขา และ 2 kΩ จากขาลง ground) ตรวจหุ่นก่อนจ่ายไฟ แม้ sensor หน้าจะเคยใช้ได้
 
-> [!warn] **GPIO 2 และ GPIO 3 พิเศษ** สองขานี้คือขา I2C และบน Pi มี pull-up 1.8 kΩ ต่อไป 3.3 V ติดตั้งไว้แล้ว ถ้าใช้ divider 1 kΩ กับ 2 kΩ ตอน ECHO เป็น LOW จะอ่านได้ราว 0.9 V ใกล้ขีดจำกัด LOW ของ Pi อ่านค่าจึงอาจพลาด ที่ ECHO (GPIO 3) ให้ใช้ divider ที่เล็กลง เช่น 330 Ω จาก ECHO ไปที่ขา และ 680 Ω จากขาลง ground (ราว 0.4 V ตอน LOW และ 3.4 V ตอน HIGH ได้จากการคำนวณ ยังไม่ได้วัด) ปิด I2C ใน `raspi-config` ไว้ และทดสอบ sensor ตัวนี้ก่อน
+> [!warn] **GPIO 2 และ GPIO 3 พิเศษ** สองขานี้คือขา I2C และบน Pi มี pull-up 1.8 kΩ ต่อไป 3.3 V ติดตั้งไว้แล้ว ถ้าใช้ divider 1 kΩ กับ 2 kΩ ตอน ECHO เป็น LOW จะอ่านได้ราว 0.9 V ใกล้ขีดจำกัด LOW ของ Pi อ่านค่าจึงอาจพลาด ที่ ECHO (GPIO 2) ให้ใช้ divider ที่เล็กลง เช่น 330 Ω จาก ECHO ไปที่ขา และ 680 Ω จากขาลง ground (ราว 0.4 V ตอน LOW และ 3.4 V ตอน HIGH ได้จากการคำนวณ ยังไม่ได้วัด) ปิด I2C ใน `raspi-config` ไว้ และทดสอบ sensor ตัวนี้ก่อน
 
 ### ขาเหล่านั้นอยู่ตรงไหนบน Pi
 
@@ -125,7 +125,7 @@ openhousepins
 | Sensor | GPIO TRIG | ขา header | GPIO ECHO | ขา header |
 |---|---|---|---|---|
 | Ultrasonic 1 หน้า | GPIO 10 | **19** | GPIO 9 | **21** |
-| Ultrasonic 2 ขวา | GPIO 2 | **3** | GPIO 3 | **5** |
+| Ultrasonic 2 ขวา | GPIO 3 | **5** | GPIO 2 | **3** |
 | Ultrasonic 3 ซ้าย | GPIO 27 | **13** | GPIO 17 | **11** |
 
 ground อยู่ที่ขา header 6, 9, 14, 20, 25, 30, 34 และ 39 ส่วน 5V อยู่ขา 2 และ 4
@@ -303,7 +303,7 @@ WHEEL_TRIM = {"fl": 0.9, "fr": 0.9, "rl": 1.0, "rr": 1.0}           # line 43
 import time
 import RPi.GPIO as GPIO
 
-SENSORS = {"front": (10, 9), "right": (2, 3), "left": (27, 17)}   # (TRIG, ECHO)
+SENSORS = {"front": (10, 9), "right": (3, 2), "left": (27, 17)}   # (TRIG, ECHO)
 
 GPIO.setmode(GPIO.BCM)
 for trig, echo in SENSORS.values():
