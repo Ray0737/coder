@@ -46,6 +46,15 @@ Modulus|ค่าสัมบูรณ์ของจำนวนเชิงซ
 Polar form|รูปเชิงขั้ว|size and angle, r cis θ|ขนาดและมุม r cis θ|math/polar-form-and-roots
 Argument|อาร์กิวเมนต์|the angle of a complex number|มุมของจำนวนเชิงซ้อน|math/polar-form-and-roots
 Root of an equation|รากของสมการ|a value that makes it true|ค่าที่ทำให้สมการเป็นจริง|math/complex-roots-of-equations
+Nominal data|ข้อมูลระดับนามบัญญัติ|names only, no order|มีแต่ชื่อ ไม่มีลำดับ|math/data-and-frequency
+Ordinal data|ข้อมูลระดับอันดับ|has an order, gaps unclear|มีลำดับ แต่ช่วงห่างไม่ชัด|math/data-and-frequency
+Mean|ค่าเฉลี่ยเลขคณิต|sum divided by the count|ผลรวมหารด้วยจำนวนข้อมูล|math/mean-median-mode
+Median|มัธยฐาน|the middle value when sorted|ค่ากลางเมื่อเรียงแล้ว|math/mean-median-mode
+Mode|ฐานนิยม|the value that appears most|ค่าที่ซ้ำมากที่สุด|math/mean-median-mode
+Quartile|ควอร์ไทล์|a cut that splits sorted data into four equal parts|จุดแบ่งข้อมูลที่เรียงแล้วเป็นสี่ส่วนเท่ากัน|math/quartiles-and-box-plot
+Box plot|แผนภาพกล่อง|a drawing of min, Q1, Q2, Q3 and max|รูปแสดงค่าต่ำสุด Q1 Q2 Q3 และค่าสูงสุด|math/quartiles-and-box-plot
+Outlier|ค่านอกเกณฑ์|a value beyond the fences, far from the box|ค่าที่เลยรั้ว อยู่ไกลจากกล่อง|math/quartiles-and-box-plot
+Fence|รั้ว|Q1 − 1.5 IQR or Q3 + 1.5 IQR|Q1 − 1.5 IQR หรือ Q3 + 1.5 IQR|math/quartiles-and-box-plot
 Displacement|การกระจัด|change of position, with direction|การเปลี่ยนตำแหน่ง มีทิศทาง|physics/kinematics
 Velocity|ความเร็ว|rate of change of displacement|อัตราการเปลี่ยนการกระจัด|physics/kinematics
 Acceleration|ความเร่ง|rate of change of velocity|อัตราการเปลี่ยนความเร็ว|physics/kinematics

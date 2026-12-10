@@ -199,6 +199,29 @@
           ['nth roots', 'รากที่ n', 'ⁿ√r cis((θ + 2πk)/n),   k = 0 … n − 1'],
           ['Square root', 'รากที่สอง', '±(√((r + a)/2) + s√((r − a)/2) i),   s = sign of b', '±(√((r + a)/2) + s√((r − a)/2) i),   s = เครื่องหมายของ b'],
         ]],
+        ['data-and-frequency', [
+          ['Range', 'พิสัย', 'max − min'],
+          ['Boundaries (whole numbers)', 'ขอบชั้น (จำนวนเต็ม)', 'lower boundary = lower limit − 0.5,   upper boundary = upper limit + 0.5'],
+          ['Class width', 'ความกว้างชั้น', 'upper boundary − lower boundary'],
+          ['Midpoint of a class', 'จุดกึ่งกลางชั้น', '(lower limit + upper limit) / 2'],
+          ['Relative frequency', 'ความถี่สัมพัทธ์', 'f / N'],
+        ]],
+        ['mean-median-mode', [
+          ['Mean', 'ค่าเฉลี่ยเลขคณิต', 'x̄ = Σx / N,   from a table  Σ(f·x) / Σf'],
+          ['Grouped median', 'มัธยฐาน (ข้อมูลแจกแจง)', 'L + ((N/2 − F) / f) × I,   L = lower boundary of median class'],
+          ['Grouped mode', 'ฐานนิยม (ข้อมูลแจกแจง)', 'L + (d₁ / (d₁ + d₂)) × I'],
+          ['Grouped mean', 'ค่าเฉลี่ย (ข้อมูลแจกแจง)', 'Σ(f·m) / N,   m = class midpoint'],
+          ['Median position', 'ตำแหน่งมัธยฐาน', '(N + 1) / 2'],
+        ]],
+        ['quartiles-and-box-plot', [
+          ['Quartile position', 'ตำแหน่งควอร์ไทล์', 'Qₖ at k(N + 1) / 4,   go between neighbours if not whole'],
+          ['Range, IQR', 'พิสัย พิสัยระหว่างควอร์ไทล์', 'max − min,   Q3 − Q1'],
+        ]],
+        ['raw-or-grouped-data', [
+          ['Raw quartile', 'ควอร์ไทล์ข้อมูลดิบ', 'value at position k(N + 1) / 4'],
+          ['Grouped quartile', 'ควอร์ไทล์ข้อมูลแจกแจง', 'L + ((kN/4 − F) / f) × I'],
+          ['Fences', 'รั้วค่านอกเกณฑ์', 'Q1 − 1.5 IQR,   Q3 + 1.5 IQR'],
+        ]],
         ['complex-roots-of-equations', [
           ['Conjugate roots', 'รากสังยุค', 'real coefficients: a + bi a root ⟹ a − bi a root', 'สัมประสิทธิ์จริง: a + bi เป็นราก ⟹ a − bi เป็นราก'],
           ['Pair to quadratic', 'คู่รากเป็นกำลังสอง', 'x² − 2 Re(p) x + |p|²'],

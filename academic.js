@@ -623,6 +623,51 @@
         return [svg(345, 175, water + graph), `Gauge ${h * 10} kPa, absolute ${100 + h * 10} kPa.`];
       });
     },
+    // ---- statistics: type numbers, see the picture and every summary
+    freqdist(el) {
+      el.innerHTML = `<p class="wgt">Type your data, set the class width</p><div class="wgrow"><label>Data <input type="text" data-d value="2 3 3 4 5 5 5 7 8 10 11 12 12 14" style="width:260px"></label><label>Class width <b data-v="w">4</b><input type="range" data-w min="1" max="10" value="4"></label></div><div class="nndiag acad"></div><p class="wgo"></p>`;
+      const run = () => {
+        const xs = el.querySelector('[data-d]').value.split(/[\s,]+/).map(Number).filter(Number.isFinite), w = +el.querySelector('[data-w]').value;
+        el.querySelector('[data-v="w"]').textContent = w;
+        if (!xs.length) { el.querySelector('.nndiag').innerHTML = ''; el.querySelector('.wgo').textContent = 'Type some numbers.'; return; }
+        const lo = Math.floor(Math.min(...xs) / w) * w, n = Math.floor((Math.max(...xs) - lo) / w) + 1;
+        const f = Array.from({ length: n }, (_, i) => xs.filter(x => x >= lo + i * w && x < lo + (i + 1) * w).length), top = Math.max(...f);
+        const bw = Math.min(40, 300 / n), X = i => 40 + i * bw, Y = v => 150 - v * 110 / top;
+        const bars = f.map((v, i) => `<rect x="${X(i)}" y="${Y(v)}" width="${bw}" height="${150 - Y(v)}" fill="${c('mauve')}" fill-opacity=".35" stroke="${c('mauve')}"/>` + T(X(i) + bw / 2, Y(v) - 4, v, 'text', 11) + T(X(i), 164, lo + i * w, 'o1', 10)).join('') + T(X(n), 164, lo + n * w, 'o1', 10) + L(40, 150, X(n), 150, 's1', 1);
+        el.querySelector('.nndiag').innerHTML = svg(360, 175, bars);
+        let cum = 0;
+        el.querySelector('.wgo').innerHTML = 'Class limits · boundaries · midpoint · frequency · relative · cumulative<br>' + f.map((v, i) => { const a = lo + i * w, b = a + w - 1; return `${a}–${b} · ${a - .5}–${b + .5} · ${(a + b) / 2} · ${v} · ${(v / xs.length * 100).toFixed(1)}% · ${cum += v}`; }).join('<br>') + '<br>Grouped Q1, Q2, Q3 = L + ((kN/4 − F) / f) × I: ' + [1, 2, 3].map(k => { const t = k * xs.length / 4; let F = 0, j = 0; while (j < n - 1 && F + f[j] < t) F += f[j++]; return +(lo + j * w - .5 + (t - F) / f[j] * w).toFixed(2); }).join(', ') + `<br>Total ${xs.length}. Whole-number data: boundary = limit ∓ 0.5, width = upper boundary − lower boundary = ${w}.`;
+      };
+      el.addEventListener('input', run);
+      run();
+    },
+    boxplot(el) {
+      el.innerHTML = `<p class="wgt">Type your data</p><div class="wgrow"><label>Data <input type="text" data-d value="2 3 3 4 5 5 5 7 8 10" style="width:260px"></label></div><div class="nndiag acad"></div><p class="wgo"></p>`;
+      const run = () => {
+        const xs = el.querySelector('[data-d]').value.split(/[\s,]+/).map(Number).filter(Number.isFinite).sort((a, b) => a - b), N = xs.length;
+        if (!N) { el.querySelector('.nndiag').innerHTML = ''; el.querySelector('.wgo').textContent = 'Type some numbers.'; return; }
+        // position k(N+1)/4, counting from 1; a half-way position takes the point between two values
+        const q = k => { const p = k * (N + 1) / 4 - 1, i = Math.max(0, Math.min(N - 1, Math.floor(p))), j = Math.min(N - 1, i + 1); return xs[i] + (xs[j] - xs[i]) * Math.max(0, p - i); };
+        const [q1, q2, q3] = [1, 2, 3].map(q), mean = xs.reduce((a, b) => a + b) / N, iqr = q3 - q1;
+        // fences sit 1.5 IQR beyond the box; the whisker stops at the last value inside, anything past a fence is an outlier
+        const fl = q1 - 1.5 * iqr, fh = q3 + 1.5 * iqr, inside = xs.filter(x => x >= fl && x <= fh), out = xs.filter(x => x < fl || x > fh);
+        const wl = inside[0], wh = inside[inside.length - 1];
+        const cnt = {}; xs.forEach(x => cnt[x] = (cnt[x] || 0) + 1);
+        const mx = Math.max(...Object.values(cnt)), mode = mx === 1 ? 'none' : Object.keys(cnt).filter(k => cnt[k] === mx).join(', ');
+        const lo = xs[0], hi = xs[N - 1], span = hi - lo || 1, X = v => 30 + (v - lo) / span * 300;
+        const body = L(30, 100, 330, 100, 's1', 1) + xs.map(x => C(X(x), 100, 3, out.includes(x) ? 'peach' : 'o1', out.includes(x) ? 'peach' : 'o1')).join('')
+          + L(X(wl), 55, X(wl), 75, 'text', 2) + L(X(wl), 65, X(q1), 65, 'text', 2) + L(X(q3), 65, X(wh), 65, 'text', 2) + L(X(wh), 55, X(wh), 75, 'text', 2)
+          + [fl, fh].filter(f => f >= lo && f <= hi).map(f => L(X(f), 40, X(f), 90, 'peach', 1, '3 3')).join('')
+          + `<rect x="${X(q1)}" y="45" width="${Math.max(1, X(q3) - X(q1))}" height="40" fill="${c('mauve')}" fill-opacity=".25" stroke="${c('mauve')}" stroke-width="2"/>` + L(X(q2), 45, X(q2), 85, 'peach', 3)
+          + L(X(mean), 90, X(mean), 118, 'green', 2) + T(X(mean), 130, 'mean', 'green', 10)
+          + [[wl, 'low'], [q1, 'Q1'], [q2, 'Q2'], [q3, 'Q3'], [wh, 'high']].map(([v, s]) => T(X(v), 30, s, 'text', 11) + T(X(v), 41, +v.toFixed(2), 'o1', 10)).join('')
+          + [...new Set(out)].map(v => T(X(v), 90, '✕ ' + v, 'peach', 10)).join('');
+        el.querySelector('.nndiag').innerHTML = svg(360, 140, body);
+        el.querySelector('.wgo').innerHTML = `N = ${N} · mean ${+mean.toFixed(2)} · median (Q2) ${q2} · mode ${mode}<br>Q1 ${q1} · Q3 ${q3} · range ${hi - lo} · IQR ${+iqr.toFixed(2)}<br>Fences ${+fl.toFixed(2)} and ${+fh.toFixed(2)} · ${out.length ? 'outliers: ' + out.join(', ') : 'no outliers'}`;
+      };
+      el.addEventListener('input', run);
+      run();
+    },
     hydraulic(el) {
       slid(el, 'Hydraulic press: push 100 N on the small piston', [['a', 'area ratio', 1, 10, 4]], ({ a }) => {
         const big = 30 + a * 14;
