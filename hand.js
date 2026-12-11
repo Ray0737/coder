@@ -1,0 +1,188 @@
+// Handwriting engine: turns typed text into the user's own drawn glyph strokes. Pure functions, no DOM,
+// so pdf.html draws the result as SVG on screen and writes the same strokes into the saved PDF.
+//
+// A glyph is drawn in a square cell, coordinates 0..1, y down. Guides: TOP 0.2, CAP 0.35, MID 0.5, BASE 0.7, DESC 0.86.
+// Store shape: { "ก": [ { s: [[x,y,x,y,...], ...], r?: 0.61 }, ... up to 3 variants ] }
+// r (marks only) is the right edge of the ghost ก the mark was drawn over; it lines the mark up with the real base.
+
+export const CELL = 2.2;              // cell height in font sizes, so x-height (0.2 cell) is about 0.44 of the size, like a real font
+export const PEN = 0.09;              // pen width in font sizes
+export const GUIDES = { top: 0.2, cap: 0.35, mid: 0.5, base: 0.7, desc: 0.86 };
+const TRIM = 0.18;                    // empty cell area above TOP that a line does not need
+const LINE = 0.62;                    // line height in cells
+const BOTTOM = 0.92;                  // lowest ink of a line (below-vowels, descenders)
+const GAP = 0.03, SPACE = 0.12, MISSING = 0.2;
+const RAISE = -0.1;                   // tone mark goes up when an upper vowel is already on the consonant
+const TALL = 'ปฝฟฬ';                  // consonants with a tall right stem: marks shift left
+const TALL_SHIFT = 0.05;
+const DESC = 'ฎฏญฐ';                  // consonants with a tail under the line: below-vowels drop under it
+const DROP = 0.11;
+const WOBBLE = { y: 0.003, scale: 0.012, slant: 0.03 }; // per-letter variation steps, so repeats don't look stamped
+
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCharCode(a + i)).join('');
+export const UPPER = 'ัิีึื็ํ';
+export const TONE = '่้๊๋์';
+export const LOWER = 'ฺุู';
+export const isMark = c => UPPER.includes(c) || TONE.includes(c) || LOWER.includes(c);
+export const SETS = [
+  ['พยัญชนะไทย', range(0x0E01, 0x0E2E).replace(/[ฃฅ]/g, '')], // ฃ ฅ are obsolete and look like ข ค
+  ['สระไทย', 'ะาเแโใไๅฯๆ' + UPPER.replace('ํ', '') + LOWER + 'ํ'],
+  ['วรรณยุกต์', TONE],
+  ['เลขไทย', range(0x0E50, 0x0E59)],
+  ['A–Z', range(65, 90)],
+  ['a–z', range(97, 122)],
+  ['Bullet & ตัวเลข', range(48, 57) + '•◦▪→✓✗★'],
+  ['สัญลักษณ์', '.,!?;:-()[]{}"\'/' + String.fromCharCode(92) + '|`@#$%&*+=_~<>^°×÷±≈≠≤≥√∞฿'],
+  // optional sets (third field): not needed before writing on a PDF
+  ['Greek', 'αβγδεζηθικλμνξοπρστυφχψωϕϵς' + 'ΓΔΘΛΞΠΣΦΨΩ', 1],
+  ['Math', '∑∏∫∬∮∂∇∛∝∴∵∈∉∋⊂⊃⊆⊇∪∩∅∀∃¬∧∨⇒⇔↔←↑↓⇌∠⊥∥△□○∘≡≅∼≃≪≫∓·′″‰ℝℕℤℚℂℏÅ℃⌊⌋⌈⌉⟨⟩⊕⊗', 1],
+  ['x² x₂', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ' + '₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₓ' + '½⅓¼¾', 1],
+];
+export const ALL = SETS.map(s => s[1]).join('');
+export const CORE = SETS.filter(s => !s[2]).map(s => s[1]).join(''); // the set that must be drawn before writing
+// lookalikes reuse one drawing: micro/ohm/increment signs, minus, Greek capitals that are Latin letters
+const SAME = { 'µ': 'μ', '\u2126': 'Ω', '∆': 'Δ', '\u212B': 'Å', '−': '-', '∙': '·', ...Object.fromEntries([...'ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ'].map((c, i) => [c, 'ABEZHIKMNOPTYX'[i]])) };
+const SAME_RE = new RegExp('[' + Object.keys(SAME).join('') + ']', 'g');
+
+// Thai: a base letter plus the marks stacked on it. ำ is ํ on the base plus า after it.
+export function clusters(s) {
+  const out = [];
+  for (const ch of s.replace(/ำ/g, 'ํา')) {
+    if (!isMark(ch)) out.push({ ch, marks: [] });
+    else if (out.length && out.at(-1).ch.trim()) out.at(-1).marks.push(ch);
+    else out.push({ ch: '', marks: [ch] }); // a mark with nothing under it
+  }
+  return out;
+}
+
+const WORDCH = /[\p{L}\p{M}\p{N}]/u;
+const hash = k => Math.imul(k + 1, 2654435761) >>> 0;
+const boxes = new WeakMap();
+function bbox(v) {
+  let b = boxes.get(v);
+  if (!b) {
+    b = { x0: Infinity, x1: -Infinity };
+    for (const s of v.s) for (let i = 0; i < s.length; i += 2) { b.x0 = Math.min(b.x0, s[i]); b.x1 = Math.max(b.x1, s[i]); }
+    if (b.x0 === Infinity) b = { x0: 0, x1: MISSING };
+    boxes.set(v, b);
+  }
+  return b;
+}
+
+// pick a variant and the width for one cluster; k keeps the choice stable while the text is edited elsewhere
+function measure(c, glyphs, k, missing, spacing) {
+  const m = { c, k, adv: 0, base: null, marks: [] };
+  if (c.ch && /\s/.test(c.ch)) m.adv = c.ch === '\t' ? SPACE * 4 : SPACE;
+  else if (c.ch) {
+    const list = glyphs[c.ch];
+    if (list?.length) { const v = list[hash(k) % list.length], b = bbox(v); m.base = { v, b }; m.adv = Math.max(0.02, b.x1 - b.x0 + GAP + spacing); }
+    else { missing.add(c.ch); m.adv = MISSING; }
+  }
+  for (const mk of c.marks) {
+    const list = glyphs[mk];
+    if (list?.length) m.marks.push({ ch: mk, v: list[hash(k + mk.charCodeAt(0)) % list.length] });
+    else missing.add(mk);
+  }
+  return m;
+}
+
+// move by (dx, dy), then scale and lean around the letter's baseline point (ox, oy)
+const place = (s, dx, dy, ox, oy, k, sl) => s.map((v, i) => {
+  if (i % 2) return oy + (v + dy - oy) * k;
+  return ox + (v + dx - ox) * k - (s[i + 1] + dy - oy) * sl;
+});
+
+function draw(m, x, line, out, natural) {
+  const h = hash(m.k), step = (sh, n) => natural ? ((h >>> sh) % (2 * n + 1)) - n : 0;
+  const ty = line * LINE - TRIM + step(8, 4) * WOBBLE.y;                   // tiny baseline wobble
+  const k = 1 + step(13, 2) * WOBBLE.scale, sl = step(18, 2) * WOBBLE.slant / 2; // a little size and lean
+  // marks share the base letter's transform, so stacks stay lined up
+  const put = (s, dx, dy) => out.push(place(s, dx, dy, x, ty + GUIDES.base, k, sl));
+  let right = x;
+  if (m.base) {
+    for (const s of m.base.v.s) if (s.length) put(s, x - m.base.b.x0, ty);
+    right = x + m.base.b.x1 - m.base.b.x0;
+  }
+  if (TALL.includes(m.c.ch)) right -= TALL_SHIFT;
+  const raise = m.c.marks.some(c => UPPER.includes(c)) ? RAISE : 0, drop = DESC.includes(m.c.ch) ? DROP : 0;
+  for (const mk of m.marks) {
+    const dy = ty + (TONE.includes(mk.ch) ? raise : LOWER.includes(mk.ch) ? drop : 0);
+    for (const s of mk.v.s) if (s.length) put(s, right - (mk.v.r ?? 0.6), dy);
+  }
+}
+
+// text -> strokes in points, relative to the box's top-left. width = box width in points (Infinity = one line per paragraph).
+// spacing = extra gap between letters, in font sizes (negative packs them tighter); natural = small per-letter wobble
+export function layout(text, glyphs, { size, width = Infinity, spacing = 0, natural = true }) {
+  text = text.replace(SAME_RE, c => SAME[c]);
+  const cell = size * CELL, W = width / cell;
+  const missing = new Set(), strokes = [];
+  const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+  let line = 0, maxX = 0, k = 0;
+  text.split('\n').forEach((para, pi) => {
+    if (pi) line++;
+    let x = 0;
+    const words = [];
+    for (const w of seg ? Array.from(seg.segment(para), s => s.segment) : para.split(/(\s+)/)) {
+      const prev = words.at(-1);
+      // keep "(ok)" and "2+2" whole: glue touching pieces unless both sides are letters (Thai word breaks stay)
+      if (prev && !/\s$/.test(prev) && !/^\s/.test(w) && !(WORDCH.test(prev.at(-1)) && WORDCH.test(w[0]))) words[words.length - 1] += w;
+      else words.push(w);
+    }
+    for (const word of words) {
+      if (!word) continue;
+      const cs = clusters(word).map(c => measure(c, glyphs, k++, missing, spacing / CELL));
+      const w = cs.reduce((a, c) => a + c.adv, 0);
+      if (!word.trim()) { if (x > 0) x += w; continue; }      // spaces: none at the start of a line
+      if (x > 0 && x + w > W) { line++; x = 0; }              // word does not fit: next line
+      for (const c of cs) {
+        if (x > 0 && x + c.adv > W) { line++; x = 0; }        // word wider than the box: break inside it
+        draw(c, x, line, strokes, natural);
+        x += c.adv; maxX = Math.max(maxX, x - (c.base ? GAP + spacing / CELL : 0));
+      }
+    }
+  });
+  return {
+    strokes: strokes.map(s => s.map(v => v * cell)),
+    width: Math.max(0, maxX) * cell,
+    height: (line * LINE + BOTTOM - TRIM) * cell,
+    missing: [...missing],
+  };
+}
+
+// Thai fonts from Office/Canva store shifted vowels and tone marks as private-use glyphs U+F700–U+F71A.
+// Map them back to real Thai so selection, copy and find give เป็น, not เปน.
+const THAI_PUA = '\u0E10\u0E34\u0E35\u0E36\u0E37\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E0D\u0E31\u0E4D\u0E47\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E38\u0E39\u0E3A';
+export const fixThai = s => s.replace(/[\uF700-\uF71A]/g, c => THAI_PUA[c.charCodeAt(0) - 0xF700]).replace(/\u0E4D([\u0E48-\u0E4B]?)\u0E32/g, '$1\u0E33'); // nikhahit + aa = sara am
+
+// a handwriting export file: { v: 1, pen, glyphs } (older exports are the bare glyph map).
+// It comes from outside, so accept only one-letter keys with arrays of finite numbers. -> { glyphs, pen } or null
+const validGlyphs = o => o && typeof o === 'object' && !Array.isArray(o) && Object.entries(o).every(([k, l]) => [...k].length === 1 && Array.isArray(l) && l.length <= 3
+  && l.every(v => Array.isArray(v?.s) && v.s.every(s => Array.isArray(s) && s.length % 2 === 0 && s.every(Number.isFinite)) && (v.r === undefined || Number.isFinite(v.r))));
+export function readExport(o) {
+  const glyphs = o?.glyphs ?? o, pen = o?.glyphs ? o.pen : undefined;
+  if (!validGlyphs(glyphs) || (pen !== undefined && !(Number.isFinite(pen) && pen > 0 && pen < 0.2))) return null;
+  return { glyphs, pen };
+}
+
+// one stroke -> smooth SVG/PDF path: midpoint quadratic curves. f maps a point (used to flip into PDF space)
+export function pathD(s, f = (x, y) => [x, y]) {
+  const p = [];
+  for (let i = 0; i < s.length; i += 2) p.push(f(s[i], s[i + 1]));
+  const n = a => a.map(v => +v.toFixed(2)).join(' ');
+  if (p.length === 1) return `M${n(p[0])}L${n([p[0][0] + 0.01, p[0][1]])}`; // a dot
+  let d = `M${n(p[0])}`;
+  for (let i = 1; i < p.length - 1; i++) d += `Q${n(p[i])} ${n([(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2])}`;
+  return d + `L${n(p.at(-1))}`;
+}
+
+// drop points closer than eps to the last kept one; keeps the store small
+export function thin(s, eps = 0.004) {
+  if (s.length <= 4) return s.map(v => +v.toFixed(4));
+  const out = [s[0], s[1]];
+  for (let i = 2; i < s.length; i += 2) {
+    const last = i >= s.length - 2;
+    if (last || Math.hypot(s[i] - out.at(-2), s[i + 1] - out.at(-1)) >= eps) out.push(s[i], s[i + 1]);
+  }
+  return out.map(v => +v.toFixed(4));
+}

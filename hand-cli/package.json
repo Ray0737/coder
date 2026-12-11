@@ -1,0 +1,11 @@
+{
+  "name": "hand-cli",
+  "private": true,
+  "type": "module",
+  "description": "Write text in your own handwriting (exported from pdf.html) as SVG or onto a PDF. Also an MCP server.",
+  "bin": { "hand-cli": "hand-cli.mjs" },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38"
+  }
+}

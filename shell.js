@@ -74,7 +74,7 @@ const HEADER = `
     <a class="logo" href="index.html" aria-label="Coder home"><svg class="i"><use href="#i-code"/></svg></a>
     <nav class="menu" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="work.html">Work</a>
+      <a href="work.html">Breakdown</a>
       <a href="roadmap.html">Roadmap</a>
       <a href="tools.html">Tools</a>
       <a href="glossary.html">Glossary</a>
@@ -97,7 +97,7 @@ const HEADER = `
 const ACT_REST = `
     <button id="act-tech" data-mode="tech" title="Code" aria-label="Code"><svg class="i"><use href="#i-code"/></svg></button>
     <button id="act-acad" data-mode="acad" title="Academic" aria-label="Academic"><svg class="i"><use href="#i-graduation-cap"/></svg></button>
-    <a href="work.html" title="Work" aria-label="Work"><svg class="i"><use href="#i-toolbox"/></svg></a>
+    <a href="work.html" title="Breakdown" aria-label="Breakdown"><svg class="i"><use href="#i-toolbox"/></svg></a>
     <a href="roadmap.html" title="Roadmap" aria-label="Roadmap"><svg class="i"><use href="#i-map-trifold"/></svg></a>
     <a href="tools.html" title="Tools" aria-label="Tools"><svg class="i"><use href="#i-wrench"/></svg></a>
     <span class="gap"></span>
@@ -264,7 +264,7 @@ const notes = [
   ['SAT','exam','peach',['# The test','Test overview','Test day tools','# Reading and Writing','Craft and structure','Information and ideas','Grammar conventions','Expression of ideas','# Math','Algebra','Advanced math','Data analysis','Geometry and trig','# Desmos','Desmos basics','Solving with graphs','Sliders and tables','Desmos regression','More Desmos hacks'],'Exam prep'],
   ['IELTS','book-open','red',['Coming soon'],'Exam prep'],
 ];
-const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Work','work.html','toolbox'],['Src Code','work.html#src','code'],['Formulas','formulas.html','calculator'],['Glossary','glossary.html','book-open'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
+const pages = [['Home','index.html','house'],['Tools','tools.html','wrench'],['Breakdown','work.html','toolbox'],['Src Code','work.html#src','code'],['Formulas','formulas.html','calculator'],['Glossary','glossary.html','book-open'],['Roadmap','roadmap.html','map-trifold'],['About Coder','about.html','info']];
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const esc = s => s.replace(/&/g,'&amp;');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');

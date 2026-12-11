@@ -1143,7 +1143,7 @@ if (LANG === 'th') wItems.forEach(f => {
 const SETS = { 'sat/math-set-1': 'Math set 1', 'sat/math-set-2': 'Math set 2', 'sat/math-set-3': 'Math set 3', 'sat/math-set-4': 'Math set 4', 'sat/math-set-5': 'Math set 5', 'sat/math-set-6': 'Math set 6', 'sat/math-set-7': 'Math set 7', 'sat/math-set-8': 'Math set 8' };
 async function showSet(id) {
   const name = SETS[id];
-  setHead(name, `Coder › Work › SAT practice › ${name}`);
+  setHead(name, `Coder › Breakdown › SAT practice › ${name}`);
   const a = $(`#tree a[href="work.html#${id}"]`);
   if (a) { a.classList.add('on'); const grp = a.closest('ul').previousElementSibling; if (grp) setGroup(grp, true); }
   let text = null;
@@ -1170,7 +1170,7 @@ $('#tree').insertAdjacentHTML('beforeend', '<div data-side="work">' + `<ul class
   return head + `<button class="grp" style="--c:var(--${c})" aria-expanded="false" data-g="${esc(g)}">${icon('caret-right')}<svg class="i f"><use href="#i-${ic}"/></svg><span>${esc(g)}</span></button><ul class="tree">${items}</ul>`;
 }).join('') + `<p class="yr">Exam prep</p><button class="grp" style="--c:var(--peach)" aria-expanded="false" data-g="SAT practice">${icon('caret-right')}<svg class="i f"><use href="#i-exam"/></svg><span>SAT practice</span></button><ul class="tree">${Object.entries(SETS).map(([id, name]) => `<li style="--c:var(--peach)"><a href="work.html#${id}">${icon('file-text')}${name}</a></li>`).join('')}</ul></div>`);
 setMode('work', false);
-$('#side-h').textContent = 'Work';
+$('#side-h').textContent = 'Breakdown';
 (load('coder:open') || []).forEach(g => paintSame(g, true));
 
 // ---- the main panel
@@ -1199,11 +1199,11 @@ async function showWork() {
   $$('#tree a.on').forEach(a => a.classList.remove('on'));
   const isSrc = id === 'src' || id.startsWith('src/');
   $('#wtab').classList.toggle('on', !isSrc); $('#srctab').classList.toggle('on', isSrc);
-  if (isSrc) { $('#wtab span').textContent = 'Work'; $('#tree a[href="work.html#src"]').classList.add('on'); return showSrc(); }
+  if (isSrc) { $('#wtab span').textContent = 'Breakdown'; $('#tree a[href="work.html#src"]').classList.add('on'); return showSrc(); }
   if (Object.hasOwn(SETS, id)) return showSet(id);
   const f = wItems.find(x => wId(x) === id);
   if (!f) {
-    setHead('Work', 'Coder › Work');
+    setHead('Breakdown', 'Coder › Breakdown');
     wmain.className = 'welcome';
     wmain.innerHTML = `
       <h1>Coder_Satitcom@eai</h1>
@@ -1255,7 +1255,7 @@ async function showWork() {
   }
   wmain.className = 'welcome wide wfile';
   const folder = notes.find(n => slug(n[0]) === f.cs);
-  setHead(f.file, `Coder › Work › ${folder[0]} › ${f.file}`);
+  setHead(f.file, `Coder › Breakdown › ${folder[0]} › ${f.file}`);
   const a = $(`#tree a[href="work.html#${id}"]`);
   if (a) { a.classList.add('on'); const grp = a.closest('ul').previousElementSibling; if (grp && grp.classList.contains('grp')) setGroup(grp, true); }
 

@@ -1,58 +1,116 @@
 ---
 title: UI and UX design
-summary: Why design matters, how UI and UX differ, and how to choose a layout from what the user needs.
+summary: Start from a concept, plan the pages and the user flow, then choose navigation, colour, shape, type and motion.
 ---
 
-> [!aha] This may not seem important, but it very much is. If people cannot find or do what they came for, good code does not help them.
+> [!aha] If people cannot find or do what they came for, good code does not help them.
 
 ## UI is not UX
 
 | | UI (user interface) | UX (user experience) |
 |---|---|---|
 | About | How it looks | How it feels to get something done |
-| Includes | Colour, type, spacing, buttons, icons | Steps, order, wording, speed, errors |
+| Includes | Colour, type, shape, spacing, buttons, icons | Pages, navigation, order, wording, speed, errors |
 | Question | Is it clear and consistent? | Did I get what I came for, without trouble? |
 
-**A good-looking UI can have terrible UX.** A beautiful page that hides the price, plays a long animation before every section or loses your form after one mistake still fails.
+**A good-looking UI can have terrible UX.**
 
-## Ask before you design
+## Concept first
 
-1. What does this site need to do?
-2. Who uses it, and on what device?
-3. What is the one thing they most want?
-4. Do they visit once, or every day?
-5. Do they read in order, or jump to one piece of information?
+Before any code, finish this sentence: "I want to make a site that ..." Then decide:
 
-The answers choose the layout. Do not start from a style you saw and liked.
+1. **The idea**: what it should be and how it should feel
+2. **Pages**: which ones are really needed
+3. **Navigation**: how people move between them
+4. **User flow**: the path from arriving to getting what they came for
 
-## Guided story or open page?
+Then build a first version and adjust it. The plan does not need to be perfect, but it needs to exist.
 
-| | Guided, step by step (scroll sequence, locked scroll) | Open page (all information in view) |
-|---|---|---|
-| Fits | A product demo or launch landing page | Most sites: school, shop, documentation, dashboard, this lesson site |
-| Visitor wants | To be shown a story, once | To find something quickly, often again |
-| Strength | Controls the order and the mood | Fast to scan, search and return to |
-| Risk | Slow, tiring, hard to find anything | Can look crowded without grouping |
+```
+concept -> pages -> navigation and user flow -> build -> use it -> adjust
+                                                  ^                  │
+                                                  └──────────────────┘
+```
 
-For general information, **do not lock the scroll**. Show everything clearly and let people move at their own speed.
+For a school site, a flow could be: home -> news -> one announcement. If a parent needs five clicks to find the term dates, change the plan, not the colours.
 
-If you do build a sequence:
+## Choose the navigation
 
-- Keep it short and let people skip it
-- Give a normal menu to the key facts, such as price and contact
-- Respect the "reduce motion" setting
-- Test on a phone and with a keyboard
-
-## Make information clear
-
-| Do | Why |
+| Navigation | Use it when |
 |---|---|
-| Put the most important thing first | Many people only read the top |
-| Use headings, spacing and groups | The eye finds sections |
-| Compare items in a table | Easier than comparing paragraphs |
-| One main button for each view | The next step is obvious |
-| Label buttons with the action, "Send form" rather than "OK" | No guessing |
-| Keep the same control in the same place | People learn it once |
+| Top bar | Quick jumps to the main places |
+| Sidebar with names | There are many pages, or topics read in order, such as lessons |
+| Sidebar with icons only | The site is a tool, and people switch between the same functions |
+| Bottom bar (footer tabs) | Mostly for phones, where the thumb reaches it |
+
+One site can use more than one.
+
+## Look at this site
+
+| Part | Why it is there |
+|---|---|
+| Top bar | Menu and search, reachable from anywhere |
+| Icon bar | Switches between the main areas |
+| Sidebar tree | Many chapters, grouped by folder and read in order |
+| Search | Jumps to a word without opening folders one by one |
+
+The concept is "a code editor for lessons". That one idea explains the layout: a file tree, tabs and a status bar.
+
+## Colour
+
+- Start from **black and white**: dark text on light, or swapped for dark mode
+- Add colour to suit the project, after the page already reads well in black and white
+- Give each colour a job, such as links, the current page or a warning
+- Do not use colour as the only signal
+
+## Shape and cards
+
+| Style | Feel |
+|---|---|
+| No cards | Plain and quiet, headings and space do the grouping |
+| Rectangle | Firm and technical |
+| Curved | Soft and friendly |
+
+Let the **concept's mood** choose, then use the same style everywhere. Not every piece of text needs a box.
+
+## Type
+
+**One font, two weights**: regular for reading, bold for headings and what must stand out. Use size and space for the rest. Check that the font has every language you need, such as Thai.
+
+## Make clickable things obvious
+
+If people are not sure something is a button, the design failed.
+
+- **Hover changes it.** A small colour change is enough, such as light grey to grey
+- **Familiar place.** Put navigation and actions where people already expect them
+- **Same look, same behaviour.** Do not style plain text like a button
+
+```css
+button       { background: #eee; cursor: pointer; }
+button:hover { background: #ccc; }
+```
+
+Phones have no hover, so the button must still look like a button without it. Keyboard users need a visible focus too.
+
+## Motion
+
+A scroll animation asks people to **stop, look and watch**. Use it only where you want to show something off, such as a launch or a showcase.
+
+Everywhere else, let people scroll normally. Do not annoy them. If you animate, respect the "reduce motion" setting.
+
+## Phone or desktop first?
+
+**It depends on who uses it.** Design first for the device your users hold most, then fit the other one.
+
+## What to avoid
+
+| Problem | Do instead |
+|---|---|
+| Cannot find things | Clear navigation, search when there is a lot |
+| Crowded page | Remove, group, add space |
+| Generic "AI look" | Start from your own concept, not the default template |
+| Forced scroll animation | Normal scrolling |
+| No hover, unclear buttons | Hover change and familiar placement |
 
 ## Do not leave people stuck
 
@@ -64,31 +122,17 @@ If you do build a sequence:
 | Success | That it worked |
 | Deleting | A way to cancel or undo |
 
-## Everyone should be able to use it
+## Check and adjust
 
-- Text contrast of at least 4.5 to 1 for normal-size text
-- Buttons large enough to tap, about 44 by 44 pixels is comfortable
-- Do not use colour as the only signal
-- Everything works with the keyboard, and the focus is visible
-- Images that carry information have `alt` text
+1. **Use it yourself** as a visitor. Do a real task from start to end
+2. **Open it on a real phone**
+3. **Look with your eyes**: spacing, alignment, anything that feels off from the concept
 
-## Test with a real person
-
-Give a friend a task, such as "find the opening time". Stay quiet and watch. Where they hesitate is where to fix. A few people already reveal many problems.
-
-## The usual order
-
-```
-need -> user -> content list -> rough sketch on paper
-     -> layout (wireframe) -> colour and type -> build -> test with people
-                  ^                                           │
-                  └────────────── fix what failed ────────────┘
-```
-
-Tools such as Figma help with wireframes. Paper is enough to start.
+You already know where everything is, so if you can, also watch a friend try it without helping.
 
 ## Try it
 
-1. Find a site that looks good but is annoying to use. Say what the UX problem is.
-2. A canteen menu page: guided story or open page? Why?
-3. Sketch your own page on paper and ask a friend to "tap" through it.
+1. Write one sentence for your concept, then list the pages it needs.
+2. Draw the user flow for the most common visit. Count the clicks.
+3. Which navigation fits a calculator tool, a course with 40 lessons and a one-page event site? Why?
+4. Find a button on any site with no hover change. Write the CSS that would fix it.

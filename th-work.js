@@ -1,6 +1,6 @@
 // Thai for the Work page, by "<class>/<file>"; does[i] is the text of cell i, in the same order as work.js. work.js lays it over the English.
 Object.assign(TH, {
-  'Coder › Work': 'Coder › ผลงาน',
+  'Coder › Breakdown': 'Coder › รายละเอียด',
   'What this cell does': 'ช่องนี้ทำอะไร',
   'Previous cell': 'ช่องก่อนหน้า',
   'Next cell': 'ช่องถัดไป',
