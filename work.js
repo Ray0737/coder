@@ -673,6 +673,50 @@ const WORK = {
       outs: [],
     },
     {
+      "file": "main_train.py",
+      "title": "Swappable activation and optimizer",
+      "cutLines": [
+        6,
+        37,
+        73,
+        84,
+        97,
+        123,
+        143,
+        156,
+        175,
+        195
+      ],
+      "labels": [
+        "Imports",
+        "Settings",
+        "Activation functions",
+        "softmax and one_hot",
+        "forward() and predict()",
+        "step(): the three optimizers",
+        "update(): back propagation",
+        "show_images()",
+        "Load and split the data",
+        "Weights and training loop",
+        "Check on unseen images"
+      ],
+      "note": "Swap the activation and the optimizer.",
+      "does": [
+        "pandas reads the CSV file, NumPy does all the maths, matplotlib draws the digits, and train_test_split keeps some images aside for checking.",
+        "Everything you would want to change sits here. ACTIVATION picks the hidden layer function, OPTIMIZER picks how the weights are updated, then the learning rate, the batch size and the number of epochs. The comments give starting values that were tested on this file, and say which choices clash. It is set to leaky_relu with adam, rate 0.001 and batch 32.",
+        "activate() is the hidden layer function and deriv_activate() is its slope, used in back propagation. Both read the same ACTIVATION setting, so a function can never be paired with the wrong slope. An unknown name stops the program with an error.",
+        "softmax turns the ten output scores into probabilities that add up to 1, after subtracting the biggest score so exp() cannot overflow. one_hot turns a label such as 3 into a column of zeros with a single 1 in row 3.",
+        "forward() pushes the images through both layers: weighted sum, activation, weighted sum, softmax. predict() runs it and takes the digit with the highest probability.",
+        "step() updates one table of weights. sgd goes straight down the slope. momentum keeps 90% of its old speed and adds the new slope. adam keeps an average of the slope and of the slope squared, corrects both for starting at zero, and divides one by the square root of the other. The memory dictionary remembers these between batches.",
+        "Back propagation measures how wrong each weight and bias is, starting from the output error (guess minus truth) and walking back to the hidden layer. Then step() is called once for each of the four tables. Note that db1 and db2 add up the whole table into one number, so all the biases in a layer get the same push. A sum per neuron, with axis=1, is the usual form.",
+        "Draws the first 90 images in a grid of 9 rows and 10 columns, each with its own title.",
+        "Reads train.csv, separates the label from the 784 pixels, scales the pixels to 0 to 1 and keeps 10% aside. The tables are turned so that each column is one image.",
+        "The weights and biases start as random numbers between -0.5 and 0.5: 784 pixels into 10 hidden neurons into 10 outputs. Every epoch the images are shuffled and fed in batches, with one update per batch. The training accuracy is printed every 10 epochs.",
+        "Guesses the 10% that was never used in training, prints the accuracy, and draws 90 of them with the true digit and the guess in brackets."
+      ],
+      "outs": []
+    },
+    {
       file: 'layer_week3.py', title: 'Depth experiment', cutLines: [20, 44, 51, 60, 72, 105, 117, 123],
       note: 'Layers 1 to 3, with 10 or 100 nodes each.',
       labels: ['Load and split the data', 'Activations and helpers', 'The network: one list of layers', 'forward_prop()', 'back_prop()', 'fit(): timed training', 'Settings and the six configs', 'Run every config', 'Comparison tables'],
@@ -1109,6 +1153,7 @@ const ABOUT = {
   "basic-python/plot_demo.py": "Three Matplotlib examples, each saved to a picture file.",
   "basic-python/pandas_demo.py": "Three Pandas examples: build and clean a table, ask questions of it, and prepare it for a model.",
   "ai-development/MLP_train_week2.py": "A neural network built with only NumPy and trained on the MNIST digits. Every part of the training loop is written by hand.",
+  "ai-development/main_train.py": "The week 2 network rewritten with plain functions and no class, where one line each swaps the activation function and the optimizer.",
   "ai-development/layer_week3.py": "An experiment that compares six networks, with 1, 2 or 3 hidden layers of 10 or 100 nodes each, on the same MNIST data.",
   "ai-development/week4.py": "An experiment that tries four learning rates against three batch sizes on the same two-layer MNIST network.",
   "ai-development/week5.py": "An experiment that writes SGD, Momentum and Adam by hand in NumPy and compares them at three learning rates on the same MNIST network.",

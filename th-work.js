@@ -30,6 +30,23 @@ window.TH_WORK = {
    "test.csv ไม่มีคอลัมน์ label (แบบ Kaggle: ให้คะแนนตอนส่ง ไม่บอกเฉลย) จึงได้แค่คำเดา ไม่ได้ตัวเลข accuracy คำทำนายถูกใส่ลง submission.csv เป็นคู่ ImageId/Label และ plot ตารางแบบเดิมซ้ำ แต่แสดงแค่คำเดาไม่มีสี เพราะไม่มีเฉลยให้เทียบ"
   ]
  },
+ "ai-development/main_train.py": {
+  "note": "สลับ activation และ optimizer ได้",
+  "about": "network ของ week 2 เขียนใหม่ด้วย function ธรรมดาไม่มี class แก้บรรทัดเดียวก็สลับ activation function หรือ optimizer ได้",
+  "does": [
+   "pandas อ่านไฟล์ CSV, NumPy คำนวณทั้งหมด, matplotlib วาดตัวเลข และ train_test_split กันภาพบางส่วนไว้ตรวจ",
+   "ค่าที่อยากปรับอยู่ตรงนี้ทั้งหมด ACTIVATION เลือก function ของ hidden layer, OPTIMIZER เลือกวิธี update weight แล้วตามด้วย learning rate, batch size และจำนวน epoch comment บอกค่าเริ่มต้นที่ทดลองกับไฟล์นี้แล้ว และบอกว่าตัวเลือกไหนขัดกัน ตอนนี้ตั้งเป็น leaky_relu กับ adam, rate 0.001 และ batch 32",
+   "activate() คือ function ของ hidden layer และ deriv_activate() คือความชันของมัน ใช้ใน back propagation ทั้งสองอ่านค่า ACTIVATION เดียวกัน จึงจับคู่ function กับความชันผิดไม่ได้ ถ้าใส่ชื่อที่ไม่รู้จัก โปรแกรมจะหยุดพร้อม error",
+   "softmax เปลี่ยนคะแนน output สิบค่าเป็นความน่าจะเป็นที่รวมกันได้ 1 โดยลบคะแนนสูงสุดออกก่อนเพื่อไม่ให้ exp() ล้น one_hot เปลี่ยน label เช่น 3 เป็นคอลัมน์ของ 0 ที่มี 1 ตัวเดียวที่แถว 3",
+   "forward() ส่งภาพผ่านสอง layer: ผลรวมถ่วงน้ำหนัก, activation, ผลรวมถ่วงน้ำหนัก, softmax ส่วน predict() เรียกมันแล้วเลือกตัวเลขที่ความน่าจะเป็นสูงสุด",
+   "step() update ตาราง weight ทีละตาราง sgd ก้าวลงตามความชันตรง ๆ momentum เก็บความเร็วเดิมไว้ 90% แล้วบวกความชันใหม่ adam เก็บค่าเฉลี่ยของความชันและของความชันยกกำลังสอง แก้ค่าที่เริ่มจากศูนย์ แล้วหารตัวแรกด้วยรากที่สองของตัวหลัง dictionary ชื่อ memory จำค่าเหล่านี้ข้าม batch",
+   "back propagation วัดว่า weight และ bias แต่ละตัวผิดแค่ไหน เริ่มจาก error ของ output (คำเดาลบของจริง) แล้วย้อนไป hidden layer จากนั้นเรียก step() หนึ่งครั้งต่อตารางทั้งสี่ หมายเหตุ: db1 และ db2 บวกทั้งตารางเป็นเลขตัวเดียว bias ทุกตัวใน layer จึงถูกดันเท่ากัน ปกติจะบวกแยกตาม neuron ด้วย axis=1",
+   "วาดภาพ 90 ภาพแรกเป็นตาราง 9 แถว 10 คอลัมน์ แต่ละภาพมีชื่อของตัวเอง",
+   "อ่าน train.csv แยก label ออกจาก pixel 784 ช่อง ปรับ pixel เป็น 0 ถึง 1 และกันไว้ 10% แล้วหมุนตารางให้แต่ละคอลัมน์คือหนึ่งภาพ",
+   "weight และ bias เริ่มเป็นเลขสุ่มระหว่าง -0.5 ถึง 0.5: pixel 784 ช่องเข้า hidden neuron 10 ตัว แล้วออกเป็น output 10 ตัว ทุก epoch สับภาพแล้วป้อนทีละ batch โดย update หนึ่งครั้งต่อ batch และพิมพ์ accuracy ของ training ทุก 10 epoch",
+   "เดา 10% ที่ไม่เคยใช้ train พิมพ์ accuracy แล้ววาด 90 ภาพพร้อมตัวเลขจริงและคำเดาในวงเล็บ"
+  ]
+ },
  "ai-development/layer_week3.py": {
   "note": "1 ถึง 3 layer โดยมี 10 หรือ 100 node ต่อ layer",
   "about": "การทดลองเปรียบเทียบ network หกแบบ ที่มี hidden layer 1, 2 หรือ 3 ชั้น ชั้นละ 10 หรือ 100 node บนข้อมูล MNIST ชุดเดียวกัน",
