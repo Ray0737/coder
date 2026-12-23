@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // hand-cli: write text in your own handwriting, outside the browser.
-// Draw your letters in pdf.html (My handwriting), press Export, and this reads that my-handwriting.json.
-// Same engine as the web app (../hand.js), so the strokes match what pdf.html saves.
+// Draw your letters in blackbird.html (My handwriting), press Export, and this reads that my-handwriting.json.
+// Same engine as the web app (../hand.js), so the strokes match what blackbird.html saves.
 //
 //   node hand-cli.mjs status
 //   node hand-cli.mjs svg "สวัสดีครับ" -o hello.svg [--size 16] [--width 240] [--spacing 0] [--color #111111]
@@ -38,7 +38,7 @@ function glyphPath(given) {
     if (f) return f;
   }
   if (given) throw new Error(`Glyph file not found: ${given}`);
-  throw new Error('No handwriting file found. In pdf.html open My handwriting, press Export, then pass --glyphs path or set HW_GLYPHS.');
+  throw new Error('No handwriting file found. In blackbird.html open My handwriting, press Export, then pass --glyphs path or set HW_GLYPHS.');
 }
 function loadGlyphs(given) {
   const path = glyphPath(given);
@@ -111,7 +111,7 @@ export async function writePdf(file, out, notes, hw, { overwrite = false } = {})
     const r = layout(fixThai(n.text), hw.glyphs, { size: st.size, width: st.width, spacing: st.spacing });
     r.missing.forEach(c => missing.add(c));
     if (r.strokes.length) {
-      // drawSvgPath flips y, so hand it -y to land on the real point (same as pdf.html)
+      // drawSvgPath flips y, so hand it -y to land on the real point (same as blackbird.html)
       const d = r.strokes.map(s => pathD(s, (sx, sy) => { const [px, py] = map(x + sx, y + sy); return [px, -py]; })).join('');
       const [cr, cg, cb] = [1, 3, 5].map(k => parseInt(st.color.slice(k, k + 2), 16) / 255);
       page.drawSvgPath(d, { x: 0, y: 0, borderColor: rgb(cr, cg, cb), borderWidth: st.size * hw.pen * CELL, borderLineCap: LineCapStyle.Round });

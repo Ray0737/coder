@@ -1,5 +1,5 @@
 // Handwriting engine: turns typed text into the user's own drawn glyph strokes. Pure functions, no DOM,
-// so pdf.html draws the result as SVG on screen and writes the same strokes into the saved PDF.
+// so blackbird.html draws the result as SVG on screen and writes the same strokes into the saved PDF.
 //
 // A glyph is drawn in a square cell, coordinates 0..1, y down. Guides: TOP 0.2, CAP 0.35, MID 0.5, BASE 0.7, DESC 0.86.
 // Store shape: { "ก": [ { s: [[x,y,x,y,...], ...], r?: 0.61, a?: [inX,inY,outX,outY] }, ... up to 4 variants ], "the": [...] }
