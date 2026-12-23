@@ -183,6 +183,9 @@
     <span class="sep"></span>
     <div id="gFilt"><button data-f="all">ทั้งหมด</button><button data-f="todo">ยังไม่เขียน</button><button data-f="done">เขียนแล้ว</button></div>
     <span class="sep"></span>
+    <button class="tb" id="gWords" title="Draw whole words so joined-up writing looks real">Words</button>
+    <label class="sl">Join <select id="gJoin" aria-label="Join letters"><option value="none">Off</option><option value="en">English</option><option value="all">English + Thai</option></select></label>
+    <span class="sep"></span>
     <label class="sl">หัวปากกา <b id="gPenV"></b><input type="range" id="gPen" min="1" max="10" step="0.1"></label>
     <span class="sep"></span>
     <button class="tb" id="gClear" title="Erase every letter you have drawn"><svg class="i"><use href="#i-trash"/></svg>Clear all</button>
@@ -190,6 +193,10 @@
     <button class="b" id="gExp" title="Export handwriting" aria-label="Export handwriting"><svg class="i"><use href="#i-dl"/></svg></button>
   </div>
   <div id="gGrid"></div>
+  <div id="wBody" hidden>
+    <div class="wtop"><button class="wb" id="wPrev">Prev</button><span id="wInfo"></span><button class="wb" id="wNext">Next</button><span class="grow"></span><span id="wDone"></span></div>
+    <div id="wRow"></div>
+  </div>
   <input type="file" id="gFile" accept="application/json,.json" hidden>
 </section>
 
@@ -218,6 +225,8 @@ globalThis.pdfjsLib = pdfjsLib; // pdf_viewer.mjs reads the lib from here
 const { PDFViewer, PDFLinkService, PDFFindController, EventBus } = await import(CDN + 'web/pdf_viewer.mjs');
 pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'build/pdf.worker.min.mjs';
 import { layout, pathD, thin, isMark, SETS, CORE, GUIDES, CELL, fixThai, readExport } from './hand.js';
+import { SENTENCES, UNITS } from './hand-words.js';
+const joinV = () => localStorage.getItem('hw-join') || 'en'; // connectors: none / en / all
 
 const $ = id => document.getElementById(id);
 const bus = new EventBus();
@@ -546,7 +555,7 @@ const unrot = (dx, dy) => ({ 0: [dx, dy], 90: [dy, -dx], 180: [-dx, -dy], 270: [
 const strokeAttrs = (color, w) => `fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
 
 function render(n) {
-  const r = layout(n.text, G, { size: n.size, width: n.w, spacing: n.ls || 0 });
+  const r = layout(n.text, G, { size: n.size, width: n.w, spacing: n.ls || 0, join: joinV() });
   return { r, svg: `<svg viewBox="0 0 ${n.w} ${r.height}" preserveAspectRatio="none"><path d="${r.strokes.map(s => pathD(s)).join('')}" ${strokeAttrs(n.color, n.size * penK())}/></svg>` };
 }
 function paintNote(el, n) {
@@ -751,7 +760,7 @@ function placeAt(cx, cy, n) {
   const r = pageDiv.getBoundingClientRect(), sf = sfOf(pageDiv), [W, H] = baseDims(pv);
   const sx = (cx - r.left - pageDiv.clientLeft) / sf, sy = (cy - r.top - pageDiv.clientTop) / sf;
   const [bx, by] = { 0: [sx, sy], 90: [sy, H - sx], 180: [W - sx, H - sy], 270: [W - sy, sx] }[rot];
-  const h = layout(n.text, G, { size: n.size, width: n.w, spacing: n.ls || 0 }).height;
+  const h = layout(n.text, G, { size: n.size, width: n.w, spacing: n.ls || 0, join: joinV() }).height;
   Object.assign(n, { page: num, x: Math.max(0, bx - n.w / 2), y: Math.max(0, by - h / 2) });
   sel = n; saveNotes(); paintAll(); renderRows(); syncPanel();
   return true;
@@ -782,6 +791,7 @@ $('rows').addEventListener('pointerdown', e => {
 const gview = $('gview');
 for (const el of [gview, hand]) new MutationObserver(syncModes).observe(el, { attributes: true, attributeFilter: ['hidden'] });
 let gTab = 0, gFilter = 'all', gActive = null, gLast = null, penSeen = false;
+let wOn = false, wAt = Math.min(+localStorage.getItem('hw-wat') || 0, SENTENCES.length - 1), wActive = null; // word practice
 let cellPx = 96; // card drawing size in px, set by the 7-column grid
 const label = c => isMark(c) ? '◌' + c : c;
 // variants: each letter can hold up to VARS drawings; layout picks one per occurrence so long text doesn't repeat one shape
@@ -812,6 +822,8 @@ function gRender() {
 function gStatus() {
   $('gCount').textContent = `${drawnCount()} / ${CORE.length}`;
   $('gClear').disabled = !drawnCount();
+  $('gWords').disabled = !ready(); $('gWords').title = ready() ? 'Draw whole words so joined-up writing looks real' : 'Draw every letter first';
+  if (wOn && !ready()) setWords(false);
 }
 $('gClear').onclick = async () => {
   const n = drawnCount(); if (!n) return;
@@ -902,7 +914,7 @@ gview.addEventListener('keydown', e => {
     const [c, i] = gLast, list = G[c];
     list[i].s.pop(); if (!list[i].s.length) { list.splice(i, 1); gVar[c] = Math.max(0, i - 1); if (!list.length) delete G[c]; }
     const k = cardOf(c); if (k) { cardRow(k); paintCard(k); }
-    glyphsChanged();
+    glyphsChanged(); if (wOn) wRender();
   }
 });
 $('gExp').onclick = () => {
@@ -922,6 +934,82 @@ $('gFile').onchange = async e => {
   glyphsChanged(); gRender();
 };
 
+// ---- word practice: one row of boxes at a time, one box per word. A word is stored like a letter, under its own key (G['the']).
+// Each word comes twice in SENTENCES; the box's version = how often the word came before it.
+const wVer = SENTENCES.map((r, i) => r.map(u => SENTENCES.slice(0, i).flat().filter(x => x === u).length));
+const boxW = u => Math.max(1, 0.5 * [...u].length); // box width in box heights
+const BOX = 110; // box height in px; strokes are stored in box heights, so the size on screen does not matter
+// ponytail: a box drawn before an earlier version exists saves as the next free version, so versions never have holes
+const boxV = (u, v) => Math.min(v, G[u]?.length || 0);
+function setWords(on) {
+  wOn = on; $('wBody').hidden = !on; $('gGrid').hidden = $('gTabs').hidden = $('gFilt').hidden = on;
+  $('gWords').textContent = on ? 'Letters' : 'Words';
+  if (on) wRender(); else gRender();
+}
+function wRender() {
+  const H = BOX;
+  $('wRow').innerHTML = SENTENCES[wAt].map((u, i) => `<div class="wbox" data-i="${i}"><canvas style="width:${Math.round(H * boxW(u))}px;height:${H}px" aria-label="Write ${esc(u)}"></canvas>
+    <div class="row"><span>${esc(u)}</span><button class="wb sm" title="Clear this box">Clear</button></div></div>`).join('');
+  $('wInfo').textContent = `Row ${wAt + 1} / ${SENTENCES.length}`;
+  $('wDone').textContent = `${UNITS.filter(u => G[u]?.length).length} / ${UNITS.length} words`;
+  $('wPrev').disabled = !wAt; $('wNext').disabled = wAt === SENTENCES.length - 1;
+  for (const b of $('wRow').children) paintBox(b);
+}
+function paintBox(box, live) {
+  const i = +box.dataset.i, u = SENTENCES[wAt][i], cv = box.querySelector('canvas'), H = BOX, W = H * boxW(u), dpr = devicePixelRatio || 1;
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const x = cv.getContext('2d');
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+  for (const [k, y] of Object.entries(GUIDES)) {
+    x.strokeStyle = k === 'base' ? '#cfcfcf' : '#e6e6e6'; x.lineWidth = 1; x.setLineDash(k === 'base' ? [] : [3, 3]);
+    x.beginPath(); x.moveTo(0, Math.round(y * H) + .5); x.lineTo(W, Math.round(y * H) + .5); x.stroke();
+  }
+  x.setLineDash([]); x.font = `${0.42 * H}px "LINE Seed"`; x.fillStyle = '#ededed'; x.fillText(u, 0.1 * H, GUIDES.base * H);
+  x.setTransform(dpr * H, 0, 0, dpr * H, 0, 0); // strokes are in box heights, like a letter cell
+  x.strokeStyle = '#111'; x.lineWidth = penR; x.lineCap = x.lineJoin = 'round';
+  for (const s of [...(G[u]?.[boxV(u, wVer[wAt][i])]?.s || []), ...(live ? [live] : [])]) {
+    x.beginPath(); x.moveTo(s[0], s[1]);
+    for (let j = 2; j < s.length; j += 2) x.lineTo(s[j], s[j + 1]);
+    if (s.length === 2) x.lineTo(s[0] + 0.001, s[1]);
+    x.stroke();
+  }
+}
+const wPoint = (cv, e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.height, (e.clientY - r.top) / r.height]; };
+$('wRow').addEventListener('pointerdown', e => {
+  const cv = e.target.closest('canvas'); if (!cv) return;
+  if (e.pointerType === 'pen') penSeen = true;
+  else if (e.pointerType === 'touch' && penSeen) return; // palm rejection once a stylus has been used
+  e.preventDefault(); cv.setPointerCapture(e.pointerId);
+  wActive = { box: cv.closest('.wbox'), cv, s: wPoint(cv, e) };
+  paintBox(wActive.box, wActive.s);
+});
+$('wRow').addEventListener('pointermove', e => {
+  if (!wActive || !wActive.cv.hasPointerCapture(e.pointerId)) return;
+  for (const ev of e.getCoalescedEvents?.() || [e]) wActive.s.push(...wPoint(wActive.cv, ev));
+  paintBox(wActive.box, wActive.s);
+});
+const wEnd = () => {
+  if (!wActive) return;
+  const { box, s } = wActive, i = +box.dataset.i, u = SENTENCES[wAt][i]; wActive = null;
+  const list = (G[u] ||= []), v = boxV(u, wVer[wAt][i]);
+  (list[v] ||= { s: [] }).s.push(thin(s));
+  gLast = [u, v]; paintBox(box); glyphsChanged(); $('wDone').textContent = `${UNITS.filter(w => G[w]?.length).length} / ${UNITS.length} words`;
+};
+$('wRow').addEventListener('pointerup', wEnd);
+$('wRow').addEventListener('pointercancel', wEnd);
+$('wRow').addEventListener('click', e => {
+  if (!e.target.closest('.wb')) return;
+  const i = +e.target.closest('.wbox').dataset.i, u = SENTENCES[wAt][i], v = boxV(u, wVer[wAt][i]);
+  if (!G[u]?.[v]) return;
+  G[u].splice(v, 1); if (!G[u].length) delete G[u];
+  glyphsChanged(); wRender();
+});
+const wGo = d => { wAt = Math.max(0, Math.min(SENTENCES.length - 1, wAt + d)); localStorage.setItem('hw-wat', wAt); wRender(); };
+$('wPrev').onclick = () => wGo(-1); $('wNext').onclick = () => wGo(1);
+$('gWords').onclick = () => setWords(!wOn);
+$('gJoin').value = joinV();
+$('gJoin').onchange = e => { localStorage.setItem('hw-join', e.target.value); paintAll(); syncPanel(true); };
+
 // ---- save: the original PDF plus every note drawn in as vector strokes
 async function outBytes() {
   const live = notes.filter(n => n.page && n.text.trim());
@@ -930,7 +1018,7 @@ async function outBytes() {
   const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
   const pages = doc.getPages();
   for (const n of live) {
-    const { strokes } = layout(n.text, G, { size: n.size, width: n.w, spacing: n.ls || 0 });
+    const { strokes } = layout(n.text, G, { size: n.size, width: n.w, spacing: n.ls || 0, join: joinV() });
     if (!strokes.length) continue;
     const vp = (await pdf.getPage(n.page)).getViewport({ scale: 1 }); // maps page points to PDF space, page /Rotate included
     // drawSvgPath flips y, so hand it -y to land on the real point

@@ -266,3 +266,17 @@ body.erase .note:hover{opacity:.4}
   .fitrot{display:none}
 }
 @media print{body>*{display:none!important}}
+/* word practice: plain rectangles for now, hover goes darker */
+#wBody{margin:60px 24px 40px}
+.wtop{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:13px;color:var(--title)}
+.wb{height:32px;padding:0 14px;border:0;border-radius:0;background:var(--gray);font:inherit;font-weight:700;color:var(--title);cursor:pointer}
+.wb:hover{background:var(--gray-dark)}
+.wb:disabled{opacity:.35;cursor:default;background:var(--gray)}
+.wb.sm{height:24px;padding:0 8px;font-size:12px;font-weight:400}
+#wRow{display:flex;flex-wrap:wrap;gap:12px}
+.wbox{display:flex;flex-direction:column;gap:4px}
+.wbox canvas{display:block;background:#fafbfc;outline:1px solid var(--gray-dark);touch-action:none;cursor:crosshair}
+.wbox canvas:hover{outline-color:#c8ccd3}
+.wbox .row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--title)}
+#gJoin{font:inherit;font-size:12px;border:0;background:var(--gray);height:28px;padding:0 6px;cursor:pointer}
+#gJoin:hover{background:var(--gray-dark)}
