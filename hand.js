@@ -55,7 +55,22 @@ export function clusters(s) {
   return out;
 }
 
-const WORDCH = /[\p{L}\p{M}\p{N}]/u;
+// clusters, but any span that is a drawn word (longest first) becomes one unit. A span never starts or ends inside a Thai stack.
+// ponytail: tries every length at every position, O(len x maxLen) per word; fine for typed lines
+const longest = glyphs => Math.max(0, ...Object.keys(glyphs).filter(k => k.length > 1).map(k => k.length));
+export function units(word, glyphs, max = longest(glyphs)) {
+  const out = [];
+  let rest = '';
+  for (let i = 0; i < word.length;) {
+    let j = Math.min(word.length, i + max);
+    for (; j >= i + 2; j--) if (glyphs[word.slice(i, j)]?.length && !isMark(word[i]) && !(j < word.length && isMark(word[j]))) break;
+    if (j >= i + 2) { out.push(...clusters(rest), { ch: word.slice(i, j), marks: [] }); rest = ''; i = j; }
+    else rest += word[i++];
+  }
+  return out.concat(clusters(rest));
+}
+
+const WORDCH =/[\p{L}\p{M}\p{N}]/u;
 const hash = k => Math.imul(k + 1, 2654435761) >>> 0;
 const boxes = new WeakMap();
 function bbox(v) {
@@ -119,6 +134,7 @@ export function layout(text, glyphs, { size, width = Infinity, spacing = 0, natu
   const missing = new Set(), strokes = [];
   const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
   let line = 0, maxX = 0, k = 0;
+  const max = longest(glyphs);
   text.split('\n').forEach((para, pi) => {
     if (pi) line++;
     let x = 0;
@@ -131,7 +147,7 @@ export function layout(text, glyphs, { size, width = Infinity, spacing = 0, natu
     }
     for (const word of words) {
       if (!word) continue;
-      const cs = clusters(word).map(c => measure(c, glyphs, k++, missing, spacing / CELL));
+      const cs = units(word, glyphs, max).map(c => measure(c, glyphs, k++, missing, spacing / CELL));
       const w = cs.reduce((a, c) => a + c.adv, 0);
       if (!word.trim()) { if (x > 0) x += w; continue; }      // spaces: none at the start of a line
       if (x > 0 && x + w > W) { line++; x = 0; }              // word does not fit: next line

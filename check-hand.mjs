@@ -1,6 +1,6 @@
 // Self-check for the handwriting engine (hand.js): node check-hand.mjs
 import assert from 'assert';
-import { clusters, layout, pathD, thin, ALL, CORE, CELL, fixThai, readExport } from './hand.js';
+import { clusters, units, layout, pathD, thin, ALL, CORE, CELL, fixThai, readExport } from './hand.js';
 
 // fake glyphs: a base letter is one vertical stroke 0.3..0.5 wide, a mark is a short stroke drawn over a ghost whose right edge is 0.6
 const base = { s: [[0.3, 0.5, 0.5, 0.7]] };
@@ -99,5 +99,15 @@ assert.ok(readExport({ v: 2, glyphs: { 'ที่': [base], a: [{ ...base, a: [0
 assert.strictEqual(readExport({ glyphs: { ['x'.repeat(17)]: [base] } }), null);
 assert.strictEqual(readExport({ glyphs: { a: [{ ...base, a: [1, 2] }] } }), null);
 assert.strictEqual(readExport({ glyphs: { '': [base] } }), null);
+
+// drawn words: the longest drawn word inside a typed word is one unit; it never cuts a Thai stack
+assert.deepStrictEqual(units('the,', { the: [base] }), [{ ch: 'the', marks: [] }, { ch: ',', marks: [] }]);
+assert.deepStrictEqual(units('ที่นี่', { 'ที่': [base] }), [{ ch: 'ที่', marks: [] }, ...clusters('นี่')]);
+assert.deepStrictEqual(units('ที่', { 'ท': [base], 'ที': [base] }), clusters('ที่'));
+assert.deepStrictEqual(units('the', { th: [base], the: [base] }), [{ ch: 'the', marks: [] }]);
+assert.deepStrictEqual(units('ab', { a: [base] }), clusters('ab'));
+const wd = layout('the', { the: [base] }, { size: 10 });
+assert.deepStrictEqual(wd.missing, []); assert.strictEqual(wd.strokes.length, 1);
+assert.deepStrictEqual(layout('(ที่)', { 'ที่': [base], '(': [base], ')': [base] }, { size: 10 }).missing, []);
 
 console.log('hand.js ok');
