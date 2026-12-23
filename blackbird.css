@@ -30,8 +30,7 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 /* hero: the clip first, then the name on the left and the buttons on the right of one row */
 .intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:44px 40px;padding-top:64px}
 .intro .demo{grid-column:1/-1}
-.ihead h1{margin:0;font-size:clamp(22px,2.2vw,28px);line-height:1.15;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
-.phase{font-size:12px;color:var(--muted)} /* the project is still a prototype: plain text, no pill */
+.ihead h1{margin:0;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
 .ihead p{margin:6px 0 0;max-width:500px;font-size:12px;color:var(--muted);line-height:1.5} /* title and subtitle stay tight */
 .ctas{display:flex;flex-wrap:wrap;gap:8px}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:190px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;transition:background-color .15s}
