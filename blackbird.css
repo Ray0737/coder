@@ -26,7 +26,7 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 .btn.danger:hover{background:#c41616}
 
 /* ---- start page: everything on one screen. Intro, four columns, the terms in four columns, a thin footer */
-#home{max-width:880px;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:88px} /* one width and one gap between every section */
+#home{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:72px} /* one width and one gap between every section */
 .intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(72px,16vh,160px)}
 .intro h1{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.15}
 .intro p{margin:6px 0 0;max-width:500px;font-size:12px;color:var(--muted);line-height:1.5} /* title and subtitle stay tight */
@@ -36,13 +36,15 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 .cta.soft{background:var(--soft);color:var(--ink)}
 .cta.soft:hover{background:var(--soft2)}
 .cta .i{width:15px;height:15px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 48px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px}
 .grid article{min-width:0}
 .grid h3{margin:0;font-size:12px}
 .grid p{margin:4px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
 .grid code{font:10.5px Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
 .grid a{color:var(--ink)}
-.terms h2,.doc h2{margin:0 0 28px;font-size:13px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+/* each section: its heading in a left column that stays in view, its items in two columns on the right */
+.feat,.terms,.doc{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:start;padding-top:32px;border-top:1px solid var(--line)}
+.feat h2,.terms h2,.doc h2{margin:0;font-size:13px;position:sticky;top:24px}
 .terms .grid p{font-size:10.5px}
 .doc pre{margin:8px 0 0;padding:10px 12px;background:var(--soft);border-radius:6px;overflow-x:auto}
 .doc pre code{font-size:11px;line-height:1.6;white-space:pre} /* commands copy as one block */
@@ -162,7 +164,8 @@ dialog h2{font:inherit;font-size:15px;margin:0 0 10px}
   .grid p{margin-top:6px}
   .grid h3{font-size:11.5px}
   .grid p,.terms .grid p{font-size:10.5px}
-  .terms h2,.doc h2{font-size:12px;margin-bottom:24px}
+  .feat,.terms,.doc{grid-template-columns:1fr;gap:24px;padding-top:28px}
+  .feat h2,.terms h2,.doc h2{position:static;font-size:12px}
   .doc .grid{grid-template-columns:1fr;gap:32px}
   .doc pre code{font-size:10.5px}
   .tohome{top:12px;left:12px;width:32px;height:32px}
