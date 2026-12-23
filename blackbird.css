@@ -43,9 +43,14 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 .grid code{font:10.5px Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
 .grid a{color:var(--ink)}
 /* each section: its heading in a left column that stays in view, its items in two columns on the right */
-.feat,.terms,.doc{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:start;padding-top:32px;border-top:1px solid var(--line)}
-.feat h2,.terms h2,.doc h2{margin:0;font-size:13px;position:sticky;top:24px}
+.feat,.terms,.doc,.man{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:start;padding-top:32px;border-top:1px solid var(--line)}
+.feat h2,.terms h2,.doc h2,.man h2{margin:0;font-size:13px;position:sticky;top:24px}
 .terms .grid p{font-size:10.5px}
+.grid .wide{grid-column:1/-1}
+.keys{margin:10px 0 0;display:grid;grid-template-columns:150px 1fr 150px 1fr;gap:0 16px;align-items:baseline;font-size:11px;line-height:1.5} /* two key-and-meaning pairs per row */
+.keys dt,.keys dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
+.keys dt{font:10.5px Consolas,monospace;color:var(--ink)}
+.keys dd{color:var(--muted)}
 .doc pre{margin:8px 0 0;padding:10px 12px;background:var(--soft);border-radius:6px;overflow-x:auto}
 .doc pre code{font-size:11px;line-height:1.6;white-space:pre} /* commands copy as one block */
 #home footer{display:flex;align-items:center;gap:16px;padding:18px 0 28px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted)}
@@ -164,10 +169,11 @@ dialog h2{font:inherit;font-size:15px;margin:0 0 10px}
   .grid p{margin-top:6px}
   .grid h3{font-size:11.5px}
   .grid p,.terms .grid p{font-size:10.5px}
-  .feat,.terms,.doc{grid-template-columns:1fr;gap:24px;padding-top:28px}
-  .feat h2,.terms h2,.doc h2{position:static;font-size:12px}
+  .feat,.terms,.doc,.man{grid-template-columns:1fr;gap:24px;padding-top:28px}
+  .feat h2,.terms h2,.doc h2,.man h2{position:static;font-size:12px}
   .doc .grid{grid-template-columns:1fr;gap:32px}
   .doc pre code{font-size:10.5px}
+  .keys{grid-template-columns:130px 1fr}
   .tohome{top:12px;left:12px;width:32px;height:32px}
   #home footer{flex-wrap:wrap;justify-content:space-between;gap:10px 16px;padding:20px 0 32px}
   #home footer span:nth-child(2){order:-1;flex-basis:100%;text-align:left}
