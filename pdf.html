@@ -27,45 +27,31 @@
 <div id="home">
   <section class="intro">
     <h1>Project Blackbird</h1>
-    <p>A project for building AI-driven tools that get tasks done, whether it's homework or paperwork.</p>
-    <p class="lead">We plan to do it with AI: precise, good quality, and fast automation.</p>
+    <p>A project for building AI-driven tools that get tasks done, whether it's homework or paperwork. We plan to do it with AI: precise, good quality, and fast automation. The first tool is a Windows app where you chat with an AI and it fills in a PDF in your own handwriting.</p>
     <div class="ctas">
       <a class="cta" href="https://github.com/Ray0737/Blackbird/releases/latest" target="_blank" rel="noopener"><svg class="i"><use href="#i-win"/></svg>Download for Windows</a>
       <a class="cta soft" href="#hand"><svg class="i"><use href="#i-pen"/></svg>Make your handwriting</a>
     </div>
   </section>
 
-  <section class="block">
-    <h2>What it does now</h2>
-    <div class="cards">
-      <article><h3>Chat, and it writes</h3><p>Open a PDF in the Windows app and tell the AI what to fill in. It writes the answers on the page.</p></article>
-      <article><h3>In your handwriting</h3><p>Every line is drawn with letters you made yourself: Thai, English, Greek and math, fractions included.</p></article>
-      <article><h3>Your choice of AI</h3><p>Claude Code, OpenCode, or your own Claude or OpenAI-style API key. Keys stay encrypted on your PC.</p></article>
-    </div>
+  <section class="grid">
+    <article><h3>Chat, and it writes</h3><p>Open a PDF and tell the AI what to fill in. It reads the page, works out the answers, and writes each one where it belongs, shown step by step. Every line stays editable: move, resize, undo.</p></article>
+    <article><h3>In your handwriting</h3><p>Every line is drawn with letters you made yourself, up to 4 versions each so long answers never repeat. Thai marks sit right, and x², x₁ and stacked fractions come out the way you write them.</p></article>
+    <article><h3>Your choice of AI</h3><p>Claude Code with your subscription, OpenCode, or your own Claude or OpenAI-style API key, including local servers like Ollama. Keys are encrypted on your PC and only go to the provider you pick.</p></article>
+    <article><h3>Open source</h3><p>Everything is on GitHub under the MIT license. Read the <a href="https://github.com/Ray0737/Blackbird" target="_blank" rel="noopener">source code</a>, <a href="https://github.com/Ray0737/Blackbird/issues" target="_blank" rel="noopener">report a problem</a> with the steps and a screenshot, or fork it, run <code>npm run check</code>, and <a href="https://github.com/Ray0737/Blackbird/pulls" target="_blank" rel="noopener">send a change</a>.</p></article>
   </section>
 
-  <section class="block">
-    <h2>Contribute</h2>
-    <div class="cards">
-      <article class="linked"><h3><a href="https://github.com/Ray0737/Blackbird" target="_blank" rel="noopener">Source code</a></h3><p>Everything is on GitHub under the MIT license. Read it, fork it, run it from source.</p></article>
-      <article class="linked"><h3><a href="https://github.com/Ray0737/Blackbird/issues" target="_blank" rel="noopener">Report a problem</a></h3><p>Something broke or wrote in the wrong place? Open an issue with the steps and a screenshot.</p></article>
-      <article class="linked"><h3><a href="https://github.com/Ray0737/Blackbird/pulls" target="_blank" rel="noopener">Send a change</a></h3><p>Fork the repo, run <code>npm run check</code> and <code>npm run ui</code>, then open a pull request.</p></article>
-    </div>
-  </section>
-
-  <section class="block terms">
+  <section class="terms">
     <h2>Terms and agreement</h2>
-    <h3>The software</h3>
-    <p class="tp">Blackbird is free and open source under the <a href="https://github.com/Ray0737/Blackbird/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>: you may use, copy, change and share it if you keep the notice. It comes as is, with no warranty, and the authors are not liable for damage, lost work or wrong answers. OpenCode and the API-key engines are in beta.</p>
-    <h3>Your data</h3>
-    <p class="tp">Your PDFs, lines and chats stay on your PC: no account, no server of our own, no tracking. This page keeps your handwriting in this browser only, so clearing site data erases it; export a copy to keep. API keys are encrypted by Windows and only go to the provider you chose.</p>
-    <h3>The AI you choose</h3>
-    <p class="tp">What the AI needs to do the task (your message, the page text and page images) is sent to the provider you picked, and their terms and privacy policy apply. Any cost is between you and them. AI can be wrong, so check every answer before you hand it in or sign anything.</p>
-    <h3>Fair use</h3>
-    <p class="tp">Use only your own handwriting, never a set made to pass writing off as someone else's. Follow your school's or workplace's rules about AI help; you are responsible for what you hand in. Do not use Blackbird to forge documents, signatures or records, or for anything against the law.</p>
-    <p class="tend">By downloading or using Blackbird you agree to these terms. They may be updated with new versions; the latest version is always on this page.</p>
+    <div class="grid">
+      <article><h3>The software</h3><p>Free and open source under the <a href="https://github.com/Ray0737/Blackbird/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>: use, copy, change and share it if you keep the notice. It comes as is, with no warranty; the authors are not liable for damage, lost work or wrong answers. OpenCode and the API-key engines are in beta.</p></article>
+      <article><h3>Your data</h3><p>Your PDFs, lines and chats stay on your PC: no account, no server of our own, no tracking. This page keeps your handwriting in this browser only, so clearing site data erases it; export a copy to keep.</p></article>
+      <article><h3>The AI you choose</h3><p>What the AI needs for the task (your message, page text and page images) goes to the provider you picked, under their terms and privacy policy. Any cost is between you and them. AI can be wrong: check every answer.</p></article>
+      <article><h3>Fair use</h3><p>Use only your own handwriting. Follow your school's or workplace's rules about AI help; you are responsible for what you hand in. Never use Blackbird to forge documents, signatures or records, or for anything against the law.</p></article>
+    </div>
   </section>
-  <footer><a href="https://github.com/Ray0737/Blackbird" target="_blank" rel="noopener"><svg class="i"><use href="#i-gh"/></svg>Ray0737/Blackbird</a><span>MIT License</span></footer>
+
+  <footer><a href="https://github.com/Ray0737/Blackbird" target="_blank" rel="noopener"><svg class="i"><use href="#i-gh"/></svg>Ray0737/Blackbird</a><span>By downloading or using Blackbird you agree to these terms. The latest version is always on this page.</span><span>MIT License</span></footer>
 </div>
 
 <!-- the handwriting maker: draw every letter once, export the file, write with it in Blackbird (or hand-cli) -->

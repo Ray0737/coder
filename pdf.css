@@ -25,37 +25,30 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 .btn.danger{background:var(--red)}
 .btn.danger:hover{background:#c41616}
 
-/* ---- start page (about-me-2 intro, sections with a hairline under the heading, joined cards) */
-#home{max-width:1100px;margin:0 auto;padding:0 24px}
-.intro{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 0}
-.intro h1{margin:0;font-size:clamp(32px,7vw,56px);line-height:1.15}
-.intro p{margin:10px 0 0;max-width:680px;color:var(--muted);line-height:1.45} /* title and subtitle stay tight */
-.intro .lead{margin-top:4px}
-.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:240px;box-sizing:border-box;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;transition:background-color .15s}
+/* ---- start page: everything on one screen. Intro, four columns, the terms in four columns, a thin footer */
+#home{max-width:1100px;margin:0 auto;padding:0 32px;box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,48px)}
+.intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(24px,6vh,64px)}
+.intro h1{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.15}
+.intro p{margin:6px 0 0;max-width:620px;font-size:12px;color:var(--muted);line-height:1.5} /* title and subtitle stay tight */
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:190px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;transition:background-color .15s}
 .cta:hover{background:#4a4a46;text-decoration:none}
 .cta.soft{background:var(--soft);color:var(--ink)}
 .cta.soft:hover{background:var(--soft2)}
-.cta .i{width:18px;height:18px}
-.block{padding:36px 0}
-.block h2{margin:0 0 20px;font-size:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.cards article{min-width:0}
-.cards h3{margin:0;font-size:15px}
-.cards p{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
-.cards code{font:12px Consolas,monospace;color:var(--ink)}
-.linked{position:relative}
-.linked h3 a::after{content:"";position:absolute;inset:0}
-.linked:hover h3 a{text-decoration:underline;text-underline-offset:3px}
-.terms p{max-width:760px}
-.terms h3{margin:22px 0 6px;font-size:14px}
-.terms h3:first-of-type{margin-top:0}
-.terms .tp{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}
-.terms .tend{margin:22px 0 0;font-size:12px;color:var(--muted)}
-#home footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:28px 0 40px;margin-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-#home footer a{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.cta .i{width:15px;height:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.grid article{min-width:0}
+.grid h3{margin:0;font-size:12px}
+.grid p{margin:4px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
+.grid code{font:10.5px Consolas,monospace;color:var(--ink)}
+.grid a{color:var(--ink)}
+.terms h2{margin:0 0 14px;font-size:13px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.terms .grid p{font-size:10.5px}
+#home footer{display:flex;align-items:center;gap:16px;padding:14px 0 18px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted)}
+#home footer span:nth-child(2){flex:1;text-align:center}
+#home footer a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);white-space:nowrap}
+#home footer .i{width:14px;height:14px}
 #home a:not(.cta):hover{text-decoration:underline;text-underline-offset:3px} /* links underline, buttons change colour */
-#home footer .i{width:16px;height:16px}
 
 /* ---- maker header: back, title + subtitle (tight), and the Windows app */
 .back{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--ink);flex:none}
@@ -156,10 +149,10 @@ dialog h2{font:inherit;font-size:15px;margin:0 0 10px}
 .aB{display:flex;flex-direction:row-reverse;gap:8px;margin-top:18px}
 
 @media (max-width:760px){
-  .cards{grid-template-columns:1fr}
-  .cards{gap:24px}
-  #home{padding:0 16px}
+  #home{padding:0 16px;justify-content:flex-start}
+  .grid{grid-template-columns:1fr 1fr;gap:20px}
   .cta{min-width:0;width:100%}
+  #home footer{flex-wrap:wrap}
   header{padding:0 12px}
   .ht p{display:none}
   .ht h1{white-space:nowrap;font-size:16px}
