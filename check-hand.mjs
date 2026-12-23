@@ -17,7 +17,7 @@ assert.deepStrictEqual(clusters('่'), [{ ch: '', marks: ['่'] }]);
 assert.strictEqual(new Set(ALL).size, ALL.length, 'duplicate in SETS');
 
 // one line, the right width, nothing missing
-const one = layout('ab', G, { size: 10 });
+const one = layout('ab', G, { size: 10, join: 'none' });
 assert.deepStrictEqual(one.missing, []);
 assert.strictEqual(one.strokes.length, 2);
 assert.ok(Math.abs(one.width - (0.2 + 0.03 + 0.2) * 10 * CELL) < 1e-9, 'width ' + one.width);
@@ -80,7 +80,7 @@ assert.strictEqual(readExport(null), null);
 
 // variants: a letter drawn twice (1 stroke vs 2) uses both shapes over a long run, and the same text picks the same ones
 const two = { s: [[0.3, 0.5, 0.5, 0.7], [0.3, 0.6, 0.5, 0.6]] };
-const run = t => layout(t, { a: [base, two] }, { size: 10, width: 1e6 }).strokes.length;
+const run = t => layout(t, { a: [base, two] }, { size: 10, width: 1e6, join: 'none' }).strokes.length;
 const n = run('a'.repeat(40));
 assert.ok(n > 40 && n < 80, 'both variants used: ' + n);
 assert.strictEqual(run('a'.repeat(40)), n);
@@ -109,5 +109,23 @@ assert.deepStrictEqual(units('ab', { a: [base] }), clusters('ab'));
 const wd = layout('the', { the: [base] }, { size: 10 });
 assert.deepStrictEqual(wd.missing, []); assert.strictEqual(wd.strokes.length, 1);
 assert.deepStrictEqual(layout('(ที่)', { 'ที่': [base], '(': [base], ')': [base] }, { size: 10 }).missing, []);
+
+// connectors: letters that touch inside a word get a link from one's exit to the next one's entry
+const cur = { s: [[0.3, 0.6, 0.5, 0.6]] }, CG = { a: [cur], b: [cur], ก: [cur], น: [cur], the: [cur], '+': [cur] };
+const lk = (t, o = {}) => layout(t, CG, { size: 10, natural: false, ...o }).strokes;
+assert.strictEqual(lk('ab').length, 3, 'English letters not joined');
+assert.strictEqual(lk('ab', { join: 'none' }).length, 2, 'join none still joins');
+assert.strictEqual(lk('กน').length, 2, 'Thai joined by default');
+assert.strictEqual(lk('กน', { join: 'all' }).length, 3, 'Thai not joined with all');
+assert.strictEqual(lk('a b').length, 2, 'joined across a space');
+const [s0, cn, s2] = lk('ab');
+assert.deepStrictEqual(cn.slice(0, 2), s0.slice(-2)); assert.deepStrictEqual(cn.slice(-2), s2.slice(0, 2));
+assert.strictEqual(lk('aaaa', { width: 2.1 * 0.23 * 10 * CELL }).length, 6, 'connector across a line break');
+assert.strictEqual(lk('athe').length, 3, 'drawn word not joined to its neighbour');
+assert.strictEqual(lk('a+b').length, 3, 'symbol joined');
+assert.strictEqual(lk('aก').length, 2, 'joined across scripts');
+// a stored anchor wins over the auto one
+const an = layout('ab', { a: [{ ...cur, a: [0.3, 0.6, 0.4, 0.65] }], b: [cur] }, { size: 1, natural: false }).strokes[1];
+assert.ok(Math.abs(an[1] / CELL - 0.65 + 0.18) < 1e-9, 'anchor y ' + an[1] / CELL);
 
 console.log('hand.js ok');

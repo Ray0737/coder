@@ -18,6 +18,7 @@ const TALL = 'ปฝฟฬ';                  // consonants with a tall right st
 const TALL_SHIFT = 0.05;
 const DESC = 'ฎฏญฐ';                  // consonants with a tail under the line: below-vowels drop under it
 const DROP = 0.11;
+const JOIN_MAX = 0.35;                // longest gap a connector bridges, in cells
 const WOBBLE = { y: 0.003, scale: 0.012, slant: 0.03 }; // per-letter variation steps, so repeats don't look stamped
 
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCharCode(a + i)).join('');
@@ -113,10 +114,14 @@ function draw(m, x, line, out, natural) {
   const k = 1 + step(13, 2) * WOBBLE.scale, sl = step(18, 2) * WOBBLE.slant / 2; // a little size and lean
   // marks share the base letter's transform, so stacks stay lined up
   const put = (s, dx, dy) => out.push(place(s, dx, dy, x, ty + GUIDES.base, k, sl));
-  let right = x;
+  let right = x, ends = null;
   if (m.base) {
-    for (const s of m.base.v.s) if (s.length) put(s, x - m.base.b.x0, ty);
-    right = x + m.base.b.x1 - m.base.b.x0;
+    const { v, b } = m.base, ss = v.s.filter(s => s.length);
+    for (const s of ss) put(s, x - b.x0, ty);
+    right = x + b.x1 - b.x0;
+    // join anchors: stored, or where the first stroke starts and the last one ends
+    const a = v.a || (ss.length && [ss[0][0], ss[0][1], ss.at(-1).at(-2), ss.at(-1).at(-1)]);
+    if (a) { const p = place(a, x - b.x0, ty, x, ty + GUIDES.base, k, sl); ends = { entry: p.slice(0, 2), exit: p.slice(2) }; }
   }
   if (TALL.includes(m.c.ch)) right -= TALL_SHIFT;
   const raise = m.c.marks.some(c => UPPER.includes(c)) ? RAISE : 0, drop = DESC.includes(m.c.ch) ? DROP : 0;
@@ -124,11 +129,23 @@ function draw(m, x, line, out, natural) {
     const dy = ty + (TONE.includes(mk.ch) ? raise : LOWER.includes(mk.ch) ? drop : 0);
     for (const s of mk.v.s) if (s.length) put(s, right - (mk.v.r ?? 0.6), dy);
   }
+  return ends;
+}
+
+// which connector setting lets a letter join (a drawn word joins by its first and last letter); symbols never join
+const script = ch => !ch ? null : /[A-Za-z]/.test(ch) ? 'en' : /[\u0E01-\u0E5B]/.test(ch) ? 'th' : null;
+const joins = (join, sc) => sc && (join === 'all' || (join === 'en' && sc === 'en'));
+// ponytail: one fixed curve shape and a distance cutoff; upgrade = learn connector shapes from the drawn words
+function connector([x1, y1], [x2, y2]) {
+  const cx = (x1 + x2) / 2, cy = Math.max(y1, y2) + 0.02, out = [];
+  for (let i = 0; i <= 5; i++) { const t = i / 5, u = 1 - t; out.push(u * u * x1 + 2 * u * t * cx + t * t * x2, u * u * y1 + 2 * u * t * cy + t * t * y2); }
+  return out;
 }
 
 // text -> strokes in points, relative to the box's top-left. width = box width in points (Infinity = one line per paragraph).
 // spacing = extra gap between letters, in font sizes (negative packs them tighter); natural = small per-letter wobble
-export function layout(text, glyphs, { size, width = Infinity, spacing = 0, natural = true }) {
+// join = connectors between letters that touch: 'none', 'en' (English only) or 'all' (English and Thai)
+export function layout(text, glyphs, { size, width = Infinity, spacing = 0, natural = true, join = 'en' }) {
   text = text.replace(SAME_RE, c => SAME[c]);
   const cell = size * CELL, W = width / cell;
   const missing = new Set(), strokes = [];
@@ -151,9 +168,13 @@ export function layout(text, glyphs, { size, width = Infinity, spacing = 0, natu
       const w = cs.reduce((a, c) => a + c.adv, 0);
       if (!word.trim()) { if (x > 0) x += w; continue; }      // spaces: none at the start of a line
       if (x > 0 && x + w > W) { line++; x = 0; }              // word does not fit: next line
+      let prev = null;
       for (const c of cs) {
         if (x > 0 && x + c.adv > W) { line++; x = 0; }        // word wider than the box: break inside it
-        draw(c, x, line, strokes, natural);
+        const n = strokes.length, ends = draw(c, x, line, strokes, natural), sc = script(c.c.ch[0]);
+        if (prev && ends && prev.line === line && prev.sc === sc && joins(join, sc) && Math.hypot(ends.entry[0] - prev.exit[0], ends.entry[1] - prev.exit[1]) < JOIN_MAX)
+          strokes.splice(n, 0, connector(prev.exit, ends.entry));
+        prev = ends && { exit: ends.exit, line, sc: script(c.c.ch.at(-1)) };
         x += c.adv; maxX = Math.max(maxX, x - (c.base ? GAP + spacing / CELL : 0));
       }
     }
