@@ -1,5 +1,6 @@
 // Self-check for the handwriting engine (hand.js): node check-hand.mjs
 import assert from 'assert';
+import { SENTENCES, UNITS } from './hand-words.js';
 import { clusters, units, layout, pathD, thin, ALL, CORE, CELL, fixThai, readExport } from './hand.js';
 
 // fake glyphs: a base letter is one vertical stroke 0.3..0.5 wide, a mark is a short stroke drawn over a ghost whose right edge is 0.6
@@ -127,5 +128,18 @@ assert.strictEqual(lk('aก').length, 2, 'joined across scripts');
 // a stored anchor wins over the auto one
 const an = layout('ab', { a: [{ ...cur, a: [0.3, 0.6, 0.4, 0.65] }], b: [cur] }, { size: 1, natural: false }).strokes[1];
 assert.ok(Math.abs(an[1] / CELL - 0.65 + 0.18) < 1e-9, 'anchor y ' + an[1] / CELL);
+
+// practice data: every unit is drawable, appears at least twice (2 versions), and the mix is as planned
+const count = {}; for (const u of SENTENCES.flat()) count[u] = (count[u] || 0) + 1;
+assert.deepStrictEqual(UNITS, Object.keys(count));
+for (const u of UNITS) {
+  assert.ok([...u].length >= 2 && [...u].length <= 16, 'unit length ' + u);
+  assert.ok([...u].every(c => ALL.includes(c) || c === 'ำ'), 'undrawable unit ' + u);
+  assert.ok(count[u] >= 2, 'unit once only ' + u);
+}
+const en = UNITS.filter(u => /^[a-z]+$/.test(u)).length, th = UNITS.filter(u => /[\u0E01-\u0E5B]/.test(u)).length;
+assert.ok(en >= 55 && th >= 110 && UNITS.length - en - th >= 12, `mix ${en} ${th} ${UNITS.length - en - th}`);
+assert.ok(SENTENCES.length >= 25 && SENTENCES.length <= 40 && SENTENCES.every(r => r.length >= 3 && r.length <= 12), 'sentence sizes');
+assert.ok(SENTENCES.every(r => new Set(r).size === r.length), 'unit twice in one sentence');
 
 console.log('hand.js ok');
