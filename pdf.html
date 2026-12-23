@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Handwriting · Coder</title>
+<title>Project Blackbird</title>
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow"> <!-- secret tool: not linked, not indexed -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -18,14 +18,61 @@
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></symbol>
   <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.4 10.4 4.4v7.1H3zm8.4-1.1L21 3v8.5h-9.6zM3 12.5h7.4v7.1L3 18.6zm8.4 0H21V21l-9.6-1.3z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
 </svg>
 
+<!-- start page: what the project is, the Windows app, how to help, the terms -->
+<div id="home">
+  <section class="intro">
+    <h1>Project Blackbird</h1>
+    <p>A project for building AI-driven tools that get tasks done, whether it's homework or paperwork.</p>
+    <p class="lead">We plan to do it with AI: precise, good quality, and fast automation.</p>
+    <div class="ctas">
+      <a class="cta" href="https://github.com/Ray0737/Blackbird/releases/latest" target="_blank" rel="noopener"><svg class="i"><use href="#i-win"/></svg>Download for Windows</a>
+      <a class="cta soft" href="#hand"><svg class="i"><use href="#i-pen"/></svg>Make your handwriting</a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>What it does now</h2>
+    <div class="cards">
+      <article><h3>Chat, and it writes</h3><p>Open a PDF in the Windows app and tell the AI what to fill in. It writes the answers on the page.</p></article>
+      <article><h3>In your handwriting</h3><p>Every line is drawn with letters you made yourself: Thai, English, Greek and math, fractions included.</p></article>
+      <article><h3>Your choice of AI</h3><p>Claude Code, OpenCode, or your own Claude or OpenAI-style API key. Keys stay encrypted on your PC.</p></article>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Contribute</h2>
+    <div class="cards">
+      <article class="linked"><h3><a href="https://github.com/Ray0737/Blackbird" target="_blank" rel="noopener">Source code</a></h3><p>Everything is on GitHub under the MIT license. Read it, fork it, run it from source.</p></article>
+      <article class="linked"><h3><a href="https://github.com/Ray0737/Blackbird/issues" target="_blank" rel="noopener">Report a problem</a></h3><p>Something broke or wrote in the wrong place? Open an issue with the steps and a screenshot.</p></article>
+      <article class="linked"><h3><a href="https://github.com/Ray0737/Blackbird/pulls" target="_blank" rel="noopener">Send a change</a></h3><p>Fork the repo, run <code>npm run check</code> and <code>npm run ui</code>, then open a pull request.</p></article>
+    </div>
+  </section>
+
+  <section class="block terms">
+    <h2>Terms and agreement</h2>
+    <ul>
+      <li>Blackbird is free and open source under the MIT license. It is provided as is, with no warranty.</li>
+      <li>Your PDFs and handwriting stay on your device. This page keeps your letters in this browser only.</li>
+      <li>The AI you pick has its own terms. What you send goes to that provider (Anthropic, OpenAI, OpenCode or the server you set).</li>
+      <li>Use only your own handwriting, and follow your school's or workplace's rules about AI help. You are responsible for what you hand in.</li>
+      <li>By downloading or using Blackbird you agree to these terms.</li>
+    </ul>
+  </section>
+  <footer><a href="https://github.com/Ray0737/Blackbird" target="_blank" rel="noopener"><svg class="i"><use href="#i-gh"/></svg>Ray0737/Blackbird</a><span>MIT License</span></footer>
+</div>
+
 <!-- the handwriting maker: draw every letter once, export the file, write with it in Blackbird (or hand-cli) -->
-<header>
+<header id="mkHead" hidden>
+  <a class="back" href="#" aria-label="Back to Project Blackbird"><svg class="i"><use href="#i-back"/></svg></a>
   <div class="ht"><h1>My handwriting</h1><p>Draw every letter once, then export the file and import it in Blackbird.</p></div>
   <a class="app" href="https://github.com/Ray0737/Blackbird/releases/latest" target="_blank" rel="noopener"><svg class="i"><use href="#i-win"/></svg>Blackbird for Windows<svg class="i"><use href="#i-dl"/></svg></a>
 </header>
-<main id="gview">
+<main id="gview" hidden>
   <div class="gside" id="gSide"></div>
   <div id="gMain"></div>
   <input type="file" id="gFile" accept="application/json,.json" hidden>
@@ -86,8 +133,14 @@ const editor = createHandEditor($('gSide'), $('gMain'), {
   changed: saveGlyphs, join: joinV, setJoin: v => localStorage.setItem('hw-join', v),
   importFile, exportFile, ask, icon: n => `<svg class="i"><use href="#i-${n}"/></svg>`,
 });
-await document.fonts.load('40px "LINE Seed"', 'กA'); // the faint guide letters use the font
-editor.goTo();
+// two views on one page: the start page, and the maker at #hand
+const route = async () => {
+  const mk = location.hash === '#hand';
+  $('home').hidden = mk; $('mkHead').hidden = $('gview').hidden = !mk; document.body.classList.toggle('maker', mk);
+  if (mk) { await document.fonts.load('40px "LINE Seed"', 'กA'); editor.goTo(); } // the faint guide letters use the font
+  else scrollTo(0, 0);
+};
+addEventListener('hashchange', route); route();
 </script>
 </body>
 </html>

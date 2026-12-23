@@ -5,7 +5,8 @@
 @font-face{font-family:"LINE Seed";src:url(assets/fonts/lineseedsansth_bd.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--ink:#1a1a1a;--muted:#77776f;--paper:#fff;--line:#ececea;--soft:#f3f3f1;--soft2:#e9e9e6;--red:#f5423d;--hh:72px}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%;overflow:hidden}
+html,body{margin:0}
+body.maker{height:100vh;overflow:hidden}
 body{font:700 13px/1.5 "LINE Seed",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 button,input,select{font:inherit;color:inherit}
 ::selection{background:var(--ink);color:#fff}
@@ -24,7 +25,37 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 .btn.danger{background:var(--red)}
 .btn.danger:hover{background:#c41616}
 
-/* ---- header: title + subtitle (tight), and the Windows app */
+/* ---- start page (about-me-2 intro, sections with a hairline under the heading, joined cards) */
+#home{max-width:1100px;margin:0 auto;padding:0 24px}
+.intro{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 0}
+.intro h1{margin:0;font-size:clamp(32px,7vw,56px);line-height:1.15}
+.intro p{margin:10px 0 0;max-width:680px;color:var(--muted);line-height:1.45} /* title and subtitle stay tight */
+.intro .lead{margin-top:4px}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:240px;box-sizing:border-box;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;transition:background-color .15s}
+.cta:hover{background:#4a4a46;text-decoration:none}
+.cta.soft{background:var(--soft);color:var(--ink)}
+.cta.soft:hover{background:var(--soft2)}
+.cta .i{width:18px;height:18px}
+.block{padding:36px 0}
+.block h2{margin:0 0 20px;font-size:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px}
+.cards article{min-width:0;padding:24px}
+.cards article+article{border-left:1px solid var(--line)}
+.cards h3{margin:0;font-size:15px}
+.cards p{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.cards code{font:12px Consolas,monospace;color:var(--ink)}
+.linked{position:relative}
+.linked h3 a::after{content:"";position:absolute;inset:0}
+.linked:hover h3 a{text-decoration:underline;text-underline-offset:3px}
+.terms ul{margin:0;padding:0 0 0 18px;display:grid;gap:8px;max-width:760px;font-size:13px;line-height:1.5;color:var(--muted)}
+#home footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:28px 0 40px;margin-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+#home footer a{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+#home footer .i{width:16px;height:16px}
+
+/* ---- maker header: back, title + subtitle (tight), and the Windows app */
+.back{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--ink);flex:none}
+.back:hover{background:var(--soft2)}
 header{position:fixed;inset:0 0 auto;height:var(--hh);box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--paper)}
 .ht{flex:1;min-width:0}
 .ht h1{margin:0;font-size:18px;line-height:1.3}
@@ -47,8 +78,17 @@ header{position:fixed;inset:0 0 auto;height:var(--hh);box-sizing:border-box;disp
 #hSets small{font-size:10px;opacity:.7;font-variant-numeric:tabular-nums}
 .field{display:flex;align-items:center;gap:10px;height:30px;font-size:12px;color:var(--muted);white-space:nowrap}
 .field input[type=range]{flex:1;min-width:0}
-.field select{border:0;border-bottom:1px solid var(--line);background:none;outline:0;padding:2px 0;cursor:pointer;color:var(--ink);flex:1}
-.field select:hover,.field select:focus{border-bottom-color:var(--ink)}
+/* our own dropdown: an underlined button and a small list under it */
+.dd{position:relative;flex:1;min-width:0}
+.ddb{display:flex;align-items:center;width:100%;height:26px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;color:var(--ink);text-align:left;outline:0}
+.ddb span{flex:1}
+.ddb::after{content:"";flex:none;box-sizing:border-box;width:8px;height:8px;margin:-4px 4px 0 0;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s,margin .15s}
+.ddb:hover,.ddb:focus-visible,.ddb[aria-expanded="true"]{border-bottom-color:var(--ink)}
+.ddb[aria-expanded="true"]::after{margin-top:4px;transform:rotate(-135deg);border-color:var(--ink)}
+.ddm{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:10;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #1a1a1a14;display:flex;flex-direction:column;gap:2px}
+.ddm button{height:30px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--muted);text-align:left;cursor:pointer;outline:0}
+.ddm button:hover,.ddm button:focus-visible{background:var(--soft);color:var(--ink)}
+.ddm button[aria-selected="true"]{background:var(--ink);color:#fff}
 input.val{width:40px;min-width:0;height:20px;border:0;border-bottom:1px solid transparent;background:none;outline:0;padding:0 2px;font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
 input.val:hover{border-bottom-color:var(--line);color:var(--ink)}
 input.val:focus{border-bottom-color:var(--ink);color:var(--ink)}
@@ -112,6 +152,10 @@ dialog h2{font:inherit;font-size:15px;margin:0 0 10px}
 .aB{display:flex;flex-direction:row-reverse;gap:8px;margin-top:18px}
 
 @media (max-width:760px){
+  .cards{grid-template-columns:1fr}
+  .cards article+article{border-left:0;border-top:1px solid var(--line)}
+  #home{padding:0 16px}
+  .cta{min-width:0;width:100%}
   header{padding:0 12px}
   .ht p{display:none}
   .ht h1{white-space:nowrap;font-size:16px}

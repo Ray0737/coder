@@ -6,6 +6,7 @@ import { SETS, GUIDES, thin, isMark, anchors } from './hand.js';
 const VARS = 4, PENPX = 120; // versions per letter; card size the pen slider's px refer to
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const label = c => isMark(c) ? '◌' + c : c;
+const JOINS = [['none', 'Off'], ['en', 'English'], ['all', 'English + Thai']];
 
 // side = left-pane controls, main = the drawing area. G is the shared glyph map (edited in place).
 // pen() / setPen(r) = pen width as a share of the cell; changed() after every edit; joinOn() = connectors are on.
@@ -22,7 +23,8 @@ export function createHandEditor(side, main, { G, pen, setPen, changed, join, se
     <div id="hSets"></div>
     <span class="hl">Pen</span>
     <label class="field"><span>Width</span><input type="range" id="hPen" min="1" max="10" step="0.1" aria-label="Pen width"><input class="val" type="number" id="hPenV" min="1" max="10" step="0.1" aria-label="Pen width in px" title="Pen width (px)"></label>
-    <label class="field"><span>Join</span><select id="hJoin" aria-label="Join letters"><option value="none">Off</option><option value="en">English</option><option value="all">English + Thai</option></select></label>
+    <div class="field"><span>Join</span><div class="dd" id="hJoin"><button class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-label="Join letters"><span></span></button>
+      <div class="ddm" role="listbox" hidden>${JOINS.map(([v, t]) => `<button role="option" data-j="${v}">${t}</button>`).join('')}</div></div></div>
     <button class="toggle" id="hPts" aria-pressed="false" title="Show where each letter's link starts and ends, and drag them"><span>Join points</span><i class="sw"></i></button>
     <div class="hfoot"><button class="btn" id="hImp" title="Load a handwriting file (also the web tool's)">${icon('upload')}Import</button><button class="btn" id="hExp" title="Save your handwriting to a file">${icon('dl')}Export</button><span class="grow"></span><button class="btn danger" id="hClear" title="Clear all handwriting">${icon('trash')}Clear</button></div></div>`;
   main.innerHTML = `<div class="gbar" id="hBar"><b id="hSetT"></b><span class="lbl" id="hSetN"></span><span class="grow"></span><div class="seg" id="hFilt"><button data-f="all">All</button><button data-f="todo">To draw</button><button data-f="done">Drawn</button></div></div><div id="hGrid"></div>`;
@@ -152,8 +154,19 @@ export function createHandEditor(side, main, { G, pen, setPen, changed, join, se
       edited(); render();
     }
   });
-  $('hJoin').value = join();
-  $('hJoin').onchange = e => { setJoin(e.target.value); render(); changed(); };
+  // Join: our own dropdown (button + list), closes on a pick, a click elsewhere or Esc
+  const dd = $('hJoin'), ddb = dd.querySelector('.ddb'), ddm = dd.querySelector('.ddm');
+  const ddShow = () => { ddb.querySelector('span').textContent = JOINS.find(j => j[0] === join())[1]; for (const o of ddm.children) o.setAttribute('aria-selected', o.dataset.j === join()); };
+  const ddOpen = on => { ddm.hidden = !on; ddb.setAttribute('aria-expanded', on); if (on) ddm.querySelector('[aria-selected="true"]')?.focus(); };
+  ddb.onclick = e => { e.stopPropagation(); ddOpen(ddm.hidden); };
+  ddm.onclick = e => { const o = e.target.closest('[data-j]'); if (!o) return; e.stopPropagation(); setJoin(o.dataset.j); ddShow(); ddOpen(false); ddb.focus(); render(); changed(); };
+  ddm.onkeydown = e => {
+    const os = [...ddm.children], i = os.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); os[(i + (e.key === 'ArrowDown' ? 1 : -1) + os.length) % os.length].focus(); }
+    else if (e.key === 'Escape') { e.stopPropagation(); ddOpen(false); ddb.focus(); }
+  };
+  addEventListener('click', () => ddOpen(false));
+  ddShow();
   $('hPen').oninput = e => { setPen(+e.target.value / PENPX); render(); changed(); };
   $('hPenV').onchange = e => { // typed width, pulled inside the slider's range
     const v = parseFloat(e.target.value); if (!Number.isFinite(v)) { e.target.value = (pen() * PENPX).toFixed(1); return; }
