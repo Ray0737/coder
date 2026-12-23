@@ -150,7 +150,7 @@
     </div>
     <div class="feats">
       <div><svg class="i"><use href="#i-lock"/></svg><b>Stays on your device</b><span>Files open in this browser. Nothing is uploaded.</span><small>Your handwriting is kept in this browser as well. Download saves the PDF with your writing in it.</small></div>
-      <div><svg class="i"><use href="#i-pen"/></svg><b>Your own handwriting</b><span id="eHw"></span><small>Draw each letter once, add up to 4 versions so long answers never repeat. Greek and math symbols too.</small></div>
+      <div><svg class="i"><use href="#i-pen"/></svg><b>Your own handwriting</b><span id="eHw"></span><small>Draw each letter once, add up to 4 versions so long answers never repeat. Greek and math symbols included.</small></div>
       <div><svg class="i"><use href="#i-split"/></svg><b>Tabs and split view</b><span>Open many PDFs and read two side by side.</span><small>Press + in the top bar for a new tab. The home button brings you back here.</small></div>
     </div>
     <div class="keys"><span><kbd>Ctrl</kbd><kbd>O</kbd> Open</span><span><kbd>Ctrl</kbd><kbd>F</kbd> Find</span><span><kbd>Ctrl</kbd><kbd>S</kbd> Download</span><span><kbd>Ctrl</kbd><kbd>P</kbd> Print</span><span><kbd>Ctrl</kbd><kbd>Z</kbd> Undo</span></div>
@@ -537,7 +537,7 @@ let erasing = false;
 let penR = +localStorage.getItem('hw-pen') || 3.2 / 96; // pen width as a share of the glyph cell
 const penK = () => penR * CELL;                          // the same, in font sizes
 const drawnCount = () => [...CORE].filter(c => G[c]?.length).length;
-const ready = () => drawnCount() === CORE.length; // the core set must be drawn (Greek/Math/x² are optional) before writing on a PDF
+const ready = () => drawnCount() === CORE.length; // every set (Greek, Math and x² included) must be drawn before writing on a PDF
 
 const calc = v => `calc(var(--scale-factor)*${v}px)`;
 const sfOf = div => parseFloat(getComputedStyle(div).getPropertyValue('--scale-factor')) || 1;
@@ -907,11 +907,11 @@ gview.addEventListener('keydown', e => {
 });
 $('gExp').onclick = () => {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 1, pen: penR, glyphs: G })], { type: 'application/json' })); // hand-cli reads this file too
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 2, pen: penR, glyphs: G })], { type: 'application/json' })); // hand-cli reads this file too
   a.download = 'my-handwriting.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
 };
 $('gImp').onclick = () => $('gFile').click();
-// imported files come from outside: accept only one-letter keys with arrays of finite numbers
+// imported files come from outside: readExport accepts only short keys with arrays of finite numbers
 $('gFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   let o; try { o = JSON.parse(await f.text()); } catch { return ask({ title: 'Wrong file', text: 'That file is not a handwriting export.' }); }

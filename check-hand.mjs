@@ -76,7 +76,6 @@ assert.strictEqual(fixThai('\u0E40\u0E1B\uF712\u0E19 \u0E43\u0E0A\uF70B \u0E19\u
 assert.deepStrictEqual(readExport({ v: 1, pen: 0.03, glyphs: { ก: [base] } }), { glyphs: { ก: [base] }, pen: 0.03 });
 assert.deepStrictEqual(readExport({ ก: [base] }), { glyphs: { ก: [base] }, pen: undefined });
 assert.strictEqual(readExport({ ก: [{ s: [[0, 'x']] }] }), null);
-assert.strictEqual(readExport({ glyphs: { ab: [base] } }), null);
 assert.strictEqual(readExport(null), null);
 
 // variants: a letter drawn twice (1 stroke vs 2) uses both shapes over a long run, and the same text picks the same ones
@@ -87,8 +86,18 @@ assert.ok(n > 40 && n < 80, 'both variants used: ' + n);
 assert.strictEqual(run('a'.repeat(40)), n);
 
 // optional sets: Greek/math are in the editor list but not in the gate; lookalikes reuse one drawing
-assert.ok(ALL.includes('α') && ALL.includes('∫') && ALL.includes('²') && !CORE.includes('α') && CORE.includes('ก'));
+// every set is mandatory now, physics extras included; lookalikes reuse one drawing
+assert.strictEqual(CORE, ALL);
+assert.ok(['α', '∫', '²', 'ϑ', 'ϖ', 'ℓ', '∯', 'ก'].every(c => CORE.includes(c)));
 const mu = { s: [[0.3, 0.5, 0.5, 0.7]] };
 assert.deepStrictEqual(layout('\u00b5 \u2126 \u0391', { 'μ': [mu], 'Ω': [mu], A: [mu] }, { size: 10 }).missing, []);
+assert.deepStrictEqual(layout('⟂', { '⊥': [mu] }, { size: 10 }).missing, []);
+
+// v2 exports: 4 versions, word keys, join anchors; junk keys and anchors are refused
+assert.ok(readExport({ v: 2, glyphs: { a: [base, base, base, base] } }), '4 variants rejected');
+assert.ok(readExport({ v: 2, glyphs: { 'ที่': [base], a: [{ ...base, a: [0.3, 0.5, 0.5, 0.7] }] } }), 'word key or anchor rejected');
+assert.strictEqual(readExport({ glyphs: { ['x'.repeat(17)]: [base] } }), null);
+assert.strictEqual(readExport({ glyphs: { a: [{ ...base, a: [1, 2] }] } }), null);
+assert.strictEqual(readExport({ glyphs: { '': [base] } }), null);
 
 console.log('hand.js ok');

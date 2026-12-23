@@ -2,7 +2,8 @@
 // so pdf.html draws the result as SVG on screen and writes the same strokes into the saved PDF.
 //
 // A glyph is drawn in a square cell, coordinates 0..1, y down. Guides: TOP 0.2, CAP 0.35, MID 0.5, BASE 0.7, DESC 0.86.
-// Store shape: { "ก": [ { s: [[x,y,x,y,...], ...], r?: 0.61 }, ... up to 3 variants ] }
+// Store shape: { "ก": [ { s: [[x,y,x,y,...], ...], r?: 0.61, a?: [inX,inY,outX,outY] }, ... up to 4 variants ], "the": [...] }
+// A key longer than one character is a drawn word: same cell height, wider x range.
 // r (marks only) is the right edge of the ghost ก the mark was drawn over; it lines the mark up with the real base.
 
 export const CELL = 2.2;              // cell height in font sizes, so x-height (0.2 cell) is about 0.44 of the size, like a real font
@@ -33,15 +34,14 @@ export const SETS = [
   ['a–z', range(97, 122)],
   ['Bullet & ตัวเลข', range(48, 57) + '•◦▪→✓✗★'],
   ['สัญลักษณ์', '.,!?;:-()[]{}"\'/' + String.fromCharCode(92) + '|`@#$%&*+=_~<>^°×÷±≈≠≤≥√∞฿'],
-  // optional sets (third field): not needed before writing on a PDF
-  ['Greek', 'αβγδεζηθικλμνξοπρστυφχψωϕϵς' + 'ΓΔΘΛΞΠΣΦΨΩ', 1],
-  ['Math', '∑∏∫∬∮∂∇∛∝∴∵∈∉∋⊂⊃⊆⊇∪∩∅∀∃¬∧∨⇒⇔↔←↑↓⇌∠⊥∥△□○∘≡≅∼≃≪≫∓·′″‰ℝℕℤℚℂℏÅ℃⌊⌋⌈⌉⟨⟩⊕⊗', 1],
-  ['x² x₂', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ' + '₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₓ' + '½⅓¼¾', 1],
+  ['Greek', 'αβγδεζηθικλμνξοπρστυφχψωϕϵςϑϖ' + 'ΓΔΘΛΞΠΣΦΨΩ'],
+  ['Math', '∑∏∫∬∮∯∂∇∛∝∴∵∈∉∋⊂⊃⊆⊇∪∩∅∀∃¬∧∨⇒⇔↔←↑↓⇌∠⊥∥△□○∘≡≅∼≃≪≫∓·′″‰ℝℕℤℚℂℏℓÅ℃⌊⌋⌈⌉⟨⟩⊕⊗'],
+  ['x² x₂', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ' + '₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₓ' + '½⅓¼¾'],
 ];
 export const ALL = SETS.map(s => s[1]).join('');
-export const CORE = SETS.filter(s => !s[2]).map(s => s[1]).join(''); // the set that must be drawn before writing
+export const CORE = ALL; // every set must be drawn before writing
 // lookalikes reuse one drawing: micro/ohm/increment signs, minus, Greek capitals that are Latin letters
-const SAME = { 'µ': 'μ', '\u2126': 'Ω', '∆': 'Δ', '\u212B': 'Å', '−': '-', '∙': '·', ...Object.fromEntries([...'ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ'].map((c, i) => [c, 'ABEZHIKMNOPTYX'[i]])) };
+const SAME = { 'µ': 'μ', '\u2126': 'Ω', '∆': 'Δ', '\u212B': 'Å', '−': '-', '∙': '·', '⟂': '⊥', ...Object.fromEntries([...'ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ'].map((c, i) => [c, 'ABEZHIKMNOPTYX'[i]])) };
 const SAME_RE = new RegExp('[' + Object.keys(SAME).join('') + ']', 'g');
 
 // Thai: a base letter plus the marks stacked on it. ำ is ํ on the base plus า after it.
@@ -155,10 +155,12 @@ export function layout(text, glyphs, { size, width = Infinity, spacing = 0, natu
 const THAI_PUA = '\u0E10\u0E34\u0E35\u0E36\u0E37\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E0D\u0E31\u0E4D\u0E47\u0E48\u0E49\u0E4A\u0E4B\u0E4C\u0E38\u0E39\u0E3A';
 export const fixThai = s => s.replace(/[\uF700-\uF71A]/g, c => THAI_PUA[c.charCodeAt(0) - 0xF700]).replace(/\u0E4D([\u0E48-\u0E4B]?)\u0E32/g, '$1\u0E33'); // nikhahit + aa = sara am
 
-// a handwriting export file: { v: 1, pen, glyphs } (older exports are the bare glyph map).
-// It comes from outside, so accept only one-letter keys with arrays of finite numbers. -> { glyphs, pen } or null
-const validGlyphs = o => o && typeof o === 'object' && !Array.isArray(o) && Object.entries(o).every(([k, l]) => [...k].length === 1 && Array.isArray(l) && l.length <= 3
-  && l.every(v => Array.isArray(v?.s) && v.s.every(s => Array.isArray(s) && s.length % 2 === 0 && s.every(Number.isFinite)) && (v.r === undefined || Number.isFinite(v.r))));
+// a handwriting export file: { v: 2, pen, glyphs } (v1 is the same; older exports are the bare glyph map).
+// Keys are letters, or drawn words up to 16 characters. a = join anchors [inX, inY, outX, outY].
+// It comes from outside, so accept only short keys with up to 4 versions of finite numbers. -> { glyphs, pen } or null
+const nums = (a, n) => Array.isArray(a) && (n === undefined ? a.length % 2 === 0 : a.length === n) && a.every(Number.isFinite);
+const validGlyphs = o => o && typeof o === 'object' && !Array.isArray(o) && Object.entries(o).every(([k, l]) => [...k].length >= 1 && [...k].length <= 16 && Array.isArray(l) && l.length <= 4
+  && l.every(v => Array.isArray(v?.s) && v.s.every(s => nums(s)) && (v.r === undefined || Number.isFinite(v.r)) && (v.a === undefined || nums(v.a, 4))));
 export function readExport(o) {
   const glyphs = o?.glyphs ?? o, pen = o?.glyphs ? o.pen : undefined;
   if (!validGlyphs(glyphs) || (pen !== undefined && !(Number.isFinite(pen) && pen > 0 && pen < 0.2))) return null;
