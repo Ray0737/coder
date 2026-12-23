@@ -7,9 +7,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow"> <!-- secret tool: not linked, not indexed -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/lineseedsansth_rg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lineseedsansth_bd.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#436BA2">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/web/pdf_viewer.css">
 <link rel="stylesheet" href="pdf.css">
 </head>
@@ -47,6 +46,7 @@
   <symbol id="i-split" viewBox="0 0 24 24"><path d="M3 15h8v-2H3zm0 4h8v-2H3zm0-8h8V9H3zm0-6v2h8V5zm10 0h8v14h-8z"/></symbol>
   <symbol id="i-place" viewBox="0 0 24 24"><path d="M11 7 9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5zm9 12h-8v2h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-8v2h8z"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2 11.5l1.3 1.5L5 11.6V21h5v-6h4v6h5v-9.4l1.7 1.4 1.3-1.5zm5 16h-1v-6H8v6H7v-9.1l5-4.3 5 4.3z"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.4 10.4 4.4v7.1H3zm8.4-1.1L21 3v8.5h-9.6zM3 12.5h7.4v7.1L3 18.6zm8.4 0H21V21l-9.6-1.3z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
 </svg>
 
@@ -117,6 +117,7 @@
   <button id="mProps"><span class="ck"></span>Document properties</button>
   <button id="mOpen"><span class="ck"></span>Open file…</button>
   <button id="mOrig"><span class="ck"></span>Download original</button>
+  <a href="https://github.com/Ray0737/Blackbird/releases/latest" target="_blank" rel="noopener"><span class="ck"></span>Blackbird for Windows</a>
 </div>
 <div class="pop" id="find" hidden>
   <input id="q" placeholder="Find in document" aria-label="Find in document">
@@ -143,16 +144,22 @@
 </section>
 <div id="empty">
   <div class="drop">
-    <div class="dmain">
-      <svg class="dicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm4 18H6V4h7v5h5z"/></svg>
-      <div class="et"><h1>Drag a PDF here to start clanking homework</h1><p>Or <button id="eOpen">choose your file</button></p></div>
+    <section class="intro">
+      <h1>Drag a PDF here to start clanking homework</h1>
+      <p>Files open in this browser. Nothing is uploaded.</p>
+      <button class="cta" id="eOpen"><svg class="i"><use href="#i-folder"/></svg>Choose a PDF</button>
       <div id="eTabs" hidden><span>Open now</span><div></div></div>
+    </section>
+    <div class="cards">
+      <article><svg class="i"><use href="#i-lock"/></svg><h3>Stays on your device</h3><p>Your handwriting is kept in this browser too. Download saves the PDF with your writing in it.</p></article>
+      <article><svg class="i"><use href="#i-pen"/></svg><h3>Your own handwriting</h3><p>Draw each letter once, up to 4 versions so long answers never repeat. Thai, Greek and math included.</p><p class="now" id="eHw"></p></article>
+      <article><svg class="i"><use href="#i-split"/></svg><h3>Tabs and split view</h3><p>Open many PDFs and read two side by side. The home button brings you back here.</p></article>
     </div>
-    <div class="feats">
-      <div><svg class="i"><use href="#i-lock"/></svg><b>Stays on your device</b><span>Files open in this browser. Nothing is uploaded.</span><small>Your handwriting is kept in this browser as well. Download saves the PDF with your writing in it.</small></div>
-      <div><svg class="i"><use href="#i-pen"/></svg><b>Your own handwriting</b><span id="eHw"></span><small>Draw each letter once, add up to 4 versions so long answers never repeat. Greek and math symbols included.</small></div>
-      <div><svg class="i"><use href="#i-split"/></svg><b>Tabs and split view</b><span>Open many PDFs and read two side by side.</span><small>Press + in the top bar for a new tab. The home button brings you back here.</small></div>
-    </div>
+    <a class="app" href="https://github.com/Ray0737/Blackbird/releases/latest" target="_blank" rel="noopener">
+      <svg class="i"><use href="#i-win"/></svg>
+      <span><b>Blackbird for Windows</b><small>The desktop app: chat with an AI and it fills the PDF in your handwriting. Same handwriting file.</small></span>
+      <span class="go">Download<svg class="i"><use href="#i-dl"/></svg></span>
+    </a>
     <div class="keys"><span><kbd>Ctrl</kbd><kbd>O</kbd> Open</span><span><kbd>Ctrl</kbd><kbd>F</kbd> Find</span><span><kbd>Ctrl</kbd><kbd>S</kbd> Download</span><span><kbd>Ctrl</kbd><kbd>P</kbd> Print</span><span><kbd>Ctrl</kbd><kbd>Z</kbd> Undo</span></div>
   </div>
 </div>
@@ -174,30 +181,8 @@
 </section>
 
 <section id="gview" hidden aria-label="My handwriting" tabindex="-1">
-  <div class="tools">
-    <button class="tb" id="gBack" title="Back to the document (Esc)"><svg class="i"><use href="#i-back"/></svg>Back to document</button>
-    <span class="sep"></span>
-    <span class="gname" title="Letters drawn. Draw them all to write on a PDF"><span id="gCount"></span></span>
-    <span class="sep"></span>
-    <div id="gTabs"></div>
-    <span class="sep"></span>
-    <div id="gFilt"><button data-f="all">ทั้งหมด</button><button data-f="todo">ยังไม่เขียน</button><button data-f="done">เขียนแล้ว</button></div>
-    <span class="sep"></span>
-    <button class="tb" id="gWords" title="Draw whole words so joined-up writing looks real">Words</button>
-    <button class="tb" id="gPts" aria-pressed="false" title="Show where each letter's link starts and ends, and drag them">Join points</button>
-    <label class="sl">Join <select id="gJoin" aria-label="Join letters"><option value="none">Off</option><option value="en">English</option><option value="all">English + Thai</option></select></label>
-    <span class="sep"></span>
-    <label class="sl">หัวปากกา <b id="gPenV"></b><input type="range" id="gPen" min="1" max="10" step="0.1"></label>
-    <span class="sep"></span>
-    <button class="tb" id="gClear" title="Erase every letter you have drawn"><svg class="i"><use href="#i-trash"/></svg>Clear all</button>
-    <button class="b" id="gImp" title="Import handwriting" aria-label="Import handwriting"><svg class="i"><use href="#i-upload"/></svg></button>
-    <button class="b" id="gExp" title="Export handwriting" aria-label="Export handwriting"><svg class="i"><use href="#i-dl"/></svg></button>
-  </div>
-  <div id="gGrid"></div>
-  <div id="wBody" hidden>
-    <div class="wtop"><button class="wb" id="wPrev">Prev</button><span id="wInfo"></span><button class="wb" id="wNext">Next</button><span class="grow"></span><span id="wDone"></span></div>
-    <div id="wRow"></div>
-  </div>
+  <div class="gside"><button class="tb" id="gBack" title="Back to the document (Esc)"><svg class="i"><use href="#i-back"/></svg>Back to document</button><div id="gSide"></div></div>
+  <div id="gMain"></div>
   <input type="file" id="gFile" accept="application/json,.json" hidden>
 </section>
 
@@ -225,8 +210,8 @@ const pdfjsLib = await import(CDN + 'build/pdf.min.mjs');
 globalThis.pdfjsLib = pdfjsLib; // pdf_viewer.mjs reads the lib from here
 const { PDFViewer, PDFLinkService, PDFFindController, EventBus } = await import(CDN + 'web/pdf_viewer.mjs');
 pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'build/pdf.worker.min.mjs';
-import { layout, pathD, thin, isMark, anchors, SETS, CORE, GUIDES, CELL, fixThai, readExport } from './hand.js';
-import { SENTENCES, UNITS } from './hand-words.js';
+import { layout, pathD, isMark, CORE, CELL, fixThai, readExport } from './hand.js';
+import { createHandEditor } from './hand-editor.js';
 const joinV = () => localStorage.getItem('hw-join') || 'en'; // connectors: none / en / all
 
 const $ = id => document.getElementById(id);
@@ -254,7 +239,7 @@ async function patchText(doc) {
   }, { thai: true });
 }
 
-// ---- tabs: several PDFs open at once, like GoodNotes. Each tab keeps its notes, undo history and place.
+// ---- tabs: several PDFs open at once. Each tab keeps its notes, undo history and place.
 const docs = [];
 let active = -1, pendingView = null, toSplit = false;
 function stash() {
@@ -788,248 +773,40 @@ $('rows').addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', up);
 });
 
-// ---- glyph editor: full page of cards, one per character. Draw straight into a card; every stroke saves.
+// ---- My handwriting: the same editor as Blackbird's Hand page (hand-editor.js)
 const gview = $('gview');
 for (const el of [gview, hand]) new MutationObserver(syncModes).observe(el, { attributes: true, attributeFilter: ['hidden'] });
-let gTab = 0, gFilter = 'all', gActive = null, gLast = null, penSeen = false;
-let wOn = false, wAt = Math.min(+localStorage.getItem('hw-wat') || 0, SENTENCES.length - 1), wActive = null; // word practice
-let cellPx = 96; // card drawing size in px, set by the 7-column grid
-const label = c => isMark(c) ? '◌' + c : c;
-// variants: each letter can hold up to VARS drawings; layout picks one per occurrence so long text doesn't repeat one shape
-const VARS = 4, gVar = {};
-const vi = c => Math.min(gVar[c] || 0, G[c]?.length || 0);
-const varsHTML = c => {
-  const n = G[c]?.length || 0, on = vi(c);
-  const b = [...Array(n).keys()].map(i => `<button class="${i === on ? 'on' : ''}" data-v="${i}" aria-label="Variant ${i + 1}">${i + 1}</button>`);
-  if (on === n) b.push(`<button class="on" data-v="${n}" aria-label="New variant">${n + 1}</button>`); // empty slot being drawn
-  else if (n && n < VARS) b.push(`<button data-v="${n}" title="Draw another version" aria-label="Add variant">+</button>`);
-  return b.length > 1 || on ? b.join('') : '';
+const glyphsChanged = () => { saveGlyphs(); paintAll(); syncPanel(true); if (!ready() && !hand.hidden) showHand(false); };
+const exportFile = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 2, pen: penR, glyphs: G })], { type: 'application/json' })); // hand-cli and Blackbird read this file too
+  a.download = 'my-handwriting.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
 };
-function gRender() {
-  $('gTabs').innerHTML = SETS.map(([t], i) => `<button class="${i === gTab ? 'on' : ''}" data-i="${i}">${t}</button>`).join('');
-  $('gTabs').querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  for (const b of $('gFilt').children) b.classList.toggle('on', b.dataset.f === gFilter);
-  const chars = [...SETS[gTab][1]].filter(c => gFilter === 'all' || (gFilter === 'done') === !!G[c]?.length);
-  $('gGrid').innerHTML = chars.map(c => `<div class="gcard" data-ch="${esc(c)}">
-    <div class="row"><span>${esc(label(c))}</span><span class="grow"></span><i class="st${G[c]?.length ? ' done' : ''}"></i></div>
-    <canvas aria-label="Draw ${esc(c)}"></canvas>
-    <div class="row"><span class="vars">${varsHTML(c)}</span><span class="grow"></span><button class="b gr" title="Clear this version" aria-label="Clear ${esc(c)}"><svg class="i"><use href="#i-reset"/></svg></button></div></div>`).join('')
-    || '<p class="hint">Nothing here</p>';
-  cellPx = $('gGrid').querySelector('canvas')?.clientWidth || cellPx;
-  $('gPen').value = (penR * cellPx).toFixed(1); $('gPenV').textContent = (penR * cellPx).toFixed(1) + 'px';
-  for (const card of $('gGrid').querySelectorAll('.gcard')) paintCard(card);
-  gStatus();
-}
-function gStatus() {
-  $('gCount').textContent = `${drawnCount()} / ${CORE.length}`;
-  $('gClear').disabled = !drawnCount();
-  $('gWords').disabled = !ready(); $('gWords').title = ready() ? 'Draw whole words so joined-up writing looks real' : 'Draw every letter first';
-  if (wOn && !ready()) setWords(false);
-}
-$('gClear').onclick = async () => {
-  const n = drawnCount(); if (!n) return;
-  if (!await ask({ title: 'Clear all handwriting?', text: `All ${n} letters you have drawn will be erased. This cannot be undone. Export first if you want a copy.`, ok: 'Clear all', cancel: 'Cancel', danger: true })) return;
-  for (const k of Object.keys(G)) delete G[k];
-  gRender(); glyphsChanged();
-};
-// guides, a faint reference letter, then the strokes. Marks are drawn over a ghost ก so they land where they sit on a consonant.
-function paintCard(card, live) {
-  const c = card.dataset.ch, cv = card.querySelector('canvas'), x = cv.getContext('2d'), S = cellPx, dpr = devicePixelRatio || 1;
-  if (cv.width !== Math.round(S * dpr)) cv.width = cv.height = Math.round(S * dpr);
-  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, S, S);
-  for (const [k, y] of Object.entries(GUIDES)) {
-    x.strokeStyle = k === 'base' ? '#cfcfcf' : '#e6e6e6'; x.lineWidth = 1; x.setLineDash(k === 'base' ? [] : [3, 3]);
-    x.beginPath(); x.moveTo(0, Math.round(y * S) + .5); x.lineTo(S, Math.round(y * S) + .5); x.stroke();
-  }
-  x.setLineDash([]);
-  x.font = `${0.42 * S}px "LINE Seed"`; x.fillStyle = '#ededed';
-  const bw = x.measureText(isMark(c) ? 'ก' : c).width, left = (S - bw) / 2;
-  x.fillText(isMark(c) ? 'ก' + c : c, left, GUIDES.base * S);
-  card.ghostR = (left + bw) / S;
-  x.setTransform(dpr * S, 0, 0, dpr * S, 0, 0); // strokes are in cell units
-  x.strokeStyle = '#111'; x.lineWidth = penR; x.lineCap = x.lineJoin = 'round';
-  for (const s of [...(G[c]?.[vi(c)]?.s || []), ...(live ? [live] : [])]) {
-    x.beginPath(); x.moveTo(s[0], s[1]);
-    for (let i = 2; i < s.length; i += 2) x.lineTo(s[i], s[i + 1]);
-    if (s.length === 2) x.lineTo(s[0] + 0.001, s[1]);
-    x.stroke();
-  }
-  // join points: hollow square = where the next letter's link arrives, filled = where the link leaves; drag to move
-  const a = showJoin(c) && !live && G[c]?.[vi(c)] && anchors(G[c][vi(c)]);
-  if (a) {
-    x.lineWidth = 1.5 / S; x.strokeStyle = x.fillStyle = '#234674';
-    const q = 0.035;
-    x.strokeRect(a[0] - q / 2, a[1] - q / 2, q, q); x.fillRect(a[2] - q / 2, a[3] - q / 2, q, q);
-  }
-}
-let gPts = false; // join point editing: squares show and drag instead of drawing
-const showJoin = c => gPts && joinV() !== 'none' && !isMark(c) && /[A-Za-z\u0E01-\u0E5B]/.test(c);
-let gDrag = null; // a join point being dragged: { card, cv, c, i, end: 0 entry | 2 exit }
-const glyphsChanged = () => { saveGlyphs(); paintAll(); syncPanel(true); gStatus(); if (!ready() && !hand.hidden) showHand(false); };
-const gPoint = (cv, e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-$('gGrid').addEventListener('pointerdown', e => {
-  const cv = e.target.closest('canvas'); if (!cv) return;
-  if (e.pointerType === 'pen') penSeen = true;
-  else if (e.pointerType === 'touch' && penSeen) return; // palm rejection once a stylus has been used
-  e.preventDefault(); cv.setPointerCapture(e.pointerId);
-  const card = cv.closest('.gcard'), c = card.dataset.ch, v = G[c]?.[vi(c)], pt = gPoint(cv, e);
-  document.querySelector('.gcard.on')?.classList.remove('on'); card.classList.add('on');
-  const a = showJoin(c) && v && anchors(v), end = a ? [0, 2].find(j => Math.hypot(pt[0] - a[j], pt[1] - a[j + 1]) < 0.04) : undefined;
-  if (end !== undefined) { v.a = [...a]; gDrag = { card, cv, c, end }; return; }
-  if (gPts) return; // editing join points: no drawing
-  gActive = { card, cv, s: pt };
-  paintCard(card, gActive.s);
+// imported files come from outside: readExport accepts only short keys with arrays of finite numbers
+const importFile = () => new Promise(res => {
+  $('gFile').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return res(false);
+    let o; try { o = JSON.parse(await f.text()); } catch { o = null; }
+    const x = o && readExport(o);
+    if (!x) { ask({ title: 'Wrong file', text: 'That file is not a handwriting export.' }); return res(false); }
+    Object.assign(G, x.glyphs);
+    if (x.pen) { penR = x.pen; localStorage.setItem('hw-pen', penR); }
+    glyphsChanged(); res(true);
+  };
+  $('gFile').click();
 });
-$('gGrid').addEventListener('pointermove', e => {
-  if (gDrag && gDrag.cv.hasPointerCapture(e.pointerId)) {
-    const [px, py] = gPoint(gDrag.cv, e), v = G[gDrag.c][vi(gDrag.c)];
-    v.a[gDrag.end] = +Math.min(1, Math.max(0, px)).toFixed(4); v.a[gDrag.end + 1] = +Math.min(1, Math.max(0, py)).toFixed(4);
-    return paintCard(gDrag.card);
-  }
-  if (!gActive || !gActive.cv.hasPointerCapture(e.pointerId)) return;
-  for (const ev of e.getCoalescedEvents?.() || [e]) gActive.s.push(...gPoint(gActive.cv, ev));
-  paintCard(gActive.card, gActive.s);
+const editor = createHandEditor($('gSide'), $('gMain'), {
+  G, pen: () => penR, setPen: r => { penR = r; localStorage.setItem('hw-pen', penR); paintAll(); syncPanel(true); },
+  changed: glyphsChanged, join: joinV, setJoin: v => { localStorage.setItem('hw-join', v); paintAll(); syncPanel(true); },
+  importFile, exportFile, ask, icon: n => `<svg class="i"><use href="#i-${n}"/></svg>`,
 });
-const endStroke = () => {
-  if (gDrag) { gDrag = null; glyphsChanged(); return; }
-  if (!gActive) return;
-  const { card, s } = gActive, c = card.dataset.ch; gActive = null;
-  const list = (G[c] ||= []), i = vi(c), v = (list[i] ||= { s: [] });
-  v.s.push(thin(s));
-  if (isMark(c)) v.r = +card.ghostR.toFixed(4);
-  gLast = [c, i]; card.querySelector('.st').classList.add('done');
-  cardRow(card); paintCard(card); glyphsChanged();
-};
-$('gGrid').addEventListener('pointerup', endStroke);
-$('gGrid').addEventListener('pointercancel', endStroke);
-const cardOf = c => [...$('gGrid').querySelectorAll('.gcard')].find(k => k.dataset.ch === c);
-const cardRow = card => { const c = card.dataset.ch; card.querySelector('.vars').innerHTML = varsHTML(c); card.querySelector('.st').classList.toggle('done', !!G[c]?.length); };
-$('gGrid').addEventListener('click', e => {
-  const card = e.target.closest('.gcard'); if (!card) return;
-  const c = card.dataset.ch, vb = e.target.closest('.vars button');
-  if (vb) { gVar[c] = +vb.dataset.v; cardRow(card); paintCard(card); return; }
-  if (!e.target.closest('.gr')) return;
-  const i = vi(c); // clear only the variant on show
-  G[c]?.splice(i, 1); if (!G[c]?.length) delete G[c];
-  gVar[c] = Math.max(0, i - 1); cardRow(card); paintCard(card); glyphsChanged();
-});
-$('gTabs').onclick = e => { const b = e.target.closest('button'); if (b) { gTab = +b.dataset.i; gRender(); } };
-$('gTabs').addEventListener('wheel', e => { if (e.deltaY) { e.preventDefault(); e.currentTarget.scrollLeft += e.deltaY; } }, { passive: false });
-$('gFilt').onclick = e => { const b = e.target.closest('button'); if (b) { gFilter = b.dataset.f; gRender(); } };
-// cards follow the window width: repaint at the new size
-new ResizeObserver(() => { const w = $('gGrid').querySelector('canvas')?.clientWidth; if (!gview.hidden && w && w !== cellPx) gRender(); }).observe($('gGrid'));
-$('gPen').oninput = e => { penR = +e.target.value / cellPx; localStorage.setItem('hw-pen', penR); gRender(); paintAll(); syncPanel(true); };
 async function openEditor(ch) {
   await document.fonts.load('40px "LINE Seed"', 'กA');
-  if (ch) { gTab = SETS.findIndex(s => s[1].includes(ch)); gFilter = 'all'; }
-  gview.hidden = false; gRender(); gview.focus();
-  if (ch) { const k = cardOf(ch); k?.classList.add('on'); k?.scrollIntoView({ block: 'center' }); }
+  gview.hidden = false; editor.goTo(ch); gview.focus();
 }
 $('gBack').onclick = () => { gview.hidden = true; };
 document.querySelector('header').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.id !== 'gOpen') gview.hidden = true; }, true);
-gview.addEventListener('keydown', e => {
-  if (e.key === 'Escape') gview.hidden = true;
-  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && gLast && G[gLast[0]]?.[gLast[1]]) { // undo the last stroke drawn
-    e.preventDefault();
-    const [c, i] = gLast, list = G[c];
-    list[i].s.pop(); if (!list[i].s.length) { list.splice(i, 1); gVar[c] = Math.max(0, i - 1); if (!list.length) delete G[c]; }
-    const k = cardOf(c); if (k) { cardRow(k); paintCard(k); }
-    glyphsChanged(); if (wOn) wRender();
-  }
-});
-$('gExp').onclick = () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 2, pen: penR, glyphs: G })], { type: 'application/json' })); // hand-cli reads this file too
-  a.download = 'my-handwriting.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
-};
-$('gImp').onclick = () => $('gFile').click();
-// imported files come from outside: readExport accepts only short keys with arrays of finite numbers
-$('gFile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  let o; try { o = JSON.parse(await f.text()); } catch { return ask({ title: 'Wrong file', text: 'That file is not a handwriting export.' }); }
-  const x = readExport(o);
-  if (!x) return ask({ title: 'Wrong file', text: 'That file is not a handwriting export.' });
-  Object.assign(G, x.glyphs);
-  if (x.pen) { penR = x.pen; localStorage.setItem('hw-pen', penR); }
-  glyphsChanged(); gRender();
-};
-
-// ---- word practice: one row of boxes at a time, one box per word. A word is stored like a letter, under its own key (G['the']).
-// Each word comes twice in SENTENCES; the box's version = how often the word came before it.
-const wVer = SENTENCES.map((r, i) => r.map(u => SENTENCES.slice(0, i).flat().filter(x => x === u).length));
-const boxW = u => Math.max(1, 0.5 * [...u].length); // box width in box heights
-const BOX = 110; // box height in px; strokes are stored in box heights, so the size on screen does not matter
-// ponytail: a box drawn before an earlier version exists saves as the next free version, so versions never have holes
-const boxV = (u, v) => Math.min(v, G[u]?.length || 0);
-function setWords(on) {
-  wOn = on; $('wBody').hidden = !on; $('gGrid').hidden = $('gTabs').hidden = $('gFilt').hidden = on;
-  $('gWords').textContent = on ? 'Letters' : 'Words';
-  if (on) wRender(); else gRender();
-}
-function wRender() {
-  const H = BOX;
-  $('wRow').innerHTML = SENTENCES[wAt].map((u, i) => `<div class="wbox" data-i="${i}"><canvas style="width:${Math.round(H * boxW(u))}px;height:${H}px" aria-label="Write ${esc(u)}"></canvas>
-    <div class="row"><span>${esc(u)}</span><button class="wb sm" title="Clear this box">Clear</button></div></div>`).join('');
-  $('wInfo').textContent = `Row ${wAt + 1} / ${SENTENCES.length}`;
-  $('wDone').textContent = `${UNITS.filter(u => G[u]?.length).length} / ${UNITS.length} words`;
-  $('wPrev').disabled = !wAt; $('wNext').disabled = wAt === SENTENCES.length - 1;
-  for (const b of $('wRow').children) paintBox(b);
-}
-function paintBox(box, live) {
-  const i = +box.dataset.i, u = SENTENCES[wAt][i], cv = box.querySelector('canvas'), H = BOX, W = H * boxW(u), dpr = devicePixelRatio || 1;
-  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  const x = cv.getContext('2d');
-  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-  for (const [k, y] of Object.entries(GUIDES)) {
-    x.strokeStyle = k === 'base' ? '#cfcfcf' : '#e6e6e6'; x.lineWidth = 1; x.setLineDash(k === 'base' ? [] : [3, 3]);
-    x.beginPath(); x.moveTo(0, Math.round(y * H) + .5); x.lineTo(W, Math.round(y * H) + .5); x.stroke();
-  }
-  x.setLineDash([]); x.font = `${0.42 * H}px "LINE Seed"`; x.fillStyle = '#ededed'; x.fillText(u, 0.1 * H, GUIDES.base * H);
-  x.setTransform(dpr * H, 0, 0, dpr * H, 0, 0); // strokes are in box heights, like a letter cell
-  x.strokeStyle = '#111'; x.lineWidth = penR; x.lineCap = x.lineJoin = 'round';
-  for (const s of [...(G[u]?.[boxV(u, wVer[wAt][i])]?.s || []), ...(live ? [live] : [])]) {
-    x.beginPath(); x.moveTo(s[0], s[1]);
-    for (let j = 2; j < s.length; j += 2) x.lineTo(s[j], s[j + 1]);
-    if (s.length === 2) x.lineTo(s[0] + 0.001, s[1]);
-    x.stroke();
-  }
-}
-const wPoint = (cv, e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.height, (e.clientY - r.top) / r.height]; };
-$('wRow').addEventListener('pointerdown', e => {
-  const cv = e.target.closest('canvas'); if (!cv) return;
-  if (e.pointerType === 'pen') penSeen = true;
-  else if (e.pointerType === 'touch' && penSeen) return; // palm rejection once a stylus has been used
-  e.preventDefault(); cv.setPointerCapture(e.pointerId);
-  wActive = { box: cv.closest('.wbox'), cv, s: wPoint(cv, e) };
-  paintBox(wActive.box, wActive.s);
-});
-$('wRow').addEventListener('pointermove', e => {
-  if (!wActive || !wActive.cv.hasPointerCapture(e.pointerId)) return;
-  for (const ev of e.getCoalescedEvents?.() || [e]) wActive.s.push(...wPoint(wActive.cv, ev));
-  paintBox(wActive.box, wActive.s);
-});
-const wEnd = () => {
-  if (!wActive) return;
-  const { box, s } = wActive, i = +box.dataset.i, u = SENTENCES[wAt][i]; wActive = null;
-  const list = (G[u] ||= []), v = boxV(u, wVer[wAt][i]);
-  (list[v] ||= { s: [] }).s.push(thin(s));
-  gLast = [u, v]; paintBox(box); glyphsChanged(); $('wDone').textContent = `${UNITS.filter(w => G[w]?.length).length} / ${UNITS.length} words`;
-};
-$('wRow').addEventListener('pointerup', wEnd);
-$('wRow').addEventListener('pointercancel', wEnd);
-$('wRow').addEventListener('click', e => {
-  if (!e.target.closest('.wb')) return;
-  const i = +e.target.closest('.wbox').dataset.i, u = SENTENCES[wAt][i], v = boxV(u, wVer[wAt][i]);
-  if (!G[u]?.[v]) return;
-  G[u].splice(v, 1); if (!G[u].length) delete G[u];
-  glyphsChanged(); wRender();
-});
-const wGo = d => { wAt = Math.max(0, Math.min(SENTENCES.length - 1, wAt + d)); localStorage.setItem('hw-wat', wAt); wRender(); };
-$('wPrev').onclick = () => wGo(-1); $('wNext').onclick = () => wGo(1);
-$('gWords').onclick = () => setWords(!wOn);
-$('gPts').onclick = () => { gPts = !gPts; $('gPts').classList.toggle('on', gPts); $('gPts').setAttribute('aria-pressed', gPts); if (!wOn) gRender(); };
-$('gJoin').value = joinV();
-$('gJoin').onchange = e => { localStorage.setItem('hw-join', e.target.value); paintAll(); syncPanel(true); if (!wOn) gRender(); };
+gview.addEventListener('keydown', e => { if (e.key === 'Escape') gview.hidden = true; });
 
 // ---- save: the original PDF plus every note drawn in as vector strokes
 async function outBytes() {

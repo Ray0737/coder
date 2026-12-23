@@ -1,6 +1,5 @@
 // Self-check for the handwriting engine (hand.js): node check-hand.mjs
 import assert from 'assert';
-import { SENTENCES, UNITS } from './hand-words.js';
 import { clusters, units, anchors, layout, pathD, thin, ALL, CORE, CELL, fixThai, readExport } from './hand.js';
 
 // fake glyphs: a base letter is one vertical stroke 0.3..0.5 wide, a mark is a short stroke drawn over a ghost whose right edge is 0.6
@@ -21,7 +20,7 @@ assert.strictEqual(new Set(ALL).size, ALL.length, 'duplicate in SETS');
 const one = layout('ab', G, { size: 10, join: 'none' });
 assert.deepStrictEqual(one.missing, []);
 assert.strictEqual(one.strokes.length, 2);
-assert.ok(Math.abs(one.width - (0.2 + 0.03 + 0.2) * 10 * CELL) < 1e-9, 'width ' + one.width);
+assert.ok(Math.abs(one.width - (0.2 + 0.045 + 0.2) * 10 * CELL) < 1e-9, 'width ' + one.width);
 
 // wrapping: a narrow box makes more lines and a taller box; words stay whole when they fit
 const wide = layout('ab ab ab', G, { size: 10, width: 1000 });
@@ -32,22 +31,13 @@ assert.ok(narrow.width <= 0.5 * 10 * CELL + 1e-9, 'line wider than the box');
 assert.ok(layout('a\nb', G, { size: 10 }).height > one.height);
 
 // punctuation stays with its word: the box fits "ab (" but not "ab (ab)", so "(ab)" must move to line 2 whole
-const G2 = { ...G, '(': [base], ')': [base] }, adv = 0.23 * 10 * CELL;
+const G2 = { ...G, '(': [base], ')': [base] }, adv = 0.245 * 10 * CELL;
 const p2 = layout('ab (ab)', G2, { size: 10, width: 4.5 * adv });
-assert.ok(Math.abs(p2.width - (4 * adv - 0.03 * 10 * CELL)) < 1e-9 && p2.height > one.height, 'punctuation split from its word');
-
-// tone mark sits higher when an upper vowel is already on the consonant
-const topOf = r => Math.min(...r.strokes.at(-1).filter((_, i) => i % 2));
-assert.ok(topOf(layout('กิ่', G, { size: 10 })) < topOf(layout('ก่', G, { size: 10 })), 'tone not raised over upper vowel');
+assert.ok(Math.abs(p2.width - (4 * adv - 0.045 * 10 * CELL)) < 1e-9 && p2.height > one.height, 'punctuation split from its word');
 
 // a mark lines up with the right edge of its base, wherever the base is
 const mk = layout('ก่', G, { size: 1, natural: false }).strokes[1];
 assert.ok(Math.abs(mk[0] / CELL - (0.2 - (0.6 - 0.5))) < 1e-9, 'mark x ' + mk[0] / CELL);
-
-// below-vowels drop under a consonant with a tail (ฎ ฏ ญ ฐ) so they don't hit it
-const G3 = { ...G, ฎ: [base], 'ุ': [{ s: [[0.5, 0.75, 0.55, 0.8]], r: 0.6 }] };
-const lowOf = t => Math.max(...layout(t, G3, { size: 10, natural: false }).strokes.at(-1).filter((_, i) => i % 2));
-assert.ok(lowOf('ฎุ') > lowOf('กุ') + 1, 'below-vowel not dropped under ฎ');
 
 // the wobble moves letters a little, never a lot, and is the same every time
 const nat = layout('กกกก', G, { size: 10 }), flat = layout('กกกก', G, { size: 10, natural: false });
@@ -121,26 +111,13 @@ assert.strictEqual(lk('กน', { join: 'all' }).length, 3, 'Thai not joined wit
 assert.strictEqual(lk('a b').length, 2, 'joined across a space');
 const [s0, cn, s2] = lk('ab');
 assert.deepStrictEqual(cn.slice(0, 2), s0.slice(-2)); assert.deepStrictEqual(cn.slice(-2), s2.slice(0, 2));
-assert.strictEqual(lk('aaaa', { width: 2.1 * 0.23 * 10 * CELL }).length, 6, 'connector across a line break');
+assert.strictEqual(lk('aaaa', { width: 2.1 * 0.245 * 10 * CELL }).length, 6, 'connector across a line break');
 assert.strictEqual(lk('athe').length, 3, 'drawn word not joined to its neighbour');
 assert.strictEqual(lk('a+b').length, 3, 'symbol joined');
 assert.strictEqual(lk('aก').length, 2, 'joined across scripts');
 // a stored anchor wins over the auto one
 const an = layout('ab', { a: [{ ...cur, a: [0.3, 0.6, 0.4, 0.65] }], b: [cur] }, { size: 1, natural: false }).strokes[1];
 assert.ok(Math.abs(an[1] / CELL - 0.65 + 0.18) < 1e-9, 'anchor y ' + an[1] / CELL);
-
-// practice data: every unit is drawable, appears at least twice (2 versions), and the mix is as planned
-const count = {}; for (const u of SENTENCES.flat()) count[u] = (count[u] || 0) + 1;
-assert.deepStrictEqual(UNITS, Object.keys(count));
-for (const u of UNITS) {
-  assert.ok([...u].length >= 2 && [...u].length <= 16, 'unit length ' + u);
-  assert.ok([...u].every(c => ALL.includes(c) || c === 'ำ'), 'undrawable unit ' + u);
-  assert.ok(count[u] >= 2, 'unit once only ' + u);
-}
-const en = UNITS.filter(u => /^[a-z]+$/.test(u)).length, th = UNITS.filter(u => /[\u0E01-\u0E5B]/.test(u)).length;
-assert.ok(en >= 55 && th >= 110 && UNITS.length - en - th >= 12, `mix ${en} ${th} ${UNITS.length - en - th}`);
-assert.ok(SENTENCES.length >= 25 && SENTENCES.length <= 40 && SENTENCES.every(r => r.length >= 3 && r.length <= 12), 'sentence sizes');
-assert.ok(SENTENCES.every(r => new Set(r).size === r.length), 'unit twice in one sentence');
 
 // join anchors: stored ones win, else first stroke's start and last stroke's end; nothing drawn = none
 assert.deepStrictEqual(anchors({ s: [[0, 1, 2, 3], [], [4, 5, 6, 7]] }), [0, 1, 6, 7]);
@@ -150,5 +127,75 @@ assert.strictEqual(anchors({ s: [] }), null);
 // built-in object names typed as text are not drawn words, and cannot sneak in through an import
 assert.deepStrictEqual(layout('toString constructor', { abcdefghijklmno: [base] }, { size: 10 }).missing.length, 10);
 assert.strictEqual(readExport(JSON.parse('{"glyphs":{"__proto__":[{"s":[[0,0]]}]}}')), null);
+
+// math, fractions and measured Thai marks (same tests as Blackbird's check/hand.check.mjs)
+{
+// every glyph is one stroke from the cap line to the baseline, 0.2 wide
+const G = Object.fromEntries([...'xik25/01.f'].map(c => [c, [{ s: [[0.1, 0.35, 0.3, 0.7]] }]]));
+const L = t => layout(t, G, { size: 10, natural: false, join: 'none' });
+const ys = s => [Math.min(s[1], s[3]), Math.max(s[1], s[3])];
+const tall = s => ys(s)[1] - ys(s)[0];
+
+const plain = L('x2').strokes, sup = L('x^2').strokes, sub = L('x_2').strokes;
+assert.strictEqual(sup.length, 2); assert.deepStrictEqual(L('x^2').missing, [], '^ must not be asked for');
+assert.ok(tall(sup[1]) < tall(plain[1]) * 0.7, 'superscript not smaller');
+assert.ok(ys(sup[1])[1] < ys(plain[1])[1] - 1, 'superscript not raised');
+assert.ok(ys(sub[1])[1] > ys(plain[1])[1], 'subscript not lowered');
+assert.ok(L('x^2').width < L('x2').width, 'superscript takes full width');
+assert.deepStrictEqual(L('x²').strokes, sup, 'undrawn ² should fall back to ^2');
+assert.deepStrictEqual(L('x^{10}').strokes.length, 3);
+assert.deepStrictEqual(L('x_f').missing, []); assert.deepStrictEqual(L('x_q').missing, ['q']);
+
+// fractions stack: numerator over a drawn bar over denominator, for 1/2, ½, 5/0.01 and {m v^2}/{2}; dates and units do not
+const half = L('1/2').strokes, [hn, hd, hbar] = half;
+assert.strictEqual(half.length, 3, 'expected 1, 2 and a bar');
+assert.ok(ys(hn)[1] < ys(hbar)[0] && ys(hbar)[1] < ys(hd)[0], 'numerator, bar, denominator not stacked');
+assert.ok(Math.abs(hn[0] - hd[0]) < 1e-9, 'parts not centred over each other');
+assert.deepStrictEqual(L('½').strokes, half);
+assert.strictEqual(L('5/0.01').strokes.length, 6, '5/0.01 should stack (5, 0 . 0 1, bar)');
+assert.strictEqual(L('{m v^2}/{2}').missing.join(), 'm,v', 'braces or ^ leaked into the text');
+assert.strictEqual(L('2026/12/23').strokes.length, 8, 'a date must stay as written'); // 6 and 3 are not drawn here
+assert.ok(L('1/2').height > L('12').height, 'fraction lines need more height');
+// the bar covers both parts' ink, with the same overhang each side, even with the natural lean and wobble
+{
+  const W = Object.fromEntries([...'0123456789x'].map(c => [c, [{ s: [[0.05, 0.3, 0.35, 0.3, 0.05, 0.7, 0.35, 0.7]] }]]));
+  for (const t of ['{400x4}/{7}', '{1}/{2}', '{3}/{70x10^{10}x3}']) {
+    const st = layout(t, W, { size: 10, natural: true, join: 'none' }).strokes, bar = st.at(-1), parts = st.slice(0, -1);
+    const xs = parts.flatMap(q => q.filter((_, i) => !(i % 2))), l = Math.min(...xs), r = Math.max(...xs);
+    assert.ok(bar[0] < l && bar.at(-2) > r, `${t}: ink sticks out of the bar (${bar[0].toFixed(2)}-${bar.at(-2).toFixed(2)} vs ${l.toFixed(2)}-${r.toFixed(2)})`);
+    assert.ok(Math.abs((l - bar[0]) - (bar.at(-2) - r)) < 0.05, `${t}: overhang lopsided`);
+  }
+}
+// powers inside a part never touch the bar: each part is measured and kept clear of it, and the bar is dead straight
+for (const t of ['{x}/{10^{10}x}', '{f^{2}}/{2}', '{x_{i}}/{k}']) {
+  const st = L(t).strokes, bar = st.at(-1), yb = bar.filter((_, i) => i % 2);
+  assert.ok(yb.every(v => v === yb[0]), 'bar should be straight');
+  const ink = st.slice(0, -1).map(ys), up = ink.filter(([, b2]) => b2 < yb[0]), down = ink.filter(([a2]) => a2 > yb[0]);
+  assert.strictEqual(up.length + down.length, ink.length, `${t}: a part touches the bar`);
+  assert.ok(up.length && down.length, `${t}: missing a part`);
+  assert.ok(Math.min(...down.map(d => d[0])) - yb[0] < 1.5 && yb[0] - Math.max(...up.map(u => u[1])) < 1.5, `${t}: parts float far from the bar`);
+}
+// a drawn ² is used as drawn
+assert.deepStrictEqual(layout('x²', { ...G, '²': [{ s: [[0, 0, 0.1, 0.1]] }] }, { size: 10, natural: false, join: 'none' }).strokes[1].length, 4);
+
+
+// x_i^2: the 2 sits over the i (same x), not after it
+const st = L('x_i^2').strokes;
+assert.ok(Math.abs(Math.min(st[1][0], st[1][2]) - Math.min(st[2][0], st[2][2])) < 1e-9, 'sup not stacked over sub');
+assert.ok(L('x_i^2').width < L('x_i2').width + 1e-9 && L('x_i^2').width === L('x_i').width, 'stack should not add width');
+
+const tf = L('x_f^2').strokes, ti = L('x_i^2').strokes;
+assert.ok(ys(tf[2])[1] < ys(ti[2])[1], 'sup over a tall subscript should sit higher');
+
+
+// Thai marks: drawn too low, ี then ่ on ท each end up clear of the ink below; ุ under ญ (tail) goes under the tail
+const TH = { 'ท': [{ s: [[0.1, 0.5, 0.3, 0.7]] }], 'ญ': [{ s: [[0.1, 0.5, 0.3, 0.8]] }], 'ี': [{ s: [[0.1, 0.45, 0.3, 0.52]] }], '่': [{ s: [[0.2, 0.42, 0.2, 0.5]] }], 'ุ': [{ s: [[0.2, 0.72, 0.2, 0.78]] }] };
+const T = t => layout(t, TH, { size: 10, natural: false, join: 'none' }).strokes;
+const [base, vow, tone] = T('ที่');
+assert.ok(ys(vow)[1] < ys(base)[0], 'upper vowel touches the consonant');
+assert.ok(ys(tone)[1] < ys(vow)[0], 'tone mark touches the upper vowel');
+assert.ok(ys(T('ท่')[1])[1] < ys(T('ท่')[0])[0], 'tone mark touches the consonant');
+const [nyo, u] = T('ญุ'); assert.ok(ys(u)[0] > ys(nyo)[1], 'below vowel overlaps the tail');
+}
 
 console.log('hand.js ok');

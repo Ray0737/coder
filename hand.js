@@ -12,12 +12,10 @@ export const GUIDES = { top: 0.2, cap: 0.35, mid: 0.5, base: 0.7, desc: 0.86 };
 const TRIM = 0.18;                    // empty cell area above TOP that a line does not need
 const LINE = 0.62;                    // line height in cells
 const BOTTOM = 0.92;                  // lowest ink of a line (below-vowels, descenders)
-const GAP = 0.03, SPACE = 0.12, MISSING = 0.2;
-const RAISE = -0.1;                   // tone mark goes up when an upper vowel is already on the consonant
+const GAP = 0.045, SPACE = 0.12, MISSING = 0.2;
+const VGAP = 0.03;                    // least space between a Thai mark and the ink under or over it
 const TALL = 'ปฝฟฬ';                  // consonants with a tall right stem: marks shift left
 const TALL_SHIFT = 0.05;
-const DESC = 'ฎฏญฐ';                  // consonants with a tail under the line: below-vowels drop under it
-const DROP = 0.11;
 const JOIN_MAX = 0.35;                // longest gap a connector bridges, in cells
 const WOBBLE = { y: 0.003, scale: 0.012, slant: 0.03 }; // per-letter variation steps, so repeats don't look stamped
 
@@ -77,22 +75,58 @@ const boxes = new WeakMap();
 function bbox(v) {
   let b = boxes.get(v);
   if (!b) {
-    b = { x0: Infinity, x1: -Infinity };
-    for (const s of v.s) for (let i = 0; i < s.length; i += 2) { b.x0 = Math.min(b.x0, s[i]); b.x1 = Math.max(b.x1, s[i]); }
-    if (b.x0 === Infinity) b = { x0: 0, x1: MISSING };
+    b = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+    for (const s of v.s) for (let i = 0; i < s.length; i += 2) { b.x0 = Math.min(b.x0, s[i]); b.x1 = Math.max(b.x1, s[i]); b.y0 = Math.min(b.y0, s[i + 1]); b.y1 = Math.max(b.y1, s[i + 1]); }
+    if (b.x0 === Infinity) b = { x0: 0, x1: MISSING, y0: GUIDES.mid, y1: GUIDES.base };
     boxes.set(v, b);
   }
   return b;
 }
 
-// pick a variant and the width for one cluster; k keeps the choice stable while the text is edited elsewhere
-function measure(c, glyphs, k, missing, spacing) {
-  const m = { c, k, adv: 0, base: null, marks: [] };
-  if (c.ch && /\s/.test(c.ch)) m.adv = c.ch === '\t' ? SPACE * 4 : SPACE;
+// math, written the way a person writes it: x^2, x^{10}, x_i, x_{max} come out as small raised or lowered copies of the
+// user's own letters, so no extra drawing is needed. Fractions {a}/{b} (and plain numbers 5/0.01, ½) are stacked: a over a
+// drawn bar over b. A drawn ² or ₁ is used as it is; an undrawn one falls back to the small copy.
+// Private-use marks carry the mode through word splitting: [scale, shift in cells]; a space inside a fraction is NBS.
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ', SUP_P = '0123456789+-=()ni', SUB = '₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₓ', SUB_P = '0123456789+-=()x';
+const FRAC = { '½': '12', '⅓': '13', '¼': '14', '¾': '34' };
+const NUM = '\uE002', DEN = '\uE003', END = '\uE004', NBS = '\uE005';
+const SCRIPT = { '\uE000': [0.62, -0.17], '\uE001': [0.62, 0.1], [NUM]: [0.72, 0], [DEN]: [0.72, 0] };
+const BAR = 0.6, FGAP = 0.06, FPAD = 0.03, FRAC_LINE = 1.45; // bar height, ink gap to the bar, bar overhang, taller lines
+const frac = (a, b) => NUM + a.replace(/ /g, NBS) + END + DEN + b.replace(/ /g, NBS) + END;
+const PART = '\\{((?:[^{}]|\\{[^{}]*\\})*)\\}'; // {…} with one level of {} inside, for {m v^{2}}/{2}
+function mathMarks(t, glyphs) {
+  const has = c => glyphs[c]?.length;
+  return t.replace(new RegExp(PART + '\\/' + PART, 'g'), (_, a, b) => frac(a, b))
+    .replace(/(?<![\d.\/])(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)(?![\d.\/])/g, (_, a, b) => frac(a, b)) // 5/0.01 yes; 2026/12/23 no
+    .replace(/[½⅓¼¾]/g, c => has(c) ? c : frac(...FRAC[c]))
+    .replace(/[⁰¹²³⁴-⁹⁺⁻⁼⁽⁾ⁿⁱ]/g, c => has(c) ? c : '\uE000' + SUP_P[SUP.indexOf(c)] + END)
+    .replace(/[₀-₎ₓ]/g, c => has(c) ? c : '\uE001' + SUB_P[SUB.indexOf(c)] + END)
+    .replace(/\^(?:\{([^{}]*)\}|([+-]?[\p{L}\p{N}]+))/gu, (_, a, b) => '\uE000' + (a ?? b) + END)
+    .replace(/_(?:\{([^{}]*)\}|([\p{L}\p{N}]+))/gu, (_, a, b) => '\uE001' + (a ?? b) + END);
+}
+// one word's measured pieces: fold NUM…END DEN…END into one stacked item, as wide as its wider part
+function stackFractions(cs) {
+  const out = [], wd = p => p.reduce((a, c) => a + c.adv, 0);
+  for (let i = 0; i < cs.length; i++) {
+    if (cs[i].open !== NUM) { out.push(cs[i]); continue; }
+    const take = () => { const part = []; for (let d = 0, j = ++i; j < cs.length; j++, i++) { const c = cs[j]; if (c.open === END) { if (!d) break; d--; } else if (c.open) d++; part.push(c); } return part; };
+    const num = take(); i++;
+    const den = cs[i]?.open === DEN ? take() : [];
+    const w = Math.max(wd(num), wd(den)) + 2 * FPAD;
+    out.push({ frac: true, num, den, w, nw: wd(num), dw: wd(den), adv: w + GAP });
+  }
+  return out;
+}
+
+// pick a variant and the width for one cluster; k keeps the choice stable while the text is edited elsewhere.
+// sc = [scale, shift] for a raised or lowered letter, or null
+function measure(c, glyphs, k, missing, spacing, sc) {
+  const s = sc ? sc[0] : 1, m = { c, k, adv: 0, base: null, marks: [], sk: s, sy: sc ? sc[1] : 0 };
+  if (c.ch && (/\s/.test(c.ch) || c.ch === NBS)) m.adv = (c.ch === '\t' ? SPACE * 4 : SPACE) * s;
   else if (c.ch) {
     const list = glyphs[c.ch];
-    if (list?.length) { const v = list[hash(k) % list.length], b = bbox(v); m.base = { v, b }; m.adv = Math.max(0.02, b.x1 - b.x0 + GAP + spacing); }
-    else { missing.add(c.ch); m.adv = MISSING; }
+    if (list?.length) { const v = list[hash(k) % list.length], b = bbox(v); m.base = { v, b }; m.adv = Math.max(0.02, (b.x1 - b.x0 + GAP) * s + spacing); }
+    else { missing.add(c.ch); m.adv = MISSING * s; }
   }
   for (const mk of c.marks) {
     const list = glyphs[mk];
@@ -115,10 +149,10 @@ export function anchors(v) {
   return ss.length ? [ss[0][0], ss[0][1], ss.at(-1).at(-2), ss.at(-1).at(-1)] : null;
 }
 
-function draw(m, x, line, out, natural) {
+function draw(m, x, ly, out, natural) { // ly = the line's top, in cells
   const h = hash(m.k), step = (sh, n) => natural ? ((h >>> sh) % (2 * n + 1)) - n : 0;
-  const ty = line * LINE - TRIM + step(8, 4) * WOBBLE.y;                   // tiny baseline wobble
-  const k = 1 + step(13, 2) * WOBBLE.scale, sl = step(18, 2) * WOBBLE.slant / 2; // a little size and lean
+  const ty = ly - TRIM + step(8, 4) * WOBBLE.y + m.sy;            // tiny baseline wobble (+ raised/lowered)
+  const k = (1 + step(13, 2) * WOBBLE.scale) * m.sk, sl = step(18, 2) * WOBBLE.slant / 2; // a little size and lean
   // marks share the base letter's transform, so stacks stay lined up
   const put = (s, dx, dy) => out.push(place(s, dx, dy, x, ty + GUIDES.base, k, sl));
   let right = x, ends = null;
@@ -130,10 +164,16 @@ function draw(m, x, line, out, natural) {
     if (a) { const p = place(a, x - b.x0, ty, x, ty + GUIDES.base, k, sl); ends = { entry: p.slice(0, 2), exit: p.slice(2) }; }
   }
   if (TALL.includes(m.c.ch)) right -= TALL_SHIFT;
-  const raise = m.c.marks.some(c => UPPER.includes(c)) ? RAISE : 0, drop = DESC.includes(m.c.ch) ? DROP : 0;
+  right = x + (right - x) * m.sk;
+  // marks keep the height they were drawn at, unless that touches the ink they sit on: then they move just clear of it.
+  // Upper marks stack (vowel, then tone over it); a tall stem (ป) is passed on the side, so it does not count.
+  const b = m.base?.b;
+  let top = b && !TALL.includes(m.c.ch) ? b.y0 : GUIDES.mid, bot = b ? Math.max(GUIDES.base, b.y1) : GUIDES.base;
   for (const mk of m.marks) {
-    const dy = ty + (TONE.includes(mk.ch) ? raise : LOWER.includes(mk.ch) ? drop : 0);
-    for (const s of mk.v.s) if (s.length) put(s, right - (mk.v.r ?? 0.6), dy);
+    const mb = bbox(mk.v), low = LOWER.includes(mk.ch);
+    const dy = low ? Math.max(0, bot + VGAP - mb.y0) : Math.min(0, top - VGAP - mb.y1);
+    if (low) bot = mb.y1 + dy; else top = mb.y0 + dy;
+    for (const s of mk.v.s) if (s.length) put(s, right - (mk.v.r ?? 0.6), ty + dy);
   }
   return ends;
 }
@@ -152,7 +192,8 @@ function connector([x1, y1], [x2, y2]) {
 // spacing = extra gap between letters, in font sizes (negative packs them tighter); natural = small per-letter wobble
 // join = connectors between letters that touch: 'none', 'en' (English only) or 'all' (English and Thai)
 export function layout(text, glyphs, { size, width = Infinity, spacing = 0, natural = true, join = 'en' }) {
-  text = text.replace(SAME_RE, c => SAME[c]);
+  text = mathMarks(text.replace(SAME_RE, c => SAME[c]), glyphs);
+  const LH = text.includes(NUM) ? LINE * FRAC_LINE : LINE; // stacked fractions need taller lines
   const cell = size * CELL, W = width / cell;
   const missing = new Set(), strokes = [];
   const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
@@ -160,7 +201,7 @@ export function layout(text, glyphs, { size, width = Infinity, spacing = 0, natu
   const max = longest(glyphs);
   text.split('\n').forEach((para, pi) => {
     if (pi) line++;
-    let x = 0;
+    let x = 0, run = null, last = null; const modes = []; // open raised/lowered/fraction parts; the run in progress, the one just closed
     const words = [];
     for (const w of seg ? Array.from(seg.segment(para), s => s.segment) : para.split(/(\s+)/)) {
       const prev = words.at(-1);
@@ -170,25 +211,60 @@ export function layout(text, glyphs, { size, width = Infinity, spacing = 0, natu
     }
     for (const word of words) {
       if (!word) continue;
-      const cs = units(word, glyphs, max).map(c => measure(c, glyphs, k++, missing, spacing / CELL));
+      const cs = stackFractions(units(word, glyphs, max).map(c => {
+        if (c.ch === END) { modes.pop(); return { skip: true, open: END, adv: 0 }; }
+        if (SCRIPT[c.ch]) { modes.push(SCRIPT[c.ch]); return { skip: true, open: c.ch, adv: 0 }; }
+        // nested parts multiply: v^2 in a numerator is a small copy of a small copy
+        const sc = modes.reduce((a, [s, dy]) => [a[0] * s, a[1] + dy * a[0]], [1, 0]);
+        return measure(c, glyphs, k++, missing, spacing / CELL, modes.length ? sc : null);
+      }));
       const w = cs.reduce((a, c) => a + c.adv, 0);
       if (!word.trim()) { if (x > 0) x += w; continue; }      // spaces: none at the start of a line
       if (x > 0 && x + w > W) { line++; x = 0; }              // word does not fit: next line
       let prev = null;
       for (const c of cs) {
+        if (c.skip) { // x_i^2: the sup goes over the sub, not after it
+          if (c.open === END) { if (run) { run.end = x = Math.max(x, run.over ?? x); last = run; run = null; } }
+          else {
+            const stack = last && last.end === x && last.line === line && last.open !== c.open && '\uE000\uE001'.includes(c.open) && '\uE000\uE001'.includes(last.open);
+            run = { open: c.open, start: stack ? last.start : x, line, over: stack ? x : null, dy: stack && last.tall ? (c.open === '\uE000' ? -0.08 : 0.06) : 0 };
+            x = run.start; last = null;
+          }
+          continue;
+        }
+        if (c.frac) { // a over a straight bar over b, each part centred, its real ink kept FGAP clear of the bar
+          if (x > 0 && x + c.adv > W) { line++; x = 0; }
+          // placed by their real ink (lean and trailing gaps make advance widths lie): centred on the box, the bar as wide as the wider part
+          const by = line * LH - TRIM + BAR, cx = x + c.w / 2; let half = 0;
+          for (const [part, up] of [[c.num, true], [c.den, false]]) {
+            const ink = []; let px = x;
+            for (const p of part) if (!p.skip) { draw(p, px, line * LH, ink, natural); px += p.adv; }
+            const e = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+            for (const st of ink) for (let i = 0; i < st.length; i += 2) { e.x0 = Math.min(e.x0, st[i]); e.x1 = Math.max(e.x1, st[i]); e.y0 = Math.min(e.y0, st[i + 1]); e.y1 = Math.max(e.y1, st[i + 1]); }
+            if (!ink.length) continue;
+            const dx = cx - (e.x0 + e.x1) / 2, dy = up ? by - FGAP - e.y1 : by + FGAP - e.y0;
+            half = Math.max(half, (e.x1 - e.x0) / 2);
+            for (const st of ink) strokes.push(st.map((v, i) => v + (i % 2 ? dy : dx)));
+          }
+          strokes.push([cx - half - FPAD, by, cx + half + FPAD, by]);
+          prev = null; x += c.adv; maxX = Math.max(maxX, x - GAP); continue;
+        }
+        if (run) { c.sy += run.dy; if (/[A-Z0-9bdfhklt]/.test(c.c.ch)) run.tall = true; } // a tall subscript pushes the stacked one away
         if (x > 0 && x + c.adv > W) { line++; x = 0; }        // word wider than the box: break inside it
-        const n = strokes.length, ends = draw(c, x, line, strokes, natural), sc = script(c.c.ch[0]);
+        const n = strokes.length, ends = draw(c, x, line * LH, strokes, natural), sc = c.sk === 1 ? script(c.c.ch[0]) : null; // small letters never join
         if (prev && ends && prev.line === line && prev.sc === sc && joins(join, sc) && Math.hypot(ends.entry[0] - prev.exit[0], ends.entry[1] - prev.exit[1]) < JOIN_MAX)
           strokes.splice(n, 0, connector(prev.exit, ends.entry));
-        prev = ends && { exit: ends.exit, line, sc: script(c.c.ch.at(-1)) };
+        prev = ends && { exit: ends.exit, line, sc: c.sk === 1 ? script(c.c.ch.at(-1)) : null };
         x += c.adv; maxX = Math.max(maxX, x - (c.base ? GAP + spacing / CELL : 0));
       }
     }
   });
+  let deep = -Infinity; // a deep denominator makes the box taller
+  for (const st of strokes) for (let i = 1; i < st.length; i += 2) deep = Math.max(deep, st[i] + 0.04);
   return {
     strokes: strokes.map(s => s.map(v => v * cell)),
     width: Math.max(0, maxX) * cell,
-    height: (line * LINE + BOTTOM - TRIM) * cell,
+    height: Math.max(line * LH + BOTTOM - TRIM, deep) * cell,
     missing: [...missing],
   };
 }
