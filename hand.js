@@ -108,6 +108,13 @@ const place = (s, dx, dy, ox, oy, k, sl) => s.map((v, i) => {
   return ox + (v + dx - ox) * k - (s[i + 1] + dy - oy) * sl;
 });
 
+// join anchors [inX, inY, outX, outY]: stored ones, or where the first stroke starts and the last one ends; null if nothing is drawn
+export function anchors(v) {
+  if (v.a) return v.a;
+  const ss = v.s.filter(s => s.length);
+  return ss.length ? [ss[0][0], ss[0][1], ss.at(-1).at(-2), ss.at(-1).at(-1)] : null;
+}
+
 function draw(m, x, line, out, natural) {
   const h = hash(m.k), step = (sh, n) => natural ? ((h >>> sh) % (2 * n + 1)) - n : 0;
   const ty = line * LINE - TRIM + step(8, 4) * WOBBLE.y;                   // tiny baseline wobble
@@ -119,8 +126,7 @@ function draw(m, x, line, out, natural) {
     const { v, b } = m.base, ss = v.s.filter(s => s.length);
     for (const s of ss) put(s, x - b.x0, ty);
     right = x + b.x1 - b.x0;
-    // join anchors: stored, or where the first stroke starts and the last one ends
-    const a = v.a || (ss.length && [ss[0][0], ss[0][1], ss.at(-1).at(-2), ss.at(-1).at(-1)]);
+    const a = anchors(v);
     if (a) { const p = place(a, x - b.x0, ty, x, ty + GUIDES.base, k, sl); ends = { entry: p.slice(0, 2), exit: p.slice(2) }; }
   }
   if (TALL.includes(m.c.ch)) right -= TALL_SHIFT;

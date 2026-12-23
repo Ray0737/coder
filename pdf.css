@@ -280,3 +280,4 @@ body.erase .note:hover{opacity:.4}
 .wbox .row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--title)}
 #gJoin{font:inherit;font-size:12px;border:0;background:var(--gray);height:28px;padding:0 6px;cursor:pointer}
 #gJoin:hover{background:var(--gray-dark)}
+#gPts.on{background:var(--gray-dark)}

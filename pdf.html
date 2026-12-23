@@ -184,6 +184,7 @@
     <div id="gFilt"><button data-f="all">ทั้งหมด</button><button data-f="todo">ยังไม่เขียน</button><button data-f="done">เขียนแล้ว</button></div>
     <span class="sep"></span>
     <button class="tb" id="gWords" title="Draw whole words so joined-up writing looks real">Words</button>
+    <button class="tb" id="gPts" aria-pressed="false" title="Show where each letter's link starts and ends, and drag them">Join points</button>
     <label class="sl">Join <select id="gJoin" aria-label="Join letters"><option value="none">Off</option><option value="en">English</option><option value="all">English + Thai</option></select></label>
     <span class="sep"></span>
     <label class="sl">หัวปากกา <b id="gPenV"></b><input type="range" id="gPen" min="1" max="10" step="0.1"></label>
@@ -224,7 +225,7 @@ const pdfjsLib = await import(CDN + 'build/pdf.min.mjs');
 globalThis.pdfjsLib = pdfjsLib; // pdf_viewer.mjs reads the lib from here
 const { PDFViewer, PDFLinkService, PDFFindController, EventBus } = await import(CDN + 'web/pdf_viewer.mjs');
 pdfjsLib.GlobalWorkerOptions.workerSrc = CDN + 'build/pdf.worker.min.mjs';
-import { layout, pathD, thin, isMark, SETS, CORE, GUIDES, CELL, fixThai, readExport } from './hand.js';
+import { layout, pathD, thin, isMark, anchors, SETS, CORE, GUIDES, CELL, fixThai, readExport } from './hand.js';
 import { SENTENCES, UNITS } from './hand-words.js';
 const joinV = () => localStorage.getItem('hw-join') || 'en'; // connectors: none / en / all
 
@@ -853,7 +854,17 @@ function paintCard(card, live) {
     if (s.length === 2) x.lineTo(s[0] + 0.001, s[1]);
     x.stroke();
   }
+  // join points: hollow square = where the next letter's link arrives, filled = where the link leaves; drag to move
+  const a = showJoin(c) && !live && G[c]?.[vi(c)] && anchors(G[c][vi(c)]);
+  if (a) {
+    x.lineWidth = 1.5 / S; x.strokeStyle = x.fillStyle = '#234674';
+    const q = 0.035;
+    x.strokeRect(a[0] - q / 2, a[1] - q / 2, q, q); x.fillRect(a[2] - q / 2, a[3] - q / 2, q, q);
+  }
 }
+let gPts = false; // join point editing: squares show and drag instead of drawing
+const showJoin = c => gPts && joinV() !== 'none' && !isMark(c) && /[A-Za-z\u0E01-\u0E5B]/.test(c);
+let gDrag = null; // a join point being dragged: { card, cv, c, i, end: 0 entry | 2 exit }
 const glyphsChanged = () => { saveGlyphs(); paintAll(); syncPanel(true); gStatus(); if (!ready() && !hand.hidden) showHand(false); };
 const gPoint = (cv, e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
 $('gGrid').addEventListener('pointerdown', e => {
@@ -861,17 +872,26 @@ $('gGrid').addEventListener('pointerdown', e => {
   if (e.pointerType === 'pen') penSeen = true;
   else if (e.pointerType === 'touch' && penSeen) return; // palm rejection once a stylus has been used
   e.preventDefault(); cv.setPointerCapture(e.pointerId);
-  const card = cv.closest('.gcard');
+  const card = cv.closest('.gcard'), c = card.dataset.ch, v = G[c]?.[vi(c)], pt = gPoint(cv, e);
   document.querySelector('.gcard.on')?.classList.remove('on'); card.classList.add('on');
-  gActive = { card, cv, s: gPoint(cv, e) };
+  const a = showJoin(c) && v && anchors(v), end = a ? [0, 2].find(j => Math.hypot(pt[0] - a[j], pt[1] - a[j + 1]) < 0.04) : undefined;
+  if (end !== undefined) { v.a = [...a]; gDrag = { card, cv, c, end }; return; }
+  if (gPts) return; // editing join points: no drawing
+  gActive = { card, cv, s: pt };
   paintCard(card, gActive.s);
 });
 $('gGrid').addEventListener('pointermove', e => {
+  if (gDrag && gDrag.cv.hasPointerCapture(e.pointerId)) {
+    const [px, py] = gPoint(gDrag.cv, e), v = G[gDrag.c][vi(gDrag.c)];
+    v.a[gDrag.end] = +Math.min(1, Math.max(0, px)).toFixed(4); v.a[gDrag.end + 1] = +Math.min(1, Math.max(0, py)).toFixed(4);
+    return paintCard(gDrag.card);
+  }
   if (!gActive || !gActive.cv.hasPointerCapture(e.pointerId)) return;
   for (const ev of e.getCoalescedEvents?.() || [e]) gActive.s.push(...gPoint(gActive.cv, ev));
   paintCard(gActive.card, gActive.s);
 });
 const endStroke = () => {
+  if (gDrag) { gDrag = null; glyphsChanged(); return; }
   if (!gActive) return;
   const { card, s } = gActive, c = card.dataset.ch; gActive = null;
   const list = (G[c] ||= []), i = vi(c), v = (list[i] ||= { s: [] });
@@ -1007,8 +1027,9 @@ $('wRow').addEventListener('click', e => {
 const wGo = d => { wAt = Math.max(0, Math.min(SENTENCES.length - 1, wAt + d)); localStorage.setItem('hw-wat', wAt); wRender(); };
 $('wPrev').onclick = () => wGo(-1); $('wNext').onclick = () => wGo(1);
 $('gWords').onclick = () => setWords(!wOn);
+$('gPts').onclick = () => { gPts = !gPts; $('gPts').classList.toggle('on', gPts); $('gPts').setAttribute('aria-pressed', gPts); if (!wOn) gRender(); };
 $('gJoin').value = joinV();
-$('gJoin').onchange = e => { localStorage.setItem('hw-join', e.target.value); paintAll(); syncPanel(true); };
+$('gJoin').onchange = e => { localStorage.setItem('hw-join', e.target.value); paintAll(); syncPanel(true); if (!wOn) gRender(); };
 
 // ---- save: the original PDF plus every note drawn in as vector strokes
 async function outBytes() {

@@ -1,7 +1,7 @@
 // Self-check for the handwriting engine (hand.js): node check-hand.mjs
 import assert from 'assert';
 import { SENTENCES, UNITS } from './hand-words.js';
-import { clusters, units, layout, pathD, thin, ALL, CORE, CELL, fixThai, readExport } from './hand.js';
+import { clusters, units, anchors, layout, pathD, thin, ALL, CORE, CELL, fixThai, readExport } from './hand.js';
 
 // fake glyphs: a base letter is one vertical stroke 0.3..0.5 wide, a mark is a short stroke drawn over a ghost whose right edge is 0.6
 const base = { s: [[0.3, 0.5, 0.5, 0.7]] };
@@ -141,5 +141,10 @@ const en = UNITS.filter(u => /^[a-z]+$/.test(u)).length, th = UNITS.filter(u => 
 assert.ok(en >= 55 && th >= 110 && UNITS.length - en - th >= 12, `mix ${en} ${th} ${UNITS.length - en - th}`);
 assert.ok(SENTENCES.length >= 25 && SENTENCES.length <= 40 && SENTENCES.every(r => r.length >= 3 && r.length <= 12), 'sentence sizes');
 assert.ok(SENTENCES.every(r => new Set(r).size === r.length), 'unit twice in one sentence');
+
+// join anchors: stored ones win, else first stroke's start and last stroke's end; nothing drawn = none
+assert.deepStrictEqual(anchors({ s: [[0, 1, 2, 3], [], [4, 5, 6, 7]] }), [0, 1, 6, 7]);
+assert.deepStrictEqual(anchors({ s: [[0, 1]], a: [1, 2, 3, 4] }), [1, 2, 3, 4]);
+assert.strictEqual(anchors({ s: [] }), null);
 
 console.log('hand.js ok');
