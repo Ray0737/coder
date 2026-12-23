@@ -27,8 +27,15 @@
 <div id="home">
   <a class="back tohome" href="/" title="Back to Coder" aria-label="Back to Coder"><svg class="i"><use href="#i-back"/></svg></a>
   <section class="intro">
-    <h1>Project Blackbird</h1>
-    <p>AI-driven tools that get homework and paperwork done, precise and fast. First up: a Windows app where you chat with an AI and it fills in a PDF in your handwriting.</p>
+    <figure class="demo">
+      <video id="demo" autoplay muted loop playsinline preload="auto" poster="assets/blackbird/demo.jpg" aria-label="Blackbird answering a four-question worksheet in handwriting after one chat message, then a line resized in Lines, then the letter sets in Hand">
+        <source src="assets/blackbird/demo.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <div class="ihead">
+      <h1>Project Blackbird</h1>
+      <p>AI-driven tools that get homework and paperwork done, precise and fast. First up: a Windows app where you chat with an AI and it fills in a PDF in your handwriting.</p>
+    </div>
     <div class="ctas">
       <a class="cta" href="https://github.com/Ray0737/Blackbird/releases/latest" target="_blank" rel="noopener"><svg class="i"><use href="#i-win"/></svg>Download for Windows</a>
       <a class="cta soft" href="#hand"><svg class="i"><use href="#i-pen"/></svg>Make your handwriting</a>
@@ -166,6 +173,8 @@ npm start</code></pre>
 </form></dialog>
 
 <script type="module">
+// the demo clip stays still for people who turn motion off; they can still press play
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.getElementById('demo'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
 import { readExport } from './hand.js';
 import { createHandEditor } from './hand-editor.js';
 const $ = id => document.getElementById(id);

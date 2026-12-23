@@ -27,15 +27,19 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 
 /* ---- start page: everything on one screen. Intro, four columns, the terms in four columns, a thin footer */
 #home{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:72px} /* one width and one gap between every section */
-.intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(72px,16vh,160px)}
-.intro h1{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.15}
-.intro p{margin:6px 0 0;max-width:500px;font-size:12px;color:var(--muted);line-height:1.5} /* title and subtitle stay tight */
-.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+/* hero: the clip first, then the name on the left and the buttons on the right of one row */
+.intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:44px 40px;padding-top:64px}
+.intro .demo{grid-column:1/-1}
+.ihead h1{margin:0;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
+.ihead p{margin:6px 0 0;max-width:500px;font-size:12px;color:var(--muted);line-height:1.5} /* title and subtitle stay tight */
+.ctas{display:flex;flex-wrap:wrap;gap:8px}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:190px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;transition:background-color .15s}
 .cta:hover{background:#4a4a46;text-decoration:none}
 .cta.soft{background:var(--soft);color:var(--ink)}
 .cta.soft:hover{background:var(--soft2)}
 .cta .i{width:15px;height:15px}
+.demo{margin:0;width:100%;border-radius:10px;overflow:hidden;background:#080808;aspect-ratio:16/9} /* a framed screen of the real app, recorded from a real Claude Code run */
+.demo video{display:block;width:100%;height:100%;object-fit:cover}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px}
 .grid article{min-width:0}
 .grid h3{margin:0;font-size:12px}
@@ -159,11 +163,13 @@ dialog h2{font:inherit;font-size:15px;margin:0 0 10px}
 .aB{display:flex;flex-direction:row-reverse;gap:8px;margin-top:18px}
 
 @media (max-width:760px){
-  #home{padding:72px 20px 0;justify-content:flex-start;gap:64px}
-  .intro{padding-top:0}
-  .intro h1{font-size:22px}
-  .intro p{font-size:11px}
-  .ctas{margin-top:24px;gap:10px;width:100%}
+  #home{padding:60px 20px 0;justify-content:flex-start;gap:64px}
+  .intro{grid-template-columns:1fr;gap:28px 0;padding-top:0}
+  .ihead{margin-top:4px}
+  .ihead h1{font-size:20px}
+  .ihead p{font-size:11px;max-width:326px}
+  .ctas{gap:10px;width:100%}
+  .demo{border-radius:8px}
   .cta{min-width:0;width:100%;height:30px;font-size:11px}
   .grid{grid-template-columns:1fr;gap:32px} /* one item at a time on a phone */
   .grid p{margin-top:6px}
