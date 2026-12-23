@@ -52,6 +52,57 @@
     </div>
   </section>
 
+  <section class="doc" id="install">
+    <h2>Install guide</h2>
+    <div class="grid">
+      <article>
+        <h3>1. Install Blackbird</h3>
+        <p>Download <code>Blackbird-Setup.exe</code> from the <a href="https://github.com/Ray0737/Blackbird/releases/latest" target="_blank" rel="noopener">latest release</a> and run it. The installer is not code-signed yet, so Windows may warn you: choose More info, then Run anyway. Open Hand and draw your letters, or import the file you export from <a href="#hand">this page</a>.</p>
+      </article>
+      <article>
+        <h3>2. Get Node.js (for the npm commands)</h3>
+        <p>Claude Code and OpenCode can be installed with npm, which comes with Node.js 20 or newer. Get it from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>, or in PowerShell:</p>
+        <pre><code>winget install OpenJS.NodeJS.LTS</code></pre>
+      </article>
+      <article>
+        <h3>Claude Code (recommended)</h3>
+        <p>Uses your Claude Pro or Max subscription, and it's the engine Blackbird is tested with end to end. Install it in PowerShell, then run <code>claude</code> once and sign in in the browser.</p>
+        <pre><code>irm https://claude.ai/install.ps1 | iex
+# or, with Node.js
+npm install -g @anthropic-ai/claude-code
+claude</code></pre>
+      </article>
+      <article>
+        <h3>OpenCode (beta)</h3>
+        <p>Works with whatever OpenCode is signed in to, including its free models. Install it, then sign in to a provider. Restart Blackbird and pick OpenCode in the chat's picker.</p>
+        <pre><code>npm install -g opencode-ai
+opencode auth login</code></pre>
+      </article>
+      <article>
+        <h3>Claude API key (beta)</h3>
+        <p>Pay per use instead of a subscription. Create a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>, then paste it in Blackbird under ⚙ AI settings, Claude API key. It's encrypted on your PC and only sent to Anthropic.</p>
+      </article>
+      <article>
+        <h3>OpenAI-style API (beta)</h3>
+        <p>In ⚙ AI settings fill in an address, a key and model names. Pick models that support tool calling. OpenAI <code>https://api.openai.com/v1</code>, OpenRouter <code>https://openrouter.ai/api/v1</code>, Gemini <code>https://generativelanguage.googleapis.com/v1beta/openai</code>.</p>
+      </article>
+      <article>
+        <h3>Ollama, free and local (beta)</h3>
+        <p>Runs a model on your own PC, no key and no account. Install it, pull a model, then set the address to <code>http://localhost:11434/v1</code> and the model to <code>llama3.2</code>. Small models write less reliably.</p>
+        <pre><code>winget install Ollama.Ollama
+ollama pull llama3.2</code></pre>
+      </article>
+      <article>
+        <h3>Run from source</h3>
+        <p>For contributors, or to try the newest changes before a release. Needs Git and Node.js. <code>npm run dist</code> builds the installer yourself.</p>
+        <pre><code>git clone https://github.com/Ray0737/Blackbird
+cd Blackbird
+npm install
+npm start</code></pre>
+      </article>
+    </div>
+  </section>
+
   <footer><a href="https://github.com/Ray0737/Blackbird" target="_blank" rel="noopener"><svg class="i"><use href="#i-gh"/></svg>Ray0737/Blackbird</a><span>By downloading or using Blackbird you agree to these terms. The latest version is always on this page.</span><span>MIT License</span></footer>
 </div>
 

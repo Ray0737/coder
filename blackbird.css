@@ -40,10 +40,13 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 .grid article{min-width:0}
 .grid h3{margin:0;font-size:12px}
 .grid p{margin:4px 0 0;font-size:11px;line-height:1.55;color:var(--muted)}
-.grid code{font:10.5px Consolas,monospace;color:var(--ink)}
+.grid code{font:10.5px Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
 .grid a{color:var(--ink)}
-.terms h2{margin:0 0 14px;font-size:13px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.terms h2,.doc h2{margin:0 0 14px;font-size:13px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .terms .grid p{font-size:10.5px}
+.doc .grid{grid-template-columns:repeat(2,1fr);gap:28px 40px}
+.doc pre{margin:8px 0 0;padding:10px 12px;background:var(--soft);border-radius:6px;overflow-x:auto}
+.doc pre code{font-size:11px;line-height:1.6;white-space:pre} /* commands copy as one block */
 #home footer{display:flex;align-items:center;gap:16px;padding:14px 0 18px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted)}
 #home footer span:nth-child(2){flex:1;text-align:center}
 #home footer a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);white-space:nowrap}
@@ -160,7 +163,9 @@ dialog h2{font:inherit;font-size:15px;margin:0 0 10px}
   .grid p{margin-top:6px}
   .grid h3{font-size:11.5px}
   .grid p,.terms .grid p{font-size:10.5px}
-  .terms h2{font-size:12px;margin-bottom:24px}
+  .terms h2,.doc h2{font-size:12px;margin-bottom:24px}
+  .doc .grid{grid-template-columns:1fr;gap:32px}
+  .doc pre code{font-size:10.5px}
   .tohome{top:12px;left:12px;width:32px;height:32px}
   #home footer{flex-wrap:wrap;justify-content:space-between;gap:10px 16px;padding:20px 0 32px}
   #home footer span:nth-child(2){order:-1;flex-basis:100%;text-align:left}
