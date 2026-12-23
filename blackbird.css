@@ -150,18 +150,19 @@ dialog h2{font:inherit;font-size:15px;margin:0 0 10px}
 .aB{display:flex;flex-direction:row-reverse;gap:8px;margin-top:18px}
 
 @media (max-width:760px){
-  #home{padding:60px 16px 0;justify-content:flex-start;gap:28px}
+  #home{padding:72px 20px 0;justify-content:flex-start;gap:64px}
   .intro{padding-top:0}
   .intro h1{font-size:22px}
   .intro p{font-size:11px}
-  .ctas{margin-top:14px;gap:6px;width:100%}
+  .ctas{margin-top:24px;gap:10px;width:100%}
   .cta{min-width:0;width:100%;height:30px;font-size:11px}
-  .grid{grid-template-columns:1fr;gap:12px} /* one item at a time on a phone */
+  .grid{grid-template-columns:1fr;gap:32px} /* one item at a time on a phone */
+  .grid p{margin-top:6px}
   .grid h3{font-size:11.5px}
   .grid p,.terms .grid p{font-size:10.5px}
-  .terms h2{font-size:12px;margin-bottom:10px}
+  .terms h2{font-size:12px;margin-bottom:24px}
   .tohome{top:12px;left:12px;width:32px;height:32px}
-  #home footer{flex-wrap:wrap;justify-content:space-between;gap:8px 16px}
+  #home footer{flex-wrap:wrap;justify-content:space-between;gap:10px 16px;padding:20px 0 32px}
   #home footer span:nth-child(2){order:-1;flex-basis:100%;text-align:left}
   header{padding:0 12px}
   .ht p{display:none}
