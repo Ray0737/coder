@@ -26,11 +26,11 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 .btn.danger:hover{background:#c41616}
 
 /* ---- start page: everything on one screen. Intro, four columns, the terms in four columns, a thin footer */
-#home{max-width:1100px;margin:0 auto;padding:0 32px;box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,48px)}
+#home{max-width:1100px;margin:0 auto;padding:0 32px;box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,8vh,72px)}
 .intro{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(24px,6vh,64px)}
 .intro h1{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.15}
 .intro p{margin:6px 0 0;max-width:500px;font-size:12px;color:var(--muted);line-height:1.5} /* title and subtitle stay tight */
-.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:190px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;transition:background-color .15s}
 .cta:hover{background:#4a4a46;text-decoration:none}
 .cta.soft{background:var(--soft);color:var(--ink)}
@@ -53,6 +53,7 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 /* ---- maker header: back, title + subtitle (tight), and the Windows app */
 .back{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--ink);flex:none}
 .back:hover{background:var(--soft2)}
+.tohome{position:absolute;top:16px;left:16px}
 header{position:fixed;inset:0 0 auto;height:var(--hh);box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--paper)}
 .ht{flex:1;min-width:0}
 .ht h1{margin:0;font-size:18px;line-height:1.3}
