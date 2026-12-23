@@ -147,4 +147,8 @@ assert.deepStrictEqual(anchors({ s: [[0, 1, 2, 3], [], [4, 5, 6, 7]] }), [0, 1, 
 assert.deepStrictEqual(anchors({ s: [[0, 1]], a: [1, 2, 3, 4] }), [1, 2, 3, 4]);
 assert.strictEqual(anchors({ s: [] }), null);
 
+// built-in object names typed as text are not drawn words, and cannot sneak in through an import
+assert.deepStrictEqual(layout('toString constructor', { abcdefghijklmno: [base] }, { size: 10 }).missing.length, 10);
+assert.strictEqual(readExport(JSON.parse('{"glyphs":{"__proto__":[{"s":[[0,0]]}]}}')), null);
+
 console.log('hand.js ok');

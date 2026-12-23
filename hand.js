@@ -64,14 +64,14 @@ export function units(word, glyphs, max = longest(glyphs)) {
   let rest = '';
   for (let i = 0; i < word.length;) {
     let j = Math.min(word.length, i + max);
-    for (; j >= i + 2; j--) if (glyphs[word.slice(i, j)]?.length && !isMark(word[i]) && !(j < word.length && isMark(word[j]))) break;
+    for (; j >= i + 2; j--) if (Object.hasOwn(glyphs, word.slice(i, j)) && glyphs[word.slice(i, j)]?.length && !isMark(word[i]) && !(j < word.length && isMark(word[j]))) break;
     if (j >= i + 2) { out.push(...clusters(rest), { ch: word.slice(i, j), marks: [] }); rest = ''; i = j; }
     else rest += word[i++];
   }
   return out.concat(clusters(rest));
 }
 
-const WORDCH =/[\p{L}\p{M}\p{N}]/u;
+const WORDCH = /[\p{L}\p{M}\p{N}]/u;
 const hash = k => Math.imul(k + 1, 2654435761) >>> 0;
 const boxes = new WeakMap();
 function bbox(v) {
@@ -202,7 +202,7 @@ export const fixThai = s => s.replace(/[\uF700-\uF71A]/g, c => THAI_PUA[c.charCo
 // Keys are letters, or drawn words up to 16 characters. a = join anchors [inX, inY, outX, outY].
 // It comes from outside, so accept only short keys with up to 4 versions of finite numbers. -> { glyphs, pen } or null
 const nums = (a, n) => Array.isArray(a) && (n === undefined ? a.length % 2 === 0 : a.length === n) && a.every(Number.isFinite);
-const validGlyphs = o => o && typeof o === 'object' && !Array.isArray(o) && Object.entries(o).every(([k, l]) => [...k].length >= 1 && [...k].length <= 16 && Array.isArray(l) && l.length <= 4
+const validGlyphs = o => o && typeof o === 'object' && !Array.isArray(o) && Object.entries(o).every(([k, l]) => k !== '__proto__' && [...k].length >= 1 && [...k].length <= 16 && Array.isArray(l) && l.length <= 4
   && l.every(v => Array.isArray(v?.s) && v.s.every(s => nums(s)) && (v.r === undefined || Number.isFinite(v.r)) && (v.a === undefined || nums(v.a, 4))));
 export function readExport(o) {
   const glyphs = o?.glyphs ?? o, pen = o?.glyphs ? o.pen : undefined;
