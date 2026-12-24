@@ -175,7 +175,7 @@ npm start</code></pre>
 <script type="module">
 // the demo clip stays still for people who turn motion off; they can still press play
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.getElementById('demo'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
-import { readExport } from './hand.js';
+import { readExport, readStyle, STYLE } from './hand.js';
 import { createHandEditor } from './hand-editor.js';
 const $ = id => document.getElementById(id);
 
@@ -195,16 +195,16 @@ let G = {};
 try { G = JSON.parse(localStorage.getItem('hw-glyphs') || '{}'); } catch { G = {}; }
 let penR = +localStorage.getItem('hw-pen') || 3.2 / 96; // pen width as a share of the glyph cell
 const joinV = () => localStorage.getItem('hw-join') || 'en'; // connectors: none / en / all
+let styleV = { ...STYLE }; try { styleV = { ...STYLE, ...readStyle(JSON.parse(localStorage.getItem('hw-style') || '{}')) }; } catch {} // slant, messy, word
 const saveGlyphs = () => {
   try { localStorage.setItem('hw-glyphs', JSON.stringify(G)); }
   catch (e) { ask({ title: 'Handwriting not saved', text: 'This browser would not store it (' + e.message + '). Use Export to keep a copy.' }); }
 };
 
-const exportFile = () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 2, pen: penR, glyphs: G })], { type: 'application/json' })); // Blackbird and hand-cli read this file
-  a.download = 'my-handwriting.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
-};
+const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); };
+const exportFile = () => download(new Blob([JSON.stringify({ v: 2, pen: penR, glyphs: G, style: styleV })], { type: 'application/json' }), 'my-handwriting.json'); // Blackbird and hand-cli read this file
+// the font writer loads only when asked for; version 1 of each letter goes in
+const fontFile = async () => { const { fontFile } = await import('./hand-font.js'); download(new Blob([fontFile(G, penR, 'My Handwriting')], { type: 'font/ttf' }), 'my-handwriting.ttf'); };
 // imported files come from outside: readExport accepts only short keys with arrays of finite numbers
 const importFile = () => new Promise(res => {
   $('gFile').onchange = async e => {
@@ -214,6 +214,7 @@ const importFile = () => new Promise(res => {
     if (!x) { ask({ title: 'Wrong file', text: 'That file is not a handwriting export.' }); return res(false); }
     Object.assign(G, x.glyphs);
     if (x.pen) { penR = x.pen; localStorage.setItem('hw-pen', penR); }
+    if (o.style) { styleV = x.style; localStorage.setItem('hw-style', JSON.stringify(styleV)); }
     saveGlyphs(); res(true);
   };
   $('gFile').click();
@@ -222,7 +223,8 @@ const importFile = () => new Promise(res => {
 const editor = createHandEditor($('gSide'), $('gMain'), {
   G, pen: () => penR, setPen: r => { penR = r; localStorage.setItem('hw-pen', penR); },
   changed: saveGlyphs, join: joinV, setJoin: v => localStorage.setItem('hw-join', v),
-  importFile, exportFile, ask, icon: n => `<svg class="i"><use href="#i-${n}"/></svg>`,
+  importFile, exportFile, fontFile, ask,
+  style: () => styleV, setStyle: v => { styleV = v; localStorage.setItem('hw-style', JSON.stringify(v)); }, icon: n => `<svg class="i"><use href="#i-${n}"/></svg>`,
 });
 // two views on one page: the start page, and the maker at #hand
 const route = async () => {

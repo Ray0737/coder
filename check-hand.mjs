@@ -1,6 +1,6 @@
 // Self-check for the handwriting engine (hand.js): node check-hand.mjs
 import assert from 'assert';
-import { clusters, units, anchors, layout, pathD, thin, ALL, CORE, CELL, fixThai, readExport } from './hand.js';
+import { clusters, units, anchors, layout, pathD, thin, ALL, CORE, CELL, fixThai, readExport, STYLE } from './hand.js';
 
 // fake glyphs: a base letter is one vertical stroke 0.3..0.5 wide, a mark is a short stroke drawn over a ghost whose right edge is 0.6
 const base = { s: [[0.3, 0.5, 0.5, 0.7]] };
@@ -64,8 +64,10 @@ assert.deepStrictEqual(thin([0, 0, 0.001, 0, 0.5, 0, 0.5005, 0]), [0, 0, 0.5, 0,
 assert.strictEqual(fixThai('\u0E40\u0E1B\uF712\u0E19 \u0E43\u0E0A\uF70B \u0E19\u0E4D\u0E32 \u0E19\u0E4D\u0E49\u0E32'), 'เป็น ใช้ นำ น้ำ');
 
 // export files: new { pen, glyphs } and old bare maps load, junk does not
-assert.deepStrictEqual(readExport({ v: 1, pen: 0.03, glyphs: { ก: [base] } }), { glyphs: { ก: [base] }, pen: 0.03 });
-assert.deepStrictEqual(readExport({ ก: [base] }), { glyphs: { ก: [base] }, pen: undefined });
+assert.deepStrictEqual(readExport({ v: 1, pen: 0.03, glyphs: { ก: [base] } }), { glyphs: { ก: [base] }, pen: 0.03, style: STYLE });
+assert.deepStrictEqual(readExport({ ก: [base] }), { glyphs: { ก: [base] }, pen: undefined, style: STYLE });
+// style: known keys inside their range are kept, the rest falls back to the default
+assert.deepStrictEqual(readExport({ glyphs: { ก: [base] }, style: { slant: 12, messy: 9, word: 'x', evil: 1 } }).style, { ...STYLE, slant: 12 });
 assert.strictEqual(readExport({ ก: [{ s: [[0, 'x']] }] }), null);
 assert.strictEqual(readExport(null), null);
 
@@ -199,3 +201,29 @@ const [nyo, u] = T('ญุ'); assert.ok(ys(u)[0] > ys(nyo)[1], 'below vowel over
 }
 
 console.log('hand.js ok');
+
+{ // style: slant leans the letters, messy 0 removes the wobble, word widens spaces
+  const g = { a: [{ s: [[0.4, 0.5, 0.4, 0.7]] }] }, xs = r => r.strokes.map(st => st[0] - st[2]);
+  const flat = layout('aaaa', g, { size: 20, join: 'none', style: { messy: 0 } });
+  assert.ok(xs(flat).every(d => Math.abs(d) < 1e-9), 'messy 0 still wobbles');
+  assert.ok(xs(layout('aaaa', g, { size: 20, join: 'none', style: { messy: 0, slant: 15 } })).every(d => d > 1), 'slant does not lean right');
+  const w = word => layout('a a', g, { size: 20, style: { messy: 0, word } }).width;
+  assert.ok(w(2) > w(1) + 4, 'word spacing ignored');
+}
+console.log('style ok');
+
+
+{ // hand-font.js: a real .ttf, its table list, letter count, character map and whole-file checksum
+  const { fontFile } = await import('./hand-font.js');
+  const f = fontFile({ a: [{ s: [[0.3, 0.5, 0.5, 0.7]] }], 'ก': [{ s: [[0.3, 0.4, 0.4, 0.7]] }], '่': [{ s: [[0.5, 0.2, 0.5, 0.3]], r: 0.6 }], 'ที่': [{ s: [[0, 0, 1, 1]] }] }, 0.03, 'Test Hand');
+  const dv = new DataView(f.buffer), n = dv.getUint16(4), tags = [];
+  for (let i = 0; i < n; i++) tags.push(String.fromCharCode(...f.slice(12 + i * 16, 16 + i * 16)));
+  assert.deepStrictEqual(tags, ['OS/2', 'cmap', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp', 'name', 'post']);
+  const at = t => dv.getUint32(12 + tags.indexOf(t) * 16 + 8);
+  assert.strictEqual(dv.getUint16(at('maxp') + 4), 5, 'notdef + space + a + ก + tone; word keys skipped');
+  let s = 0; for (let i = 0; i < f.length; i += 4) s = (s + dv.getUint32(i)) >>> 0;
+  assert.strictEqual(s, 0xB1B0AFBA, 'whole-file checksum');
+  const c4 = at('cmap') + 12, seg = dv.getUint16(c4 + 6) / 2, ends = [...Array(seg)].map((_, i) => dv.getUint16(c4 + 14 + i * 2));
+  assert.deepStrictEqual(ends, [32, 97, 0x0E01, 0x0E48, 0xFFFF], 'cmap codes');
+  console.log('font ok');
+}

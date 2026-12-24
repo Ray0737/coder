@@ -1,17 +1,22 @@
 // My handwriting: draw every letter (up to 4 versions) and drag join points. Same editor as Blackbird's Hand page
 // (Program - Blackbird/renderer/hand-editor.js), light colours. ponytail: two copies; upgrade = one shared file if they drift.
 // Strokes are in cell units (0..1 of the card height), so export files work in both places.
-import { SETS, GUIDES, thin, isMark, anchors } from './hand.js';
+import { SETS, GUIDES, CELL, STYLE_RANGE, thin, isMark, anchors, layout, pathD } from './hand.js';
 
 const VARS = 4, PENPX = 120; // versions per letter; card size the pen slider's px refer to
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const label = c => isMark(c) ? '◌' + c : c;
 const JOINS = [['none', 'Off'], ['en', 'English'], ['all', 'English + Thai']];
+// the hand's style sliders: key, label, step, how the value reads, what it does
+const STYLES = [['slant', 'Slant', 1, v => v + '°', 'Lean every letter: right is +, left is -'], ['messy', 'Messy', 0.1, v => v.toFixed(1) + '×', 'How much each letter wobbles: 0 looks stamped'],
+  ['word', 'Words', 0.1, v => v.toFixed(1) + '×', 'Space between words']];
+const TRY = 26; // preview text size, px
 
 // side = left-pane controls, main = the drawing area. G is the shared glyph map (edited in place).
 // pen() / setPen(r) = pen width as a share of the cell; changed() after every edit; joinOn() = connectors are on.
 // icon(name) = svg markup, ask() = the page's own popup, join() / setJoin(v) = connectors none / en / all
-export function createHandEditor(side, main, { G, pen, setPen, changed, join, setJoin, importFile, exportFile, icon, ask }) {
+// style() / setStyle(s) = the hand's slant, messiness and word gap; fontFile() = download it as a .ttf
+export function createHandEditor(side, main, { G, pen, setPen, changed, join, setJoin, importFile, exportFile, fontFile, style, setStyle, icon, ask }) {
   const joinOn = () => join() !== 'none';
   let set = 0, filter = 'all', pts = false, cellPx = 96, active = null, last = null, penSeen = false;
   const gVar = {};
@@ -26,8 +31,11 @@ export function createHandEditor(side, main, { G, pen, setPen, changed, join, se
     <div class="field"><span>Join</span><div class="dd" id="hJoin"><button class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-label="Join letters"><span></span></button>
       <div class="ddm" role="listbox" hidden>${JOINS.map(([v, t]) => `<button role="option" data-j="${v}">${t}</button>`).join('')}</div></div></div>
     <button class="toggle" id="hPts" aria-pressed="false" title="Show where each letter's link starts and ends, and drag them"><span>Join points</span><i class="sw"></i></button>
+    <span class="hl">Style</span>
+    ${STYLES.map(([k, t, st, , tip]) => `<label class="field" title="${tip}"><span>${t}</span><input type="range" data-st="${k}" min="${STYLE_RANGE[k][0]}" max="${STYLE_RANGE[k][1]}" step="${st}" aria-label="${t}"><output data-sv="${k}"></output></label>`).join('')}
+    <button class="btn wide" id="hTtf" title="Your handwriting as a font file: install it and type with it in Word, Canva or anywhere">${icon('dl')}Download font (.ttf)</button>
     <div class="hfoot"><button class="btn" id="hImp" title="Load a handwriting file (also the web tool's)">${icon('upload')}Import</button><button class="btn" id="hExp" title="Save your handwriting to a file">${icon('dl')}Export</button><span class="grow"></span><button class="btn danger" id="hClear" title="Clear all handwriting">${icon('trash')}Clear</button></div></div>`;
-  main.innerHTML = `<div class="gbar" id="hBar"><b id="hSetT"></b><span class="lbl" id="hSetN"></span><span class="grow"></span><div class="seg" id="hFilt"><button data-f="all">All</button><button data-f="todo">To draw</button><button data-f="done">Drawn</button></div></div><div id="hGrid"></div>`;
+  main.innerHTML = `<div class="try"><input id="hTry" value="Hello, สวัสดีครับ 12 × 8 = 96" spellcheck="false" aria-label="Type to try your handwriting" placeholder="Type to try your handwriting"><div id="hTryOut" aria-hidden="true"></div><p class="tmiss" id="hTryM" hidden></p></div><div class="gbar" id="hBar"><b id="hSetT"></b><span class="lbl" id="hSetN"></span><span class="grow"></span><div class="seg" id="hFilt"><button data-f="all">All</button><button data-f="todo">To draw</button><button data-f="done">Drawn</button></div></div><div id="hGrid"></div>`;
   const $ = id => side.querySelector('#' + id) || main.querySelector('#' + id);
 
   // ---- letters
@@ -39,8 +47,17 @@ export function createHandEditor(side, main, { G, pen, setPen, changed, join, se
     else if (n && n < VARS) b.push(`<button data-v="${n}" title="Draw another version">+</button>`);
     return b.length > 1 || on ? b.join('') : '';
   };
+  // Try it: the typed line in this hand, through the same engine Blackbird writes with
+  function preview() {
+    const box = $('hTryOut'), w = box.clientWidth || 600, text = $('hTry').value;
+    const r = layout(text, G, { size: TRY, width: w, join: join(), style: style() });
+    box.innerHTML = `<svg width="${w}" height="${Math.max(TRY * 1.6, r.height)}" viewBox="0 0 ${w} ${Math.max(TRY * 1.6, r.height)}"><g fill="none" stroke="#1a1a1a" stroke-width="${(pen() * TRY * CELL).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${r.strokes.map(s => `<path d="${pathD(s)}"/>`).join('')}</g></svg>`;
+    const m = $('hTryM'); m.hidden = !r.missing.length; m.textContent = r.missing.length ? 'Not drawn yet: ' + r.missing.join(' ') : '';
+  }
+  const showStyle = () => { const st = style(); for (const [k, , , f] of STYLES) { side.querySelector(`[data-st="${k}"]`).value = st[k]; side.querySelector(`[data-sv="${k}"]`).textContent = f(st[k]); } };
   function render() {
-    $('hClear').disabled = !Object.keys(G).length;
+    $('hClear').disabled = !Object.keys(G).length; $('hTtf').disabled = !Object.keys(G).length;
+    showStyle(); preview();
     $('hPen').value = (pen() * PENPX).toFixed(1); if (document.activeElement !== $('hPenV')) $('hPenV').value = (pen() * PENPX).toFixed(1);
     $('hGrid').classList.toggle('big', filter === 'todo'); // To draw: a few big cards per row, room for detail
     $('hPts').classList.toggle('on', pts);
@@ -81,7 +98,7 @@ export function createHandEditor(side, main, { G, pen, setPen, changed, join, se
   }
   const point = (cv, e, h) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / (h ? r.height : r.width), (e.clientY - r.top) / r.height]; };
   const cardRow = card => { const c = card.dataset.ch; card.querySelector('.vars').innerHTML = varsHTML(c); card.querySelector('.st').classList.toggle('done', !!G[c]?.length); };
-  const edited = () => { changed(); $('hClear').disabled = !Object.keys(G).length; $('hSets').innerHTML = setsHTML(); setN(); };
+  const edited = () => { changed(); $('hClear').disabled = $('hTtf').disabled = !Object.keys(G).length; $('hSets').innerHTML = setsHTML(); setN(); preview(); };
   const setN = () => { $('hSetN').textContent = `${[...SETS[set][1]].filter(c => G[c]?.length).length} / ${[...SETS[set][1]].length}`; };
 
   // ---- drawing on a card
@@ -148,6 +165,7 @@ export function createHandEditor(side, main, { G, pen, setPen, changed, join, se
     else if (b.id === 'hPts') { pts = !pts; b.setAttribute('aria-pressed', pts); render(); }
     else if (b.id === 'hImp') { if (await importFile()) render(); }
     else if (b.id === 'hExp') exportFile();
+    else if (b.id === 'hTtf') fontFile();
     else if (b.id === 'hClear') {
       if (!await ask({ title: 'Clear all handwriting', text: 'Every letter you drew will be erased. This can\'t be undone, so export first if you want a copy.', ok: 'Erase everything', danger: true })) return;
       for (const k of Object.keys(G)) delete G[k];
@@ -168,11 +186,13 @@ export function createHandEditor(side, main, { G, pen, setPen, changed, join, se
   addEventListener('click', () => ddOpen(false));
   ddShow();
   $('hPen').oninput = e => { setPen(+e.target.value / PENPX); render(); changed(); };
+  side.addEventListener('input', e => { const k = e.target.dataset.st; if (!k) return; setStyle({ ...style(), [k]: +e.target.value }); showStyle(); preview(); });
+  $('hTry').oninput = preview;
   $('hPenV').onchange = e => { // typed width, pulled inside the slider's range
     const v = parseFloat(e.target.value); if (!Number.isFinite(v)) { e.target.value = (pen() * PENPX).toFixed(1); return; }
     $('hPen').value = Math.min(10, Math.max(1, v)); setPen(+$('hPen').value / PENPX); e.target.value = (+$('hPen').value).toFixed(1); render(); changed();
   };
-  new ResizeObserver(() => { const w = $('hGrid').querySelector('canvas')?.clientWidth; if (!main.hidden && w && w !== cellPx) render(); }).observe(main);
+  new ResizeObserver(() => { const w = $('hGrid').querySelector('canvas')?.clientWidth; if (!main.hidden && w && w !== cellPx) render(); else if (!main.hidden) preview(); }).observe(main);
 
   // open on the set holding ch and point at its card (the "Not drawn yet" links)
   const goTo = ch => {
