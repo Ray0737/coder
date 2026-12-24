@@ -31,8 +31,8 @@ svg.i{width:20px;height:20px;fill:currentColor;flex:none}
 /* the screens, the name and the buttons all fit the first screen: the whole block narrows on short windows */
 .intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px 40px;padding-top:40px;width:min(100%,calc((100svh - 200px) * 1.88));margin-inline:auto}
 .intro .demo{grid-column:1/-1}
-.ihead h1{margin:0;font-size:clamp(22px,2.2vw,28px);line-height:1.15}
-.ihead p{margin:6px 0 0;max-width:500px;font-size:12px;color:var(--muted);line-height:1.5} /* title and subtitle stay tight */
+.ihead h1{margin:0;font-size:clamp(19px,1.8vw,23px);line-height:1.15}
+.ihead p{margin:4px 0 0;max-width:470px;font-size:11px;color:var(--muted);line-height:1.5} /* title and subtitle stay tight */
 .ctas{display:flex;flex-wrap:wrap;gap:8px}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;min-width:190px;box-sizing:border-box;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;transition:background-color .15s}
 .cta:hover{background:#4a4a46;text-decoration:none}
@@ -181,7 +181,7 @@ dialog h2{font:inherit;font-size:15px;margin:0 0 10px}
   #home{padding:60px 20px 0;justify-content:flex-start;gap:64px}
   .intro{grid-template-columns:1fr;gap:28px 0;padding-top:0;width:100%}
   .ihead{margin-top:4px}
-  .ihead h1{font-size:20px}
+  .ihead h1{font-size:18px}
   .ihead p{font-size:11px;max-width:326px}
   .ctas{gap:10px;width:100%}
   .demo{border-radius:8px}
