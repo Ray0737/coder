@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
-  "redirects": [{ "source": "/pdf", "destination": "/blackbird" }],
+  "redirects": [
+    { "source": "/pdf", "destination": "/solution/blackbird" },
+    { "source": "/blackbird", "destination": "/solution/blackbird" }
+  ],
   "rewrites": [
     { "source": "/:yr(m[4-6]|school|exam|extra)/:group/:chapter", "destination": "/chapter" }
   ]

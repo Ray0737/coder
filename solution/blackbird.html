@@ -7,9 +7,9 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow"> <!-- secret tool: not linked, not indexed -->
 <link rel="icon" href="/blackbird.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/lineseedsansth_bd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/lineseedsansth_bd.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="blackbird.css">
+<link rel="stylesheet" href="/blackbird.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -28,8 +28,8 @@
   <a class="back tohome" href="/" title="Back to Coder" aria-label="Back to Coder"><svg class="i"><use href="#i-back"/></svg></a>
   <section class="intro">
     <figure class="demo">
-      <video id="demo" autoplay muted loop playsinline preload="auto" poster="assets/blackbird/demo.jpg" aria-label="Blackbird answering a four-question worksheet in handwriting after one chat message, then a line resized in Lines, then the letter sets in Hand">
-        <source src="assets/blackbird/demo.mp4" type="video/mp4">
+      <video id="demo" autoplay muted loop playsinline preload="auto" poster="/assets/blackbird/demo.jpg" aria-label="Blackbird answering a four-question worksheet in handwriting after one chat message, then a line resized in Lines, then the letter sets in Hand">
+        <source src="/assets/blackbird/demo.mp4" type="video/mp4">
       </video>
     </figure>
     <div class="ihead">
@@ -175,8 +175,8 @@ npm start</code></pre>
 <script type="module">
 // the demo clip stays still for people who turn motion off; they can still press play
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.getElementById('demo'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
-import { readExport, readStyle, STYLE } from './hand.js';
-import { createHandEditor } from './hand-editor.js';
+import { readExport, readStyle, STYLE } from '/hand.js';
+import { createHandEditor } from '/hand-editor.js';
 const $ = id => document.getElementById(id);
 
 // our own popup instead of the browser's alert and confirm: ask({ title, text, ok, cancel, danger }) -> true/false; no cancel = a notice
@@ -204,7 +204,7 @@ const saveGlyphs = () => {
 const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); };
 const exportFile = () => download(new Blob([JSON.stringify({ v: 2, pen: penR, glyphs: G, style: styleV })], { type: 'application/json' }), 'my-handwriting.json'); // Blackbird and hand-cli read this file
 // the font writer loads only when asked for; version 1 of each letter goes in
-const fontFile = async () => { const { fontFile } = await import('./hand-font.js'); download(new Blob([fontFile(G, penR, 'My Handwriting')], { type: 'font/ttf' }), 'my-handwriting.ttf'); };
+const fontFile = async () => { const { fontFile } = await import('/hand-font.js'); download(new Blob([fontFile(G, penR, 'My Handwriting')], { type: 'font/ttf' }), 'my-handwriting.ttf'); };
 // imported files come from outside: readExport accepts only short keys with arrays of finite numbers
 const importFile = () => new Promise(res => {
   $('gFile').onchange = async e => {

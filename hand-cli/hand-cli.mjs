@@ -38,7 +38,7 @@ function glyphPath(given) {
     if (f) return f;
   }
   if (given) throw new Error(`Glyph file not found: ${given}`);
-  throw new Error('No handwriting file found. In blackbird.html open My handwriting, press Export, then pass --glyphs path or set HW_GLYPHS.');
+  throw new Error('No handwriting file found. On learnc0de.vercel.app/solution/blackbird open My handwriting, press Export, then pass --glyphs path or set HW_GLYPHS.');
 }
 function loadGlyphs(given) {
   const path = glyphPath(given);

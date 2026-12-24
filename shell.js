@@ -101,7 +101,7 @@ const ACT_REST = `
     <a href="work.html" title="Breakdown" aria-label="Breakdown"><svg class="i"><use href="#i-toolbox"/></svg></a>
     <a href="roadmap.html" title="Roadmap" aria-label="Roadmap"><svg class="i"><use href="#i-map-trifold"/></svg></a>
     <a href="tools.html" title="Tools" aria-label="Tools"><svg class="i"><use href="#i-wrench"/></svg></a>
-    <a href="blackbird.html" title="Project Blackbird" aria-label="Project Blackbird"><svg class="i"><use href="#i-blackbird"/></svg></a>
+    <a href="/solution/blackbird" title="Project Blackbird" aria-label="Project Blackbird"><svg class="i"><use href="#i-blackbird"/></svg></a>
     <span class="gap"></span>
     <span class="div" role="separator"></span>
     <button id="gear" title="Settings" aria-label="Settings"><svg class="i"><use href="#i-gear-six"/></svg></button>
