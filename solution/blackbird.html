@@ -155,10 +155,49 @@ npm start</code></pre>
     </div>
   </section>
 
+  <section class="doc" id="cli">
+    <h2>Use it from an AI (CLI and MCP)</h2>
+    <div class="grid">
+      <article>
+        <h3>1. Install the CLI</h3>
+        <p>Blackbird's handwriting also works without the app window: a command line tool that is also an MCP server, so an AI like Claude can write in your handwriting for you. It uses the letters you drew in Blackbird (or the file you exported here). Needs Git and Node.js 20 or newer.</p>
+        <pre><code>git clone https://github.com/Ray0737/Blackbird
+cd Blackbird\cli
+npm install
+node blackbird-cli.mjs status</code></pre>
+      </article>
+      <article>
+        <h3>2. Add it to Claude Code</h3>
+        <p>One command, with the full path to where you cloned it. Then start <code>claude</code> in the folder with your PDFs and just ask: "answer the questions on page 2 of homework.pdf in my handwriting, save it as done.pdf".</p>
+        <pre><code>claude mcp add blackbird -s user -- node "C:\path\to\Blackbird\cli\blackbird-cli.mjs" mcp</code></pre>
+      </article>
+      <article>
+        <h3>From your phone (Remote Control)</h3>
+        <p>Yes, this works. On your PC, start Claude Code with Remote Control in the folder with your PDFs, then open that session from the Claude app or claude.ai on your phone and tell it what to fill in. The work runs on your PC, so it has to stay on, and your files never leave it.</p>
+        <pre><code>cd C:\Users\you\Documents\Homework
+claude --remote-control</code></pre>
+      </article>
+      <article>
+        <h3>Other AI apps</h3>
+        <p>Any app that runs MCP servers, such as Claude Desktop, takes the same command in its config file. The AI gets five tools: <code>handwriting_status</code>, <code>pdf_info</code>, <code>pdf_text</code> (find where answers go), <code>pdf_write</code> and <code>handwriting_svg</code>. It always saves a new PDF and never overwrites the one you gave it.</p>
+        <pre><code>{ "mcpServers": { "blackbird": {
+  "command": "node",
+  "args": ["C:\\path\\to\\Blackbird\\cli\\blackbird-cli.mjs", "mcp"] } } }</code></pre>
+      </article>
+      <article class="wide">
+        <h3>Or type the commands yourself</h3>
+        <p>Positions are PDF points (1/72 inch) from the page's top-left corner. <code>--join</code> sets the letter connectors: <code>none</code>, <code>en</code> or <code>all</code>; slant, messiness and word gap come from your handwriting file. <code>--glyphs</code> picks another handwriting file.</p>
+        <pre><code>node blackbird-cli.mjs text homework.pdf --page 2
+node blackbird-cli.mjs pdf homework.pdf -o done.pdf --page 2 --x 72 --y 200 "x = 6"
+node blackbird-cli.mjs svg "สวัสดีครับ" -o hello.svg --size 24</code></pre>
+      </article>
+    </div>
+  </section>
+
   <footer><a href="https://github.com/Ray0737/Blackbird" target="_blank" rel="noopener"><svg class="i"><use href="#i-gh"/></svg>Ray0737/Blackbird</a><span>By downloading or using Blackbird you agree to these terms. The latest version is always on this page.</span><span>MIT License</span></footer>
 </div>
 
-<!-- the handwriting maker: draw every letter once, export the file, write with it in Blackbird (or hand-cli) -->
+<!-- the handwriting maker: draw every letter once, export the file, write with it in Blackbird (or blackbird-cli) -->
 <header id="mkHead" hidden>
   <a class="back" href="#" aria-label="Back to Project Blackbird"><svg class="i"><use href="#i-back"/></svg></a>
   <div class="ht"><h1>My handwriting</h1><p>Draw every letter once, then export the file and import it in Blackbird.</p></div>
@@ -204,7 +243,7 @@ const saveGlyphs = () => {
 };
 
 const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); };
-const exportFile = () => download(new Blob([JSON.stringify({ v: 2, pen: penR, glyphs: G, style: styleV })], { type: 'application/json' }), 'my-handwriting.json'); // Blackbird and hand-cli read this file
+const exportFile = () => download(new Blob([JSON.stringify({ v: 2, pen: penR, glyphs: G, style: styleV })], { type: 'application/json' }), 'my-handwriting.json'); // Blackbird and blackbird-cli read this file
 // the font writer loads only when asked for; version 1 of each letter goes in
 const fontFile = async () => { const { fontFile } = await import('/hand-font.js'); download(new Blob([fontFile(G, penR, 'My Handwriting')], { type: 'font/ttf' }), 'my-handwriting.ttf'); };
 // imported files come from outside: readExport accepts only short keys with arrays of finite numbers
