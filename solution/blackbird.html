@@ -16,6 +16,7 @@
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></symbol>
+  <symbol id="i-font" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><!-- Lucide "type" (ISC licence) -->
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></symbol>
   <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.4 10.4 4.4v7.1H3zm8.4-1.1L21 3v8.5h-9.6zM3 12.5h7.4v7.1L3 18.6zm8.4 0H21V21l-9.6-1.3z"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></symbol>
@@ -159,6 +160,7 @@ npm start</code></pre>
 <header id="mkHead" hidden>
   <a class="back" href="#" aria-label="Back to Project Blackbird"><svg class="i"><use href="#i-back"/></svg></a>
   <div class="ht"><h1>My handwriting</h1><p>Draw every letter once, then export the file and import it in Blackbird.</p></div>
+  <div class="htools" id="gTools"></div>
   <a class="app" href="https://github.com/Ray0737/Blackbird/releases/latest" target="_blank" rel="noopener"><svg class="i"><use href="#i-win"/></svg>Blackbird for Windows<svg class="i"><use href="#i-dl"/></svg></a>
 </header>
 <main id="gview" hidden>
@@ -220,7 +222,7 @@ const importFile = () => new Promise(res => {
   $('gFile').click();
 });
 
-const editor = createHandEditor($('gSide'), $('gMain'), {
+const editor = createHandEditor($('gSide'), $('gMain'), $('gTools'), {
   G, pen: () => penR, setPen: r => { penR = r; localStorage.setItem('hw-pen', penR); },
   changed: saveGlyphs, join: joinV, setJoin: v => localStorage.setItem('hw-join', v),
   importFile, exportFile, fontFile, ask,

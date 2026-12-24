@@ -71,6 +71,12 @@ header{position:fixed;inset:0 0 auto;height:var(--hh);box-sizing:border-box;disp
 .ht{flex:1;min-width:0}
 .ht h1{margin:0;font-size:18px;line-height:1.3}
 .ht p{margin:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htools{display:flex;gap:2px;flex:none}
+.tb{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:999px;background:none;color:var(--muted);cursor:pointer;transition:background-color .15s,color .15s}
+.tb:hover{background:var(--soft);color:var(--ink)}
+.tb.danger:hover{background:#f5423d14;color:var(--red)}
+.tb:disabled{opacity:.35;cursor:default;background:none;color:var(--muted)}
+.tb svg.i{width:18px;height:18px}
 .app{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap;flex:none;transition:background-color .15s}
 .app:hover{background:#4a4a46}
 .app .i{width:16px;height:16px}
@@ -84,25 +90,12 @@ header{position:fixed;inset:0 0 auto;height:var(--hh);box-sizing:border-box;disp
 #hSets button{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;text-align:left;font-size:12px}
 #hSets button.done{color:var(--ink)}
 #hSets button:hover{background:var(--soft);color:var(--ink)}
-#hSets button.on{background:var(--ink);color:#fff}
+#hSets button.on{background:var(--soft2);color:var(--ink)}
 #hSets button span{flex:1}
 #hSets small{font-size:10px;opacity:.7;font-variant-numeric:tabular-nums}
 .field{display:flex;align-items:center;gap:10px;height:30px;font-size:12px;color:var(--muted);white-space:nowrap}
 .field input[type=range]{flex:1;min-width:0}
 .field output{width:34px;flex:none;text-align:right;font-size:11px;color:var(--ink);font-variant-numeric:tabular-nums}
-.hside .btn.wide{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;margin-top:12px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font-size:12px;cursor:pointer}
-.hside .btn.wide:hover{background:var(--soft2)}
-.hside .btn.wide:disabled{opacity:.4;cursor:default}
-.hside .btn.wide svg.i{width:16px;height:16px}
-/* Try it: one line typed in your own hand, above the letters */
-.try{margin:0 -24px;padding:18px 24px 14px;border-bottom:1px solid var(--line)}
-#hTry{width:100%;box-sizing:border-box;height:30px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;outline:0;font:inherit;font-size:13px;color:var(--ink)}
-#hTry:hover{border-bottom-color:var(--muted)}
-#hTry:focus{border-bottom-color:var(--ink)}
-#hTryOut{margin-top:10px;min-height:42px;overflow:hidden}
-#hTryOut svg{display:block}
-.tmiss{margin:6px 0 0;font-size:11px;color:var(--red)}
-/* our own dropdown: an underlined button and a small list under it */
 .dd{position:relative;flex:1;min-width:0}
 .ddb{display:flex;align-items:center;width:100%;height:26px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;color:var(--ink);text-align:left;outline:0}
 .ddb span{flex:1}
@@ -124,37 +117,36 @@ input.val::-webkit-inner-spin-button,input.val::-webkit-outer-spin-button{-webki
 .toggle .sw::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0002;transition:left .15s}
 .toggle.on .sw{background:var(--ink)}
 .toggle.on .sw::after{left:14px}
-.hfoot{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.hfoot .grow{display:none}
-.hfoot .btn{background:var(--soft);color:var(--ink);padding:0 6px;gap:4px;font-size:12px;min-width:0}
-.hfoot .btn:hover{background:var(--soft2)}
-.hfoot .btn svg.i{width:16px;height:16px}
-.hfoot .btn.danger{background:none;color:var(--red)}
-.hfoot .btn.danger:hover{background:#f5423d14}
 #gMain{overflow:auto;padding:0 24px 32px}
 .gbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -24px 16px;padding:12px 24px;background:var(--paper);border-bottom:1px solid var(--line)}
 .gbar b{font-size:15px}
 .gbar .lbl{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.seg{display:flex;gap:2px;padding:2px;border-radius:10px;background:var(--soft)}
-.seg button{height:28px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:12px;cursor:pointer}
-.seg button:hover{color:var(--ink);background:var(--paper)}
-.seg button.on{background:var(--ink);color:#fff}
-#hGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.seg{display:flex;gap:2px}
+.seg button{height:28px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:12px;cursor:pointer}
+.seg button:hover{color:var(--ink);background:var(--soft)}
+.seg button.on{background:var(--soft2);color:var(--ink)}
+#gMain{display:flex;flex-direction:column}
+#hGrid{flex:1;align-content:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
 #hGrid.big{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 #hGrid.big .gcard .row span:first-child{font-size:18px}
-.gcard{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 8px 6px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
-.gcard:hover{border-color:#d6d6d0}
-.gcard.on{border-color:var(--ink)}
-.gcard .row span:first-child{font-size:14px;min-height:1.2em}
-.gcard canvas{width:100%;aspect-ratio:1;background:#fafaf9;border-radius:6px;touch-action:none;cursor:crosshair;display:block}
-.gcard .st{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #d6d6d0}
-.gcard .st.done{background:var(--ink);box-shadow:none}
+/* letter cards, minimal: the card is the drawing area, the letter a small grey label; versions and reset show on hover or keyboard focus */
+.gcard{border-radius:10px;background:#f7f7f5;padding:8px 8px 4px;display:flex;flex-direction:column;gap:2px;transition:background-color .15s}
+.gcard:hover,.gcard:focus-within{background:var(--soft)}
+.gcard.on{background:var(--soft2)}
+.gcard .row span:first-child{font-size:11px;color:var(--muted);min-height:1.2em}
+.gcard canvas{width:100%;aspect-ratio:1;background:none;touch-action:none;cursor:crosshair;display:block}
+.gcard .st{display:none}
+.gcard .row:last-child{opacity:0;transition:opacity .15s}
+.gcard:hover .row:last-child,.gcard:focus-within .row:last-child{opacity:1}
+@media (hover:none){.gcard .row:last-child{opacity:1}}
+.hdone{grid-column:1/-1;align-self:center;margin:0;text-align:center;font-size:15px;color:var(--muted)}
+#hGrid:has(.hdone){align-content:stretch}
 .gcard .vars{display:flex;gap:3px}
-.gcard .vars button{min-width:22px;height:22px;border:0;border-radius:6px;background:var(--soft);color:var(--muted);font-size:11px;cursor:pointer;padding:0}
+.gcard .vars button{min-width:22px;height:22px;border:0;border-radius:6px;background:none;color:var(--muted);font-size:11px;cursor:pointer;padding:0}
 .gcard .vars button:hover{color:var(--ink);background:var(--soft2)}
-.gcard .vars button.on{background:var(--ink);color:#fff}
+.gcard .vars button.on{background:var(--soft2);color:var(--ink)}
 .gcard .gr{display:inline-grid;place-items:center;width:24px;height:24px;border:0;border-radius:6px;background:none;color:var(--muted);cursor:pointer;padding:0}
-.gcard .gr:hover{color:var(--ink);background:var(--soft)}
+.gcard .gr:hover{color:var(--ink);background:var(--soft2)}
 .gcard .gr svg.i{width:16px;height:16px}
 
 /* sliders: hairline track, small ink dot */
@@ -199,6 +191,7 @@ dialog h2{font:inherit;font-size:15px;margin:0 0 10px}
   header{padding:0 12px}
   .ht p{display:none}
   .ht h1{white-space:nowrap;font-size:16px}
+  header .app{display:none} /* a Windows app: no use on a phone, and the file icons need the room */
   #gview{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .gside{border-right:0;border-bottom:1px solid var(--line);max-height:40vh}
   #gMain{padding:0 12px 24px}
