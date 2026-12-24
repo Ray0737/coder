@@ -36,7 +36,7 @@
     </figure>
     <div class="ihead">
       <h1>Prototype: Project Blackbird</h1>
-      <p>AI-driven tools that get homework and paperwork done, precise and fast. First up: a Windows app where you chat with an AI and it fills in a PDF in your handwriting.</p>
+      <p>An AI illustrator for anything you write or design. You chat, and it writes on your PDFs in your own handwriting, draws the graphics, and runs the same work for you on autopilot.</p>
     </div>
     <div class="ctas">
       <a class="cta" href="https://github.com/Ray0737/Blackbird/releases/latest" target="_blank" rel="noopener"><svg class="i"><use href="#i-win"/></svg>Download for Windows</a>
@@ -47,8 +47,10 @@
   <section class="feat">
     <h2>What it does</h2>
     <div class="grid">
-    <article><h3>Chat, and it writes</h3><p>Open a PDF and tell the AI what to fill in. It reads the page, works out the answers, and writes each one where it belongs, shown step by step. Every line stays editable: move, resize, undo.</p></article>
+    <article><h3>Chat, and it writes</h3><p>Open a PDF and tell the AI what to fill in. It reads the page, works out the answers, and writes each one where it belongs, shown step by step. It can also circle, tick and draw simple graphs. Every line stays editable: move, resize, undo.</p></article>
     <article><h3>In your handwriting</h3><p>Every line is drawn with letters you made yourself, up to 4 versions each so long answers never repeat. Thai marks sit right, and x², x₁ and stacked fractions come out the way you write them.</p></article>
+    <article><h3>Design graphics</h3><p>Ask for slides, a poster, a post or a story, and it lays out the pages in one clean style. Click any text to change it, add your own images, and export a PDF or PNGs. Coming in the next update.</p></article>
+    <article><h3>Automate the work</h3><p>Connect Blackbird to Claude Code with one copied line, and the AI can fill PDFs in your handwriting without the app window open, even from the Claude app on your phone.</p></article>
     <article><h3>Your choice of AI</h3><p>Claude Code with your subscription, OpenCode, or your own Claude or OpenAI-style API key, including local servers like Ollama. Keys are encrypted on your PC and only go to the provider you pick.</p></article>
     <article><h3>Open source</h3><p>Everything is on GitHub under the MIT license. Read the <a href="https://github.com/Ray0737/Blackbird" target="_blank" rel="noopener">source code</a>, <a href="https://github.com/Ray0737/Blackbird/issues" target="_blank" rel="noopener">report a problem</a> with the steps and a screenshot, or fork it, run <code>npm run check</code>, and <a href="https://github.com/Ray0737/Blackbird/pulls" target="_blank" rel="noopener">send a change</a>.</p></article>
     </div>
@@ -105,14 +107,14 @@ opencode auth login</code></pre>
         <details class="dd"><summary>Claude API key<span>beta · pay per use</span></summary><div>
           <ol class="steps">
             <li>Go to <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>, press <b>Create Key</b> and copy it.</li>
-            <li>In Blackbird press the gear (<b>AI settings</b>), paste it in <b>Claude API</b>, <b>Key</b>, and press <b>Save</b>. It is encrypted on your PC and only sent to Anthropic.</li>
+            <li>In Blackbird press the gear (<b>AI settings</b>), paste it in <b>Claude API</b>, <b>Key</b>, and press <b>Update Info</b>. It is encrypted on your PC and only sent to Anthropic.</li>
             <li>In <b>Chat</b>, pick a <b>Claude API</b> model in the list under the message box.</li>
           </ol>
         </div></details>
         <details class="dd"><summary>OpenAI-style API<span>beta · OpenAI, OpenRouter, Gemini</span></summary><div>
           <ol class="steps">
             <li>Make an API key on the provider's site and copy it.</li>
-            <li>In Blackbird press the gear (<b>AI settings</b>). Under <b>OpenAI-style API</b> fill in the <b>Address</b>, the <b>Key</b> and <b>Models</b> (names that support tool calling), then press <b>Save</b>.</li>
+            <li>In Blackbird press the gear (<b>AI settings</b>). Under <b>OpenAI-style API</b> fill in the <b>Address</b>, the <b>Key</b> and <b>Models</b> (names that support tool calling), then press <b>Update Info</b>.</li>
             <li>In <b>Chat</b>, pick one of those models in the list under the message box.</li>
           </ol>
           <p>Addresses: OpenAI <code>https://api.openai.com/v1</code>, OpenRouter <code>https://openrouter.ai/api/v1</code>, Gemini <code>https://generativelanguage.googleapis.com/v1beta/openai</code>.</p>
@@ -125,7 +127,7 @@ opencode auth login</code></pre>
           <pre><code>winget install Ollama.Ollama
 ollama pull llama3.2</code></pre>
           <ol class="steps" start="3">
-            <li>In Blackbird press the gear (<b>AI settings</b>). Set <b>Address</b> to <code>http://localhost:11434/v1</code>, <b>Models</b> to <code>llama3.2</code>, leave <b>Key</b> empty and press <b>Save</b>.</li>
+            <li>In Blackbird press the gear (<b>AI settings</b>). Set <b>Address</b> to <code>http://localhost:11434/v1</code>, <b>Models</b> to <code>llama3.2</code>, leave <b>Key</b> empty and press <b>Update Info</b>.</li>
             <li>In <b>Chat</b>, pick <b>llama3.2</b>. Small models write less reliably.</li>
           </ol>
         </div></details>
