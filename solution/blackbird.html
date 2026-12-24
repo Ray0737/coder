@@ -29,9 +29,10 @@
   <a class="back tohome" href="/" title="Back to Coder" aria-label="Back to Coder"><svg class="i"><use href="#i-back"/></svg></a>
   <section class="intro">
     <figure class="demo">
-      <video id="demo" autoplay muted loop playsinline preload="auto" poster="/assets/blackbird/demo.jpg" aria-label="Blackbird answering a four-question worksheet in handwriting after one chat message, then a line resized in Lines, then the letter sets in Hand">
-        <source src="/assets/blackbird/demo.mp4" type="video/mp4">
-      </video>
+      <img src="/assets/blackbird/shot-2.webp" alt="Blackbird: a physics worksheet answered in handwriting, with the chat that wrote it on the right" width="1600" height="851" fetchpriority="high">
+      <img src="/assets/blackbird/shot-3.webp" alt="Lines panel: every handwritten line with its size, spacing and ink" width="1600" height="851" loading="lazy">
+      <img src="/assets/blackbird/shot-4.webp" alt="Hand panel: the letter sets drawn in your own handwriting" width="1600" height="851" loading="lazy">
+      <img src="/assets/blackbird/shot-1.webp" alt="Start page: open a PDF or pick a recent one" width="1600" height="851" loading="lazy">
     </figure>
     <div class="ihead">
       <h1>Prototype: Project Blackbird</h1>
@@ -56,6 +57,7 @@
   <section class="terms">
     <h2>Terms and agreement</h2>
     <div class="grid">
+      <article class="wide"><h3>Free, always</h3><p>I will never charge money for Blackbird: no price, no subscription, no ads, nothing to buy. It is an open-source project, and that is also why it is a program on your PC and not a website: with no server to run there is nothing to pay for, and your files never leave your computer. The only possible cost is the AI provider you choose yourself.</p></article>
       <article><h3>The software</h3><p>Free and open source under the <a href="https://github.com/Ray0737/Blackbird/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>: use, copy, change and share it if you keep the notice. It comes as is, with no warranty; the authors are not liable for damage, lost work or wrong answers. OpenCode and the API-key engines are in beta.</p></article>
       <article><h3>Your data</h3><p>Your PDFs, lines and chats stay on your PC: no account, no server of our own, no tracking. This page keeps your handwriting in this browser only, so clearing site data erases it; export a copy to keep.</p></article>
       <article><h3>The AI you choose</h3><p>What the AI needs for the task (your message, page text and page images) goes to the provider you picked, under their terms and privacy policy. Any cost is between you and them. AI can be wrong: check every answer.</p></article>
@@ -175,8 +177,6 @@ npm start</code></pre>
 </form></dialog>
 
 <script type="module">
-// the demo clip stays still for people who turn motion off; they can still press play
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.getElementById('demo'); v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
 import { readExport, readStyle, STYLE } from '/hand.js';
 import { createHandEditor } from '/hand-editor.js';
 const $ = id => document.getElementById(id);
