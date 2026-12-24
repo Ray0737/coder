@@ -22,17 +22,16 @@ export function createHandEditor(side, main, tools, { G, pen, setPen, changed, j
   const gVar = {};
   const vi = c => Math.min(gVar[c] || 0, G[c]?.length || 0);
 
-  // plain: the sets (each with its count), the pen, then file actions; no boxes or rules
+  // three soft groups: the sets (each with its count), the pen, the style
   side.innerHTML = `<div class="hside">
-    <span class="hl">Sets</span>
-    <div id="hSets"></div>
-    <span class="hl">Pen</span>
+    <section class="hgrp"><span class="hl">Sets</span><div id="hSets"></div></section>
+    <section class="hgrp"><span class="hl">Pen</span>
     <label class="field"><span>Width</span><input type="range" id="hPen" min="1" max="10" step="0.1" aria-label="Pen width"><input class="val" type="number" id="hPenV" min="1" max="10" step="0.1" aria-label="Pen width in px" title="Pen width (px)"></label>
     <div class="field"><span>Join</span><div class="dd" id="hJoin"><button class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-label="Join letters"><span></span></button>
       <div class="ddm" role="listbox" hidden>${JOINS.map(([v, t]) => `<button role="option" data-j="${v}">${t}</button>`).join('')}</div></div></div>
-    <button class="toggle" id="hPts" aria-pressed="false" title="Show where each letter's link starts and ends, and drag them"><span>Join points</span><i class="sw"></i></button>
-    <span class="hl">Style</span>
-    ${STYLES.map(([k, t, st, , tip]) => `<label class="field" title="${tip}"><span>${t}</span><input type="range" data-st="${k}" min="${STYLE_RANGE[k][0]}" max="${STYLE_RANGE[k][1]}" step="${st}" aria-label="${t}"><output data-sv="${k}"></output></label>`).join('')}
+    <button class="toggle" id="hPts" aria-pressed="false" title="Show where each letter's link starts and ends, and drag them"><span>Join points</span><i class="sw"></i></button></section>
+    <section class="hgrp"><span class="hl">Style</span>
+    ${STYLES.map(([k, t, st, , tip]) => `<label class="field" title="${tip}"><span>${t}</span><input type="range" data-st="${k}" min="${STYLE_RANGE[k][0]}" max="${STYLE_RANGE[k][1]}" step="${st}" aria-label="${t}"><output data-sv="${k}"></output></label>`).join('')}</section>
     </div>`;
   tools.innerHTML = `<button class="tb" id="hImp" title="Import a handwriting file" aria-label="Import handwriting">${icon('upload')}</button><button class="tb" id="hExp" title="Export your handwriting to a file (Blackbird and hand-cli read it)" aria-label="Export handwriting">${icon('dl')}</button><button class="tb" id="hTtf" title="Download as a font (.ttf): install it and type with it in Word, Canva or anywhere" aria-label="Download as a font">${icon('font')}</button><button class="tb danger" id="hClear" title="Clear all handwriting" aria-label="Clear all handwriting">${icon('trash')}</button>`;
   main.innerHTML = `<div class="gbar" id="hBar"><b id="hSetT"></b><span class="lbl" id="hSetN"></span><span class="grow"></span><div class="seg" id="hFilt"><button data-f="all">All</button><button data-f="todo">To draw</button><button data-f="done">Drawn</button></div></div><div id="hGrid"></div>`;
